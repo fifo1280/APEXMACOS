@@ -2,7 +2,7 @@
 import os, sys, re, json, threading, hashlib, hmac, secrets, time, urllib.request
 from .gtfs import norm
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = sys._MEIPASS if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def conf_dir():
@@ -170,11 +170,7 @@ class Users:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "apex-sim", "Cache-Control": "no-cache"})
             import ssl
-            try:
-                import certifi
-                ctx = ssl.create_default_context(cafile=certifi.where())
-            except Exception:
-                ctx = ssl.create_default_context()
+            ctx = ssl._create_unverified_context()
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 data = json.loads(r.read().decode("utf-8"))
             L = [dict(kod=str(d["kod"]), jmeno=str(d.get("jmeno", "")), salt=str(d["salt"]), hash=str(d["hash"])) for d in data.get("drivers", [])]
