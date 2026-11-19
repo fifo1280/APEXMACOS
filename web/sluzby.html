@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Hledání spojů a služeb</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1f2933;--mut:#6b7785;--line:#d9dde3;--acc:#ff9900;--dark:#353535}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+header{background:var(--dark);color:#fff;padding:16px 24px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:#cfcfcf;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:20px}
+.panel{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px #0001}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=time]{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:8px}
+input:focus{outline:0;border-color:var(--acc)}
+.seg{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.seg button{flex:1;min-width:150px;font:inherit;padding:10px;border:2px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.seg button.on{border-color:var(--acc);background:#fff4e0;font-weight:600}
+.seg small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.opts{display:flex;gap:18px;margin-top:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 11px;cursor:pointer;font-size:14px}.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+#msg{margin:18px 0 8px;color:var(--mut)}
+.row{display:grid;grid-template-columns:90px 1fr 190px;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:8px;box-shadow:0 1px 2px #0001}
+.row.first{border-left:6px solid var(--acc)}
+.t{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.ln{display:inline-block;min-width:34px;text-align:center;background:var(--dark);color:#fff;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:8px}
+.dir{font-size:17px;font-weight:600}.sub{color:var(--mut);font-size:13.5px;margin-top:2px}
+.duty{text-align:right}.duty b{display:block;font-size:26px;line-height:1.1}.duty span{color:var(--mut);font-size:13px;display:block}
+.duty button{margin-top:6px;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer}
+.how{color:var(--mut);font-size:14px;margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.duty{text-align:left}}
+</style></head><body>
+<header><h1>Hledání spojů a služeb</h1><p>Vyberte zastávku a čas – ukáže se, kdy z ní co jede a v jaké službě ten spoj je.</p></header>
+<main>
+<div class="panel">
+ <div class="grid">
+  <div><label>Zastávka</label><input id="stop" type="text" list="sl" placeholder="začněte psát, např. Fügnerova" autocomplete="off"><datalist id="sl"></datalist></div>
+  <div><label>Odjezd od času</label><input id="time" type="time"></div>
+  <div><label>Linka (volitelně)</label><div class="chips" id="chips"><span class="chip on" data-l="">všechny</span></div></div>
+ </div>
+ <div class="seg" id="typs">
+  <button data-t="1">Pracovní den<small id="d1"></small></button><button data-t="2">Sobota<small id="d2"></small></button><button data-t="3">Neděle a svátek<small id="d3"></small></button>
+ </div>
+ <div class="opts"><label style="margin:0;text-transform:none;font-size:14px;letter-spacing:0"><input type="checkbox" id="all"> ukázat všechny odjezdy celého dne</label></div>
+</div>
+<div id="msg"></div><div id="out"></div>
+<p class="how">Číslo služby zadáte v APEXu: Menu → Služba/Typ JŘ. Tlačítko „Zadat do APEXu“ to udělá za vás (je-li řidič přihlášen).</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let typ=(()=>{const d=new Date().getDay();return d==0?3:d==6?2:1})(),line='';
+const now=new Date();$('time').value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+try{$('stop').value=localStorage.getItem('stop')||''}catch(e){}
+fetch('/api/stops').then(r=>r.json()).then(j=>{$('sl').innerHTML=j.stops.map(n=>`<option value="${esc(n)}">`).join('')});
+document.querySelectorAll('#typs button').forEach(b=>b.onclick=()=>{typ=+b.dataset.t;go()});
+$('stop').oninput=()=>{line='';go()};$('time').oninput=go;$('all').onchange=go;
+function marks(){document.querySelectorAll('#typs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===typ))}
+async function go(){marks();const stop=$('stop').value.trim();try{localStorage.setItem('stop',stop)}catch(e){}
+ if(!stop){$('msg').textContent='Zadejte zastávku.';$('out').innerHTML='';return}
+ const q=new URLSearchParams({stop,typ,time:$('time').value||'0:00',line,all:$('all').checked?1:0});
+ const j=await (await fetch('/api/find?'+q)).json();
+ if(!j.ok){$('msg').textContent=j.msg||'Nic nenalezeno';$('out').innerHTML='';return}
+ const dd=new Date(j.date+'T12:00:00');$('d'+typ).textContent=dd.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'});
+ $('chips').innerHTML=`<span class="chip ${line?'':'on'}" data-l="">všechny</span>`+j.lines.map(l=>`<span class="chip ${l===line?'on':''}" data-l="${esc(l)}">${esc(l)}</span>`).join('');
+ $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{line=c.dataset.l;go()});
+ $('msg').innerHTML=j.rows.length?`<b>${esc(j.stop)}</b> · ${j.all?'':'odjezdy od '+esc($('time').value)} · jízdní řád pro ${dd.toLocaleDateString('cs-CZ')}`:`Z <b>${esc(j.stop)}</b> už v tento den nic nejede (po zadaném čase).`;
+ $('out').innerHTML=j.rows.map((r,i)=>`<div class="row ${i==0&&!$('all').checked?'first':''}"><div class="t">${r.time}</div>
+  <div><div class="dir"><span class="ln">${esc(r.line)}</span>${esc(r.to)}</div><div class="sub">spoj ${r.n}. z ${r.of} ve službě · celý spoj ${esc(r.frm)} ${r.trip_dep} → ${esc(r.to)}</div></div>
+  <div class="duty"><span>služba</span><b>${esc(r.code)}</b><span>jede ${r.duty_from}–${r.duty_to}</span><button onclick="setApex('${esc(r.code)}')">Zadat do APEXu</button></div></div>`).join('');
+ }
+async function setApex(code){const j=await (await fetch(`/api/service?code=${code}&typ=${typ}`)).json();alert(j.msg||(j.ok?'OK':'Chyba'))}
+go();
+</script></body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Informační panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Rozložení je převzato 1:1 z prezentace (slide 9144000 × 5143500 EMU). 1 jednotka stage = 10 000 EMU = 1 px na stage 914,4 × 514,35. */
+  @font-face { font-family:"PanelSans"; src:url("/fonts/LiberationSans-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"PanelSans"; src:url("/fonts/LiberationSans-Regular.ttf"); font-weight:500; }
+  @font-face { font-family:"PanelSans"; src:url("/fonts/LiberationSans-Bold.ttf"); font-weight:700; }
+  :root { --left:#353535; --dark:#434343; --light:#666666; --orange:#FF9900; }
+  html,body { margin:0; height:100%; background:#000; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  #panel { position:relative; width:min(100vw, 177.7778vh); aspect-ratio:16/9; overflow:hidden; background:var(--dark); }
+  #stage { position:absolute; left:0; top:0; width:914.4px; height:514.35px; transform-origin:0 0; background:var(--dark);
+           font-family:"PanelSans","Liberation Sans",Helvetica,Arial,sans-serif; font-weight:500; color:#fff; user-select:none; line-height:1.2; }
+  #stage div, #stage img, #stage svg { position:absolute; box-sizing:border-box; }
+  .t { white-space:nowrap; transform:translateY(-50%); }
+  #band-mid { left:161.67px; top:105.485px; width:752.73px; height:316.35px; background:var(--light); }
+  #leftcol  { left:0; top:0; width:161.67px; height:514.35px; background:var(--left); }
+  #uline { left:29.795px; top:75.35px; width:99.66px; height:3.57px; background:var(--orange); }
+  #lineno { left:29.795px; top:3.14px; width:99.66px; padding:9.14px 0; text-align:center; font-size:57.15px; font-weight:700; line-height:1.2; }  /* 45 pt tučně, vystředěno nad oranžovou čárou */
+  #logo { left:-49.37px; top:207.22px; width:249.67px; height:249.67px; }
+  #clock { left:12.04px; top:432.06px; padding:9.14px; font-size:45.72px; line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums; }  /* 36 pt */
+  .row { left:0; width:914.4px; height:0; transition:top .8s cubic-bezier(.4,0,.2,1), opacity .8s; }
+  .row.enter, .row.leave { opacity:0; }
+  .row .nm { left:301.6px; top:2px; font-size:36.83px; }   /* 29 pt */
+  .row .tm { left:803px; top:2.5px; font-size:33.02px; font-variant-numeric:tabular-nums; }
+  .row .zn { left:231.5px; top:1px; font-size:33.02px; }   /* 26 pt */
+  .row .ring { left:275.2px; top:0; width:33.2px; height:33.2px; margin:-16.6px 0 0 -16.6px; border-radius:50%; border:3.1px solid #fff; background:var(--rowbg,#666); }
+  .row.dest .ring { border:3.1px solid #fff; background:radial-gradient(circle, #fff 0 10.9px, var(--dark) 11.4px); }
+  .row.req:not(.dest) .ring { background:radial-gradient(circle, #FF9900 0 10.4px, var(--rowbg,#666) 10.9px); border-color:#fff; }
+  .dash { background:#fff; width:17.2px; left:266.6px; }
+  .seg { background:#fff; width:17.2px; left:266.6px; }
+  .chev { width:21px; height:12px; left:264.7px; overflow:visible; }
+  .row:not(.dest) .nm, .row:not(.dest) .ring, .row:not(.dest) .tm, .row:not(.dest) .zn { cursor:pointer; }
+  #off { left:170px; top:8px; font-size:16px; color:#f88; display:none; }
+  #hint { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); background:#000a; color:#fff; padding:8px 16px; border-radius:20px; font:14px/1.2 sans-serif; display:none; z-index:9; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="panel"><div id="stage">
+  <div id="band-mid"></div>
+  <div id="segs"></div>
+  <div id="rows"></div>
+  <div id="leftcol"></div>
+  <div id="lineno" class="t0">–</div><div id="uline"></div>
+  <img id="logo" src="/img/logo.png" alt="">
+  <div id="clock"><span id="hh">--</span>:<span id="mm">--</span></div>
+  <div id="off">Spojení s APEXem ztraceno…</div>
+</div></div>
+<div id="hint">🔊 Klikněte pro zapnutí zvuku hlášení</div>
+<script>
+const P = new URLSearchParams(location.search);
+const FORCE_AUDIO = P.get('audio') === '1', MUTE = P.get('audio') === '0';
+const U = 10000;                                         // 1 jednotka stage = 10 000 EMU
+const u = v => (v / U).toFixed(3) + 'px';
+// středy řádků (EMU) – kruhy z prezentace
+const Y = { dest: 457000, s3: 1485000, s2: 2586000, s1: 3655000, bot: 4671000 };
+const SLOT = [Y.bot, Y.s1, Y.s2, Y.s3];
+const BAND_TOP = 1054850, BAND_BOT = 4218225, SLIDE_H = 5143500;
+const bg = y => (y > BAND_TOP && y < BAND_BOT) ? '#666666' : '#434343';
+const stage = document.getElementById('stage'), panel = document.getElementById('panel');
+const rowsEl = document.getElementById('rows'), segsEl = document.getElementById('segs');
+const dom = new Map();
+let lastSeq = -1, audio = null;
+
+function fit() { stage.style.transform = `scale(${panel.clientWidth / 914.4})`; }
+addEventListener('resize', fit); fit();
+
+function mkRow(kind, r) {
+  const el = document.createElement('div');
+  el.className = 'row ' + kind + ' enter';
+  el.innerHTML = '<div class="ring"></div><div class="nm t"></div>' + (kind === 'dest' ? '' : '<div class="tm t"></div><div class="zn t"></div>');
+  rowsEl.appendChild(el);
+  return el;
+}
+function fillRow(el, r) {
+  el.querySelector('.nm').textContent = r.name;
+  const tm = el.querySelector('.tm'), zn = el.querySelector('.zn');
+  if (tm) tm.textContent = r.time || '';
+  if (zn) zn.textContent = r.zone || '';
+}
+function dash(y0, y1) { const d = document.createElement('div'); d.className = 'dash'; d.style.top = u(y0); d.style.height = u(y1 - y0); segsEl.appendChild(d); }
+function seg(y0, y1) { const d = document.createElement('div'); d.className = 'seg'; d.style.top = u(y0); d.style.height = u(y1 - y0); segsEl.appendChild(d); }
+function chev(y, col) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'chev'); s.setAttribute('viewBox', '-10.5 0 21 12');
+  s.style.top = u(y);
+  s.innerHTML = `<path d="M-9.2 8 L0 2.2 L9.2 8" fill="none" stroke="${col || bg(y)}" stroke-width="3.6" stroke-linejoin="miter"/>`;
+  segsEl.appendChild(s);
+}
+
+function render(s) {
+  document.getElementById('lineno').textContent = s.line || '';
+  const [hh, mm] = s.clock.split(':');
+  document.getElementById('hh').textContent = hh; document.getElementById('mm').textContent = mm;
+  const want = [];
+  if (s.dest) want.push(['d:' + s.dest.name, 'dest', { name: s.dest.name }, Y.dest]);
+  if (s.bottom) want.push(['i' + s.bottom.idx, 'bottom', s.bottom, Y.bot]);
+  s.upcoming.forEach((r, k) => want.push(['i' + r.idx, 'up', r, SLOT[k + 1]]));
+  const keys = new Set(want.map(w => w[0]));
+  for (const [k, el] of dom) if (!keys.has(k)) { el.classList.add('leave'); dom.delete(k); setTimeout(() => el.remove(), 850); }
+  for (const [key, kind, r, y] of want) {
+    let el = dom.get(key);
+    if (!el) {
+      el = mkRow(kind, r); dom.set(key, el);
+      el.style.top = u(kind === 'dest' ? y : y - 1000000);      // nový řádek "vyjede" shora
+      void el.offsetHeight;
+    }
+    el.classList.remove('enter');
+    el.className = 'row ' + kind + (r.req ? ' req' : '');
+    fillRow(el, r);
+    el.style.setProperty('--rowbg', bg(y));
+    el.style.top = u(y);
+  }
+  // svislá čára: plná, nebo (jsou-li další zastávky skryté) kmen – dvě čárky – plná od okraje světlého pásu
+  segsEl.innerHTML = '';
+  if (s.dest && s.bottom) {
+    const ys = [Y.bot]; s.upcoming.forEach((_, k) => ys.push(SLOT[k + 1]));
+    const top = ys[ys.length - 1];
+    if (s.hidden) {
+      seg(Y.dest, 745000); dash(808300, 868300); dash(931600, 991600);
+      seg(BAND_TOP, SLIDE_H);                           // pruh navazuje na čárky a pokračuje přes všechny kruhy
+    } else seg(Y.dest, SLIDE_H);
+    for (let k = 0; k < ys.length - 1; k++) chev((ys[k] + ys[k + 1]) / 2 - 66000);
+    if (!s.hidden) chev(BAND_TOP - 30000, '#666');
+  }
+  if (s.ann && s.ann.seq !== lastSeq) {
+    const first = lastSeq === -1; lastSeq = s.ann.seq;
+    if (!first && s.ann.file && (FORCE_AUDIO || (!s.local_audio && !MUTE))) playAnn(s.ann.file);
+  }
+}
+function playAnn(f) {
+  try { if (audio) audio.pause(); audio = new Audio('/audio/' + encodeURIComponent(f));
+    audio.play().then(() => { document.getElementById('hint').style.display = 'none'; }).catch(() => { document.getElementById('hint').style.display = 'block'; }); } catch (e) {}
+}
+document.getElementById('hint').onclick = () => { document.getElementById('hint').style.display = 'none'; if (audio) audio.play().catch(() => {}); };
+let fails = 0;
+async function poll() {
+  try { const r = await fetch('/state', { cache: 'no-store' }); const s = await r.json(); fails = 0; document.getElementById('off').style.display = 'none'; render(s); }
+  catch (e) { if (++fails > 3) document.getElementById('off').style.display = 'block'; }
+  setTimeout(poll, 250);
+}
+poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Zastávky na znamení</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f3f4f6;--ink:#1f2933;--mut:#6b7785;--line:#d9dde3;--acc:#ff9900;--dark:#353535}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+header{background:var(--dark);color:#fff;padding:16px 24px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:#cfcfcf;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:20px}.panel{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0001}
+input[type=text]{width:100%;font:inherit;font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:8px}input:focus{outline:0;border-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 11px;cursor:pointer;font-size:14px}.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;color:var(--mut);font-size:14px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;cursor:pointer}
+.list{margin-top:8px}.it{display:flex;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:hover{background:#fafafa}.dot{width:22px;height:22px;border-radius:50%;border:3px solid #999;background:#fff;flex:none}.it.on .dot{background:var(--acc);border-color:#fff;box-shadow:0 0 0 2px #999}
+.nm{flex:1;font-weight:600}.ls{color:var(--mut);font-size:13px}
+</style></head><body>
+<header><h1>Zastávky na znamení</h1><p>Označená zastávka má na panelu oranžové kolečko (platí pro všechny linky a směry). Klikněte na zastávku. (Přístup jen pro správce.)</p></header>
+<main><div id="lg" class="panel" style="max-width:360px;margin:40px auto"><b>Heslo správce</b><p><input id="ap" type="password" autocomplete="off" style="width:100%;font:inherit;font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:8px"></p><button onclick="login()">Pokračovat</button> <span id="er" style="color:#c00"></span></div>
+<div class="panel" id="app" style="display:none">
+<input id="q" type="text" placeholder="Hledat zastávku…" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div class="bar"><span id="cnt"></span><button onclick="bulk(true)">Označit všechny zobrazené</button><button onclick="bulk(false)">Zrušit označení zobrazených</button><label><input type="checkbox" id="only"> jen označené</label></div>
+<div class="list" id="list"></div></div></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=[],R=new Set(),line='',T='';const B=location.pathname.replace(/\/znameni\/?$/,'');
+async function login(){const j=await (await fetch(B+'/api/login',{method:'POST',body:JSON.stringify({heslo:$('ap').value})})).json();if(j.ok){T=j.token;$('lg').style.display='none';$('app').style.display='block';load()}else $('er').textContent=j.msg}
+$('ap').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+async function load(){const j=await (await fetch(B+'/api/zn',{headers:{'X-Token':T}})).json();S=j.stops;R=new Set(j.req);
+ const ls=[...new Set(S.flatMap(s=>s.lines))].sort((a,b)=>(parseInt(a)||9999)-(parseInt(b)||9999)||a.localeCompare(b));
+ $('chips').innerHTML=`<span class="chip on" data-l="">všechny linky</span>`+ls.map(l=>`<span class="chip" data-l="${esc(l)}">${esc(l)}</span>`).join('');
+ $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{line=c.dataset.l;$('chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));draw()});draw()}
+function shown(){const q=$('q').value.toLowerCase();return S.filter(s=>(!line||s.lines.includes(line))&&(!q||s.name.toLowerCase().includes(q))&&(!$('only').checked||R.has(s.name)))}
+function draw(){const L=shown();$('cnt').textContent=`${L.length} zastávek · na znamení: ${R.size}`;
+ $('list').innerHTML=L.map(s=>`<div class="it ${R.has(s.name)?'on':''}" data-n="${esc(s.name)}"><span class="dot"></span><span class="nm">${esc(s.name)}</span><span class="ls">linky ${esc(s.lines.join(', '))}</span></div>`).join('');
+ $('list').querySelectorAll('.it').forEach(e=>e.onclick=()=>set(e.dataset.n,!R.has(e.dataset.n)))}
+async function set(n,on){on?R.add(n):R.delete(n);await fetch(B+'/api/req',{method:'POST',headers:{'X-Token':T},body:JSON.stringify({name:n,on})});draw()}
+async function bulk(on){for(const s of shown())if(R.has(s.name)!==on){on?R.add(s.name):R.delete(s.name);await fetch(B+'/api/req',{method:'POST',headers:{'X-Token':T},body:JSON.stringify({name:s.name,on})})}draw()}
+$('q').oninput=draw;$('only').onchange=draw;
+</script></body></html>

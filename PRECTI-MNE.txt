@@ -1,0 +1,34 @@
+APEX SIMULATOR – INSTALACE Z GITHUBU (soukromy repozitar fifo1280/APEXSIMULACE)
+===========================================================================
+
+AUTOR (JEDNOU)
+  1) Nahrajte OBSAH teto slozky (app.py, apexsim, assets, data, web, APEX-Instalator-*, ...) do KORENE repozitare.
+     Soubor .gitignore je pripraven (nenahraji se hesla ridicu ani protokol).
+  2) Vytvorte pristupovy token jen pro cteni:
+     GitHub -> Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> Generate new token
+       - Repository access: Only select repositories -> APEXSIMULACE
+       - Permissions -> Repository permissions -> Contents: Read-only
+       - Expiration: podle chuti (po vyprseni vygenerujte novy a rozeslete znovu)
+     Token zkopirujte (zacina github_pat_...). Kdykoliv jej muzete smazat = pristup zmizi.
+  3) Uzivatelum poslete jen DVA soubory: instalator pro jejich system a token
+     (bud soubor token.txt umisteny vedle instalatoru, nebo jim token poslete zvlast a vlozi ho pri instalaci).
+  Aktualizace: zmeny nahrajete do repozitare a uzivatel znovu spusti instalator (ridici a nastaveni zustanou).
+
+WINDOWS
+  Dvojklik na APEX-Instalator-Windows.bat (kdyz Windows ukaze "Chraneno pocitac": Dalsi informace -> Presto spustit).
+  Nainstaluje Python, stahne program, knihovny, vytvori ikonu na plose. Potrebuje internet.
+
+macOS
+  Apple blokuje soubory stazene z internetu. Nejjednodussi je instalaci spustit v Terminalu
+  (nic se neblokuje) – vlozte jeden radek (TOKEN nahradte svym tokenem):
+
+    APEX_TOKEN=TOKEN bash -c "$(curl -fsSL -H "Authorization: Bearer TOKEN" -H "Accept: application/vnd.github.raw" https://api.github.com/repos/fifo1280/APEXSIMULACE/contents/APEX-Instalator-macOS.command)"
+
+  Nebo se staženým souborem: v Terminalu  xattr -dr com.apple.quarantine ~/Downloads/APEX-Instalator-macOS.command
+  a pak  bash ~/Downloads/APEX-Instalator-macOS.command   (nebo pravy klik -> Otevrit -> Otevrit).
+  Pri instalaci Pythonu se Mac zepta na heslo spravce. Pak uz je aplikace "APEX simulator"
+  ve slozce Aplikace (~/Applications) a na plose a spousti se dvojklikem.
+
+RIDICI NA DALSICH POCITACICH
+  Viz README (Sdileni ridicu): ve sprave ridicu stahnete drivers.json, nahrajete na neverejnou adresu
+  a adresu dejte do data/remote_url.txt v repozitari – dalsi ridice pak pridavate bez noveho balicku.

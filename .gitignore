@@ -1,0 +1,14 @@
+# lokální data, hesla a protokoly se nenahrávají
+.venv/
+__pycache__/
+*.pyc
+data/users.json
+data/znameni.json
+data/admin_path.txt
+data/log.csv
+data/remote_cache.json
+prehled_sluzeb.pdf
+token.txt
+.buildenv/
+build/
+dist/

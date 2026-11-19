@@ -1,0 +1,3446 @@
+[
+ {
+  "kind": "CUR",
+  "name": "Úvozní",
+  "key": "uvozni",
+  "file": "cur_uvozni.mp3",
+  "orig": "Úvozní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Čechova",
+  "key": "cechova",
+  "file": "cur_cechova.mp3",
+  "orig": "Čechova"
+ },
+ {
+  "kind": "CUR",
+  "name": "České Mládeže",
+  "key": "ceske mladeze",
+  "file": "cur_ceske_mladeze.mp3",
+  "orig": "České Mládeže"
+ },
+ {
+  "kind": "CUR",
+  "name": "Českolipská",
+  "key": "ceskolipska",
+  "file": "cur_ceskolipska.mp3",
+  "orig": "Českolipská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Šaldovo Náměstí",
+  "key": "saldovo namesti",
+  "file": "cur_saldovo_namesti.mp3",
+  "orig": "Šaldovo Náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ševčíkova",
+  "key": "sevcikova",
+  "file": "cur_sevcikova.mp3",
+  "orig": "Ševčíkova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Šimonovice",
+  "key": "simonovice",
+  "file": "cur_simonovice.mp3",
+  "orig": "Šimonovice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Škola Kateřinky",
+  "key": "skola katerinky",
+  "file": "cur_skola_katerinky.mp3",
+  "orig": "Škola Kateřinky"
+ },
+ {
+  "kind": "CUR",
+  "name": "Školní",
+  "key": "skolni",
+  "file": "cur_skolni.mp3",
+  "orig": "Školní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Žižkovo Náměstí",
+  "key": "zizkovo namesti",
+  "file": "cur_zizkovo_namesti.mp3",
+  "orig": "Žižkovo Náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Žitavská",
+  "key": "zitavska",
+  "file": "cur_zitavska.mp3",
+  "orig": "Žitavská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Americká",
+  "key": "americka",
+  "file": "cur_americka.mp3",
+  "orig": "Americká"
+ },
+ {
+  "kind": "CUR",
+  "name": "Aréna",
+  "key": "arena",
+  "file": "cur_arena.mp3",
+  "orig": "Aréna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Březová Alej",
+  "key": "brezova alej",
+  "file": "cur_brezova_alej.mp3",
+  "orig": "Březová Alej"
+ },
+ {
+  "kind": "CUR",
+  "name": "Babylon",
+  "key": "babylon",
+  "file": "cur_babylon.mp3",
+  "orig": "Babylon"
+ },
+ {
+  "kind": "CUR",
+  "name": "Baltská",
+  "key": "baltska",
+  "file": "cur_baltska.mp3",
+  "orig": "Baltská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Banskobystrická",
+  "key": "banskobystricka",
+  "file": "cur_banskobystricka.mp3",
+  "orig": "Banskobystrická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Bedřichov Maliník",
+  "key": "bedrichov malinik",
+  "file": "cur_bedrichov_malinik.mp3",
+  "orig": "Bedřichov Maliník"
+ },
+ {
+  "kind": "CUR",
+  "name": "Bedřichov Odbočka",
+  "key": "bedrichov odbocka",
+  "file": "cur_bedrichov_odbocka.mp3",
+  "orig": "Bedřichov Odbočka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Bedřichov Stadion",
+  "key": "bedrichov stadion",
+  "file": "cur_bedrichov_stadion.mp3",
+  "orig": "Bedřichov Stadion"
+ },
+ {
+  "kind": "CUR",
+  "name": "Blanická",
+  "key": "blanicka",
+  "file": "cur_blanicka.mp3",
+  "orig": "Blanická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Botanická Zahrada",
+  "key": "botanicka zahrada",
+  "file": "cur_botanicka_zahrada.mp3",
+  "orig": "Botanická Zahrada"
+ },
+ {
+  "kind": "CUR",
+  "name": "Broumovská",
+  "key": "broumovska",
+  "file": "cur_broumovska.mp3",
+  "orig": "Broumovská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Dožínková",
+  "key": "dozinkova",
+  "file": "cur_dozinkova.mp3",
+  "orig": "Dožínková"
+ },
+ {
+  "kind": "CUR",
+  "name": "Dobiášova",
+  "key": "dobiasova",
+  "file": "cur_dobiasova.mp3",
+  "orig": "Dobiášova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Dolní Hanychov",
+  "key": "dolni hanychov",
+  "file": "cur_dolni_hanychov.mp3",
+  "orig": "Dolní Hanychov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Domažlická",
+  "key": "domazlicka",
+  "file": "cur_domazlicka.mp3",
+  "orig": "Domažlická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Dopravní Hřiště",
+  "key": "dopravni hriste",
+  "file": "cur_dopravni_hriste.mp3",
+  "orig": "Dopravní Hřiště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubí Mlýn",
+  "key": "doubi mlyn",
+  "file": "cur_doubi_mlyn.mp3",
+  "orig": "Doubí Mlýn"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubí Obilná",
+  "key": "doubi obilna",
+  "file": "cur_doubi_obilna.mp3",
+  "orig": "Doubí Obilná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubí Pošta",
+  "key": "doubi posta",
+  "file": "cur_doubi_posta.mp3",
+  "orig": "Doubí Pošta"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubí Sídliště",
+  "key": "doubi sidliste",
+  "file": "cur_doubi_sidliste.mp3",
+  "orig": "Doubí Sídliště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubí UCT",
+  "key": "doubi uct",
+  "file": "cur_doubi_uct.mp3",
+  "orig": "Doubí UCT"
+ },
+ {
+  "kind": "CUR",
+  "name": "Doubská",
+  "key": "doubska",
+  "file": "cur_doubska.mp3",
+  "orig": "Doubská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "cur_fugnerova.mp3",
+  "orig": "Fügnerova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Františkov Škola",
+  "key": "frantiskov skola",
+  "file": "cur_frantiskov_skola.mp3",
+  "orig": "Františkov Škola"
+ },
+ {
+  "kind": "CUR",
+  "name": "Františkov Sídliště",
+  "key": "frantiskov sidliste",
+  "file": "cur_frantiskov_sidliste.mp3",
+  "orig": "Františkov Sídliště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "cur_fugnerova_2.mp3",
+  "orig": "Fügnerova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Globus",
+  "key": "globus",
+  "file": "cur_globus.mp3",
+  "orig": "Globus"
+ },
+ {
+  "kind": "CUR",
+  "name": "Hanychov Kostel",
+  "key": "hanychov kostel",
+  "file": "cur_hanychov_kostel.mp3",
+  "orig": "Hanychov Kostel"
+ },
+ {
+  "kind": "CUR",
+  "name": "Harcov Kostel",
+  "key": "harcov kostel",
+  "file": "cur_harcov_kostel.mp3",
+  "orig": "Harcov Kostel"
+ },
+ {
+  "kind": "CUR",
+  "name": "Harcov Myslivna",
+  "key": "harcov myslivna",
+  "file": "cur_harcov_myslivna.mp3",
+  "orig": "Harcov Myslivna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Harcov Střelnice",
+  "key": "harcov strelnice",
+  "file": "cur_harcov_strelnice.mp3",
+  "orig": "Harcov Střelnice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Herbenova",
+  "key": "herbenova",
+  "file": "cur_herbenova.mp3",
+  "orig": "Herbenova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Hlávkova",
+  "key": "hlavkova",
+  "file": "cur_hlavkova.mp3",
+  "orig": "Hlávkova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Horní Hanychov",
+  "key": "horni hanychov",
+  "file": "cur_horni_hanychov.mp3",
+  "orig": "Horní Hanychov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Horní Kopečná",
+  "key": "horni kopecna",
+  "file": "cur_horni_kopecna.mp3",
+  "orig": "Horní Kopečná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Hostina Obrů",
+  "key": "hostina obru",
+  "file": "cur_hostina_obru.mp3",
+  "orig": "Hostina Obrů"
+ },
+ {
+  "kind": "CUR",
+  "name": "Hrdinů",
+  "key": "hrdinu",
+  "file": "cur_hrdinu.mp3",
+  "orig": "Hrdinů"
+ },
+ {
+  "kind": "CUR",
+  "name": "Hrubínova",
+  "key": "hrubinova",
+  "file": "cur_hrubinova.mp3",
+  "orig": "Hrubínova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Husitská",
+  "key": "husitska",
+  "file": "cur_husitska.mp3",
+  "orig": "Husitská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Husova",
+  "key": "husova",
+  "file": "cur_husova.mp3",
+  "orig": "Husova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Janův Důl",
+  "key": "januv dul",
+  "file": "cur_januv_dul.mp3",
+  "orig": "Janův Důl"
+ },
+ {
+  "kind": "CUR",
+  "name": "Janův Most",
+  "key": "januv most",
+  "file": "cur_januv_most.mp3",
+  "orig": "Janův Most"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ječná",
+  "key": "jecna",
+  "file": "cur_jecna.mp3",
+  "orig": "Ječná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Jeřmanická",
+  "key": "jermanicka",
+  "file": "cur_jermanicka.mp3",
+  "orig": "Jeřmanická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ježkova",
+  "key": "jezkova",
+  "file": "cur_jezkova.mp3",
+  "orig": "Ježkova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Jedlová",
+  "key": "jedlova",
+  "file": "cur_jedlova.mp3",
+  "orig": "Jedlová"
+ },
+ {
+  "kind": "CUR",
+  "name": "Jiráskova",
+  "key": "jiraskova",
+  "file": "cur_jiraskova.mp3",
+  "orig": "Jiráskova"
+ },
+ {
+  "kind": "KZ",
+  "name": "Šimonovice",
+  "key": "simonovice",
+  "file": "kz_simonovice.mp3",
+  "orig": "KZ Šimonovice"
+ },
+ {
+  "kind": "KZ",
+  "name": "Škola Kateřinky",
+  "key": "skola katerinky",
+  "file": "kz_skola_katerinky.mp3",
+  "orig": "KZ Škola Kateřinky"
+ },
+ {
+  "kind": "KZ",
+  "name": "Americká",
+  "key": "americka",
+  "file": "kz_americka.mp3",
+  "orig": "KZ Americká"
+ },
+ {
+  "kind": "KZ",
+  "name": "Bauhaus",
+  "key": "bauhaus",
+  "file": "kz_bauhaus.mp3",
+  "orig": "KZ Bauhaus"
+ },
+ {
+  "kind": "KZ",
+  "name": "Bedřichov Stadion",
+  "key": "bedrichov stadion",
+  "file": "kz_bedrichov_stadion.mp3",
+  "orig": "KZ Bedřichov Stadion"
+ },
+ {
+  "kind": "KZ",
+  "name": "Broumovská",
+  "key": "broumovska",
+  "file": "kz_broumovska.mp3",
+  "orig": "KZ Broumovská"
+ },
+ {
+  "kind": "KZ",
+  "name": "Dolní Hanychov",
+  "key": "dolni hanychov",
+  "file": "kz_dolni_hanychov.mp3",
+  "orig": "KZ Dolní Hanychov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Doubí Sídliště",
+  "key": "doubi sidliste",
+  "file": "kz_doubi_sidliste.mp3",
+  "orig": "KZ Doubí Sídliště"
+ },
+ {
+  "kind": "KZ",
+  "name": "Fügnerova Přestup na NAD",
+  "key": "fugnerova prestup na nad",
+  "file": "kz_fugnerova_prestup_na_nad.mp3",
+  "orig": "KZ Fügnerova Přestup na NAD"
+ },
+ {
+  "kind": "KZ",
+  "name": "Fügnerova Přestup na tramvaj",
+  "key": "fugnerova prestup na tramvaj",
+  "file": "kz_fugnerova_prestup_na_tramvaj.mp3",
+  "orig": "KZ Fügnerova Přestup na tramvaj"
+ },
+ {
+  "kind": "KZ",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "kz_fugnerova.mp3",
+  "orig": "KZ Fügnerova"
+ },
+ {
+  "kind": "KZ",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "kz_fugnerova_2.mp3",
+  "orig": "KZ Fügnerova"
+ },
+ {
+  "kind": "KZ",
+  "name": "Globus",
+  "key": "globus",
+  "file": "kz_globus.mp3",
+  "orig": "KZ Globus"
+ },
+ {
+  "kind": "KZ",
+  "name": "Harcov Kostel",
+  "key": "harcov kostel",
+  "file": "kz_harcov_kostel.mp3",
+  "orig": "KZ Harcov Kostel"
+ },
+ {
+  "kind": "KZ",
+  "name": "Harcov Myslivna",
+  "key": "harcov myslivna",
+  "file": "kz_harcov_myslivna.mp3",
+  "orig": "KZ Harcov Myslivna"
+ },
+ {
+  "kind": "KZ",
+  "name": "Harcov Střelnice",
+  "key": "harcov strelnice",
+  "file": "kz_harcov_strelnice.mp3",
+  "orig": "KZ Harcov Střelnice"
+ },
+ {
+  "kind": "KZ",
+  "name": "Horní Hanychov",
+  "key": "horni hanychov",
+  "file": "kz_horni_hanychov.mp3",
+  "orig": "KZ Horní Hanychov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Jablonec n. N. Tyršovy Sady",
+  "key": "jablonec n n tyrsovy sady",
+  "file": "kz_jablonec_n_n_tyrsovy_sady.mp3",
+  "orig": "KZ Jablonec n. N. Tyršovy Sady"
+ },
+ {
+  "kind": "KZ",
+  "name": "Karlov",
+  "key": "karlov",
+  "file": "kz_karlov.mp3",
+  "orig": "KZ Karlov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Králův Háj",
+  "key": "kraluv haj",
+  "file": "kz_kraluv_haj.mp3",
+  "orig": "KZ Králův Háj"
+ },
+ {
+  "kind": "KZ",
+  "name": "Krásná Studánka",
+  "key": "krasna studanka",
+  "file": "kz_krasna_studanka.mp3",
+  "orig": "KZ Krásná Studánka"
+ },
+ {
+  "kind": "KZ",
+  "name": "Kunratice Mšenská",
+  "key": "kunratice msenska",
+  "file": "kz_kunratice_msenska.mp3",
+  "orig": "KZ Kunratice Mšenská"
+ },
+ {
+  "kind": "KZ",
+  "name": "Kunratická Sídliště",
+  "key": "kunraticka sidliste",
+  "file": "kz_kunraticka_sidliste.mp3",
+  "orig": "KZ Kunratická Sídliště"
+ },
+ {
+  "kind": "KZ",
+  "name": "Lidové Sady - Zoo",
+  "key": "lidove sady zoo",
+  "file": "kz_lidove_sady_zoo.mp3",
+  "orig": "KZ Lidové Sady - Zoo"
+ },
+ {
+  "kind": "KZ",
+  "name": "Machnín žel. zast",
+  "key": "machnin zel zast",
+  "file": "kz_machnin_zel_zast.mp3",
+  "orig": "KZ Machnín žel. zast"
+ },
+ {
+  "kind": "KZ",
+  "name": "Novina",
+  "key": "novina",
+  "file": "kz_novina.mp3",
+  "orig": "KZ Novina"
+ },
+ {
+  "kind": "KZ",
+  "name": "OC NISA",
+  "key": "oc nisa",
+  "file": "kz_oc_nisa.mp3",
+  "orig": "KZ OC NISA"
+ },
+ {
+  "kind": "KZ",
+  "name": "Ostašov",
+  "key": "ostasov",
+  "file": "kz_ostasov.mp3",
+  "orig": "KZ Ostašov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Pavlovice Kžižovatka",
+  "key": "pavlovice kzizovatka",
+  "file": "kz_pavlovice_kzizovatka.mp3",
+  "orig": "KZ Pavlovice Kžižovatka"
+ },
+ {
+  "kind": "KZ",
+  "name": "Pavlovice Letná",
+  "key": "pavlovice letna",
+  "file": "kz_pavlovice_letna.mp3",
+  "orig": "KZ Pavlovice Letná"
+ },
+ {
+  "kind": "KZ",
+  "name": "Pekárny",
+  "key": "pekarny",
+  "file": "kz_pekarny.mp3",
+  "orig": "KZ Pekárny"
+ },
+ {
+  "kind": "KZ",
+  "name": "Pilínkov",
+  "key": "pilinkov",
+  "file": "kz_pilinkov.mp3",
+  "orig": "KZ Pilínkov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Prům. Zóna Jih",
+  "key": "prum zona jih",
+  "file": "kz_prum_zona_jih.mp3",
+  "orig": "KZ Prům. Zóna Jih"
+ },
+ {
+  "kind": "KZ",
+  "name": "Prům. Zóna Sever",
+  "key": "prum zona sever",
+  "file": "kz_prum_zona_sever.mp3",
+  "orig": "KZ Prům. Zóna Sever"
+ },
+ {
+  "kind": "KZ",
+  "name": "Radčice",
+  "key": "radcice",
+  "file": "kz_radcice.mp3",
+  "orig": "KZ Radčice"
+ },
+ {
+  "kind": "KZ",
+  "name": "Rudolfov",
+  "key": "rudolfov",
+  "file": "kz_rudolfov.mp3",
+  "orig": "KZ Rudolfov"
+ },
+ {
+  "kind": "KZ",
+  "name": "Ruprechtice Sídliště",
+  "key": "ruprechtice sidliste",
+  "file": "kz_ruprechtice_sidliste.mp3",
+  "orig": "KZ Ruprechtice Sídliště"
+ },
+ {
+  "kind": "KZ",
+  "name": "Stráž n.N",
+  "key": "straz n n",
+  "file": "kz_straz_n_n.mp3",
+  "orig": "KZ Stráž n.N"
+ },
+ {
+  "kind": "KZ",
+  "name": "U Krematoria",
+  "key": "u krematoria",
+  "file": "kz_u_krematoria.mp3",
+  "orig": "KZ U Krematoria"
+ },
+ {
+  "kind": "KZ",
+  "name": "U Pramenů",
+  "key": "u pramenu",
+  "file": "kz_u_pramenu.mp3",
+  "orig": "KZ U Pramenů"
+ },
+ {
+  "kind": "KZ",
+  "name": "Viadukt",
+  "key": "viadukt",
+  "file": "kz_viadukt.mp3",
+  "orig": "KZ Viadukt"
+ },
+ {
+  "kind": "KZ",
+  "name": "Vratislavice nad Nisou Výhybna",
+  "key": "vratislavice nad nisou vyhybna",
+  "file": "kz_vratislavice_nad_nisou_vyhybna.mp3",
+  "orig": "KZ Vratislavice nad Nisou Výhybna"
+ },
+ {
+  "kind": "KZ",
+  "name": "Zelené Údolí",
+  "key": "zelene udoli",
+  "file": "kz_zelene_udoli.mp3",
+  "orig": "KZ Zelené Údolí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kadlická",
+  "key": "kadlicka",
+  "file": "cur_kadlicka.mp3",
+  "orig": "Kadlická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kamenická",
+  "key": "kamenicka",
+  "file": "cur_kamenicka.mp3",
+  "orig": "Kamenická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Karlinky",
+  "key": "karlinky",
+  "file": "cur_karlinky.mp3",
+  "orig": "Karlinky"
+ },
+ {
+  "kind": "CUR",
+  "name": "Karlov",
+  "key": "karlov",
+  "file": "cur_karlov.mp3",
+  "orig": "Karlov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Karlovská",
+  "key": "karlovska",
+  "file": "cur_karlovska.mp3",
+  "orig": "Karlovská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kateřinky Křižovatka",
+  "key": "katerinky krizovatka",
+  "file": "cur_katerinky_krizovatka.mp3",
+  "orig": "Kateřinky Křižovatka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kateřinky Lesní Správa",
+  "key": "katerinky lesni sprava",
+  "file": "cur_katerinky_lesni_sprava.mp3",
+  "orig": "Kateřinky Lesní Správa"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kateřinky Učiliště",
+  "key": "katerinky uciliste",
+  "file": "cur_katerinky_uciliste.mp3",
+  "orig": "Kateřinky Učiliště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kateřinky Zlatá Ulička",
+  "key": "katerinky zlata ulicka",
+  "file": "cur_katerinky_zlata_ulicka.mp3",
+  "orig": "Kateřinky Zlatá Ulička"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kavkazská",
+  "key": "kavkazska",
+  "file": "cur_kavkazska.mp3",
+  "orig": "Kavkazská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Klášterní",
+  "key": "klasterni",
+  "file": "cur_klasterni.mp3",
+  "orig": "Klášterní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Košická",
+  "key": "kosicka",
+  "file": "cur_kosicka.mp3",
+  "orig": "Košická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kovošrot",
+  "key": "kovosrot",
+  "file": "cur_kovosrot.mp3",
+  "orig": "Kovošrot"
+ },
+ {
+  "kind": "CUR",
+  "name": "Králův Háj",
+  "key": "kraluv haj",
+  "file": "cur_kraluv_haj.mp3",
+  "orig": "Králův Háj"
+ },
+ {
+  "kind": "CUR",
+  "name": "Krásná Studánka, Švetková",
+  "key": "krasna studanka svetkova",
+  "file": "cur_krasna_studanka_svetkova.mp3",
+  "orig": "Krásná Studánka, Švetková"
+ },
+ {
+  "kind": "CUR",
+  "name": "Krásná Studánka, Kovárna",
+  "key": "krasna studanka kovarna",
+  "file": "cur_krasna_studanka_kovarna.mp3",
+  "orig": "Krásná Studánka, Kovárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Krásná Studánka",
+  "key": "krasna studanka",
+  "file": "cur_krasna_studanka.mp3",
+  "orig": "Krásná Studánka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Krejčího",
+  "key": "krejciho",
+  "file": "cur_krejciho.mp3",
+  "orig": "Krejčího"
+ },
+ {
+  "kind": "CUR",
+  "name": "Krkonošská",
+  "key": "krkonosska",
+  "file": "cur_krkonosska.mp3",
+  "orig": "Krkonošská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kryštofovo Údolí lom",
+  "key": "krystofovo udoli lom",
+  "file": "cur_krystofovo_udoli_lom.mp3",
+  "orig": "Kryštofovo Údolí lom"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kryštofovo Údolí ob. úřad",
+  "key": "krystofovo udoli ob urad",
+  "file": "cur_krystofovo_udoli_ob_urad.mp3",
+  "orig": "Kryštofovo Údolí ob. úřad"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kryštofovo Údolí",
+  "key": "krystofovo udoli",
+  "file": "cur_krystofovo_udoli.mp3",
+  "orig": "Kryštofovo Údolí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kubelíkova",
+  "key": "kubelikova",
+  "file": "cur_kubelikova.mp3",
+  "orig": "Kubelíkova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kunratice Mšenská",
+  "key": "kunratice msenska",
+  "file": "cur_kunratice_msenska.mp3",
+  "orig": "Kunratice Mšenská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kunratická Sídliště",
+  "key": "kunraticka sidliste",
+  "file": "cur_kunraticka_sidliste.mp3",
+  "orig": "Kunratická Sídliště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kynologické Cvičiště",
+  "key": "kynologicke cviciste",
+  "file": "cur_kynologicke_cviciste.mp3",
+  "orig": "Kynologické Cvičiště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Kyselka",
+  "key": "kyselka",
+  "file": "cur_kyselka.mp3",
+  "orig": "Kyselka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Lékárna",
+  "key": "lekarna",
+  "file": "cur_lekarna.mp3",
+  "orig": "Lékárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Lesní Správa",
+  "key": "lesni sprava",
+  "file": "cur_lesni_sprava.mp3",
+  "orig": "Lesní Správa"
+ },
+ {
+  "kind": "CUR",
+  "name": "Letná",
+  "key": "letna",
+  "file": "cur_letna.mp3",
+  "orig": "Letná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Lidové Sady - Zoo",
+  "key": "lidove sady zoo",
+  "file": "cur_lidove_sady_zoo.mp3",
+  "orig": "Lidové Sady - Zoo"
+ },
+ {
+  "kind": "CUR",
+  "name": "Mařanova",
+  "key": "maranova",
+  "file": "cur_maranova.mp3",
+  "orig": "Mařanova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Machnín žel. zast",
+  "key": "machnin zel zast",
+  "file": "cur_machnin_zel_zast.mp3",
+  "orig": "Machnín žel. zast"
+ },
+ {
+  "kind": "CUR",
+  "name": "Machnín Statek",
+  "key": "machnin statek",
+  "file": "cur_machnin_statek.mp3",
+  "orig": "Machnín Statek"
+ },
+ {
+  "kind": "CUR",
+  "name": "Machnín",
+  "key": "machnin",
+  "file": "cur_machnin.mp3",
+  "orig": "Machnín"
+ },
+ {
+  "kind": "CUR",
+  "name": "Malé Náměstí",
+  "key": "male namesti",
+  "file": "cur_male_namesti.mp3",
+  "orig": "Malé Náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Malodoubská",
+  "key": "malodoubska",
+  "file": "cur_malodoubska.mp3",
+  "orig": "Malodoubská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Melantrichova",
+  "key": "melantrichova",
+  "file": "cur_melantrichova.mp3",
+  "orig": "Melantrichova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Minkovice Žel. Přejezd",
+  "key": "minkovice zel prejezd",
+  "file": "cur_minkovice_zel_prejezd.mp3",
+  "orig": "Minkovice Žel. Přejezd"
+ },
+ {
+  "kind": "CUR",
+  "name": "Minkovice Kovárna",
+  "key": "minkovice kovarna",
+  "file": "cur_minkovice_kovarna.mp3",
+  "orig": "Minkovice Kovárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Minkovice Statek",
+  "key": "minkovice statek",
+  "file": "cur_minkovice_statek.mp3",
+  "orig": "Minkovice Statek"
+ },
+ {
+  "kind": "CUR",
+  "name": "Mlýnská",
+  "key": "mlynska",
+  "file": "cur_mlynska.mp3",
+  "orig": "Mlýnská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Mostecká",
+  "key": "mostecka",
+  "file": "cur_mostecka.mp3",
+  "orig": "Mostecká"
+ },
+ {
+  "kind": "CUR",
+  "name": "Muzeum Galerie Lázně",
+  "key": "muzeum galerie lazne",
+  "file": "cur_muzeum_galerie_lazne.mp3",
+  "orig": "Muzeum Galerie Lázně"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nádraží",
+  "key": "nadrazi",
+  "file": "cur_nadrazi.mp3",
+  "orig": "Nádraží"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nám. Dr. E. Beneše",
+  "key": "nam dr e benese",
+  "file": "cur_nam_dr_e_benese.mp3",
+  "orig": "Nám. Dr. E. Beneše"
+ },
+ {
+  "kind": "CUR",
+  "name": "NC GÉČKO",
+  "key": "nc gecko",
+  "file": "cur_nc_gecko.mp3",
+  "orig": "NC GÉČKO"
+ },
+ {
+  "kind": "CUR",
+  "name": "Na Kačírku",
+  "key": "na kacirku",
+  "file": "cur_na_kacirku.mp3",
+  "orig": "Na Kačírku"
+ },
+ {
+  "kind": "CUR",
+  "name": "Na Pískovně",
+  "key": "na piskovne",
+  "file": "cur_na_piskovne.mp3",
+  "orig": "Na Pískovně"
+ },
+ {
+  "kind": "CUR",
+  "name": "Na Srázu",
+  "key": "na srazu",
+  "file": "cur_na_srazu.mp3",
+  "orig": "Na Srázu"
+ },
+ {
+  "kind": "CUR",
+  "name": "Na Vršku",
+  "key": "na vrsku",
+  "file": "cur_na_vrsku.mp3",
+  "orig": "Na Vršku"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nádraží",
+  "key": "nadrazi",
+  "file": "cur_nadrazi_2.mp3",
+  "orig": "Nádraží"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nad Pianovkou",
+  "key": "nad pianovkou",
+  "file": "cur_nad_pianovkou.mp3",
+  "orig": "Nad Pianovkou"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nemocnice",
+  "key": "nemocnice",
+  "file": "cur_nemocnice.mp3",
+  "orig": "Nemocnice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nový Svět",
+  "key": "novy svet",
+  "file": "cur_novy_svet.mp3",
+  "orig": "Nový Svět"
+ },
+ {
+  "kind": "CUR",
+  "name": "Nová Ruda",
+  "key": "nova ruda",
+  "file": "cur_nova_ruda.mp3",
+  "orig": "Nová Ruda"
+ },
+ {
+  "kind": "CUR",
+  "name": "OC Nisa Kino",
+  "key": "oc nisa kino",
+  "file": "cur_oc_nisa_kino.mp3",
+  "orig": "OC Nisa Kino"
+ },
+ {
+  "kind": "CUR",
+  "name": "OC Nisa",
+  "key": "oc nisa",
+  "file": "cur_oc_nisa.mp3",
+  "orig": "OC Nisa"
+ },
+ {
+  "kind": "CUR",
+  "name": "Obchodní",
+  "key": "obchodni",
+  "file": "cur_obchodni.mp3",
+  "orig": "Obchodní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Obzor",
+  "key": "obzor",
+  "file": "cur_obzor.mp3",
+  "orig": "Obzor"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ostašov škola",
+  "key": "ostasov skola",
+  "file": "cur_ostasov_skola.mp3",
+  "orig": "Ostašov škola"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ostašov",
+  "key": "ostasov",
+  "file": "cur_ostasov.mp3",
+  "orig": "Ostašov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ostašovská",
+  "key": "ostasovska",
+  "file": "cur_ostasovska.mp3",
+  "orig": "Ostašovská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Úvozní",
+  "key": "uvozni",
+  "file": "pz_uvozni.mp3",
+  "orig": "PZ Úvozní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Čechova",
+  "key": "cechova",
+  "file": "pz_cechova.mp3",
+  "orig": "PZ Čechova"
+ },
+ {
+  "kind": "PZ",
+  "name": "České Mládeže",
+  "key": "ceske mladeze",
+  "file": "pz_ceske_mladeze.mp3",
+  "orig": "PZ České Mládeže"
+ },
+ {
+  "kind": "PZ",
+  "name": "Českolipská",
+  "key": "ceskolipska",
+  "file": "pz_ceskolipska.mp3",
+  "orig": "PZ Českolipská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Šaldovo Náměstí",
+  "key": "saldovo namesti",
+  "file": "pz_saldovo_namesti.mp3",
+  "orig": "PZ Šaldovo Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ševčíkova",
+  "key": "sevcikova",
+  "file": "pz_sevcikova.mp3",
+  "orig": "PZ Ševčíkova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Školní",
+  "key": "skolni",
+  "file": "pz_skolni.mp3",
+  "orig": "PZ Školní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Žižkovo Náměstí",
+  "key": "zizkovo namesti",
+  "file": "pz_zizkovo_namesti.mp3",
+  "orig": "PZ Žižkovo Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Žitavská",
+  "key": "zitavska",
+  "file": "pz_zitavska.mp3",
+  "orig": "PZ Žitavská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Americká",
+  "key": "americka",
+  "file": "pz_americka.mp3",
+  "orig": "PZ Americká"
+ },
+ {
+  "kind": "PZ",
+  "name": "Aréna",
+  "key": "arena",
+  "file": "pz_arena.mp3",
+  "orig": "PZ Aréna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Březová Alej",
+  "key": "brezova alej",
+  "file": "pz_brezova_alej.mp3",
+  "orig": "PZ Březová Alej"
+ },
+ {
+  "kind": "PZ",
+  "name": "Babylon",
+  "key": "babylon",
+  "file": "pz_babylon.mp3",
+  "orig": "PZ Babylon"
+ },
+ {
+  "kind": "PZ",
+  "name": "Baltská",
+  "key": "baltska",
+  "file": "pz_baltska.mp3",
+  "orig": "PZ Baltská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Banskobystrická",
+  "key": "banskobystricka",
+  "file": "pz_banskobystricka.mp3",
+  "orig": "PZ Banskobystrická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Bedřichov Maliník",
+  "key": "bedrichov malinik",
+  "file": "pz_bedrichov_malinik.mp3",
+  "orig": "PZ Bedřichov Maliník"
+ },
+ {
+  "kind": "PZ",
+  "name": "Bedřichov Odbočka",
+  "key": "bedrichov odbocka",
+  "file": "pz_bedrichov_odbocka.mp3",
+  "orig": "PZ Bedřichov Odbočka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Blanická",
+  "key": "blanicka",
+  "file": "pz_blanicka.mp3",
+  "orig": "PZ Blanická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Botanická Zahrada",
+  "key": "botanicka zahrada",
+  "file": "pz_botanicka_zahrada.mp3",
+  "orig": "PZ Botanická Zahrada"
+ },
+ {
+  "kind": "PZ",
+  "name": "Brandl",
+  "key": "brandl",
+  "file": "pz_brandl.mp3",
+  "orig": "PZ Brandl"
+ },
+ {
+  "kind": "PZ",
+  "name": "Dožinková",
+  "key": "dozinkova",
+  "file": "pz_dozinkova.mp3",
+  "orig": "PZ Dožinková"
+ },
+ {
+  "kind": "PZ",
+  "name": "Dobiášova",
+  "key": "dobiasova",
+  "file": "pz_dobiasova.mp3",
+  "orig": "PZ Dobiášova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Dolní Hanychov",
+  "key": "dolni hanychov",
+  "file": "pz_dolni_hanychov.mp3",
+  "orig": "PZ Dolní Hanychov"
+ },
+ {
+  "kind": "PZ",
+  "name": "Domačlická",
+  "key": "domaclicka",
+  "file": "pz_domaclicka.mp3",
+  "orig": "PZ Domačlická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Dopravní Hřiště",
+  "key": "dopravni hriste",
+  "file": "pz_dopravni_hriste.mp3",
+  "orig": "PZ Dopravní Hřiště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Doubí Mlýn",
+  "key": "doubi mlyn",
+  "file": "pz_doubi_mlyn.mp3",
+  "orig": "PZ Doubí Mlýn"
+ },
+ {
+  "kind": "PZ",
+  "name": "Doubí Obilná",
+  "key": "doubi obilna",
+  "file": "pz_doubi_obilna.mp3",
+  "orig": "PZ Doubí Obilná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Doubí Pošta",
+  "key": "doubi posta",
+  "file": "pz_doubi_posta.mp3",
+  "orig": "PZ Doubí Pošta"
+ },
+ {
+  "kind": "PZ",
+  "name": "Doubí UCT",
+  "key": "doubi uct",
+  "file": "pz_doubi_uct.mp3",
+  "orig": "PZ Doubí UCT"
+ },
+ {
+  "kind": "PZ",
+  "name": "Doubská",
+  "key": "doubska",
+  "file": "pz_doubska.mp3",
+  "orig": "PZ Doubská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "pz_fugnerova.mp3",
+  "orig": "PZ Fügnerova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Františkov Škola",
+  "key": "frantiskov skola",
+  "file": "pz_frantiskov_skola.mp3",
+  "orig": "PZ Františkov Škola"
+ },
+ {
+  "kind": "PZ",
+  "name": "Františkov Sídliště",
+  "key": "frantiskov sidliste",
+  "file": "pz_frantiskov_sidliste.mp3",
+  "orig": "PZ Františkov Sídliště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "pz_fugnerova_2.mp3",
+  "orig": "PZ Fügnerova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Globus",
+  "key": "globus",
+  "file": "pz_globus.mp3",
+  "orig": "PZ Globus"
+ },
+ {
+  "kind": "PZ",
+  "name": "Hanychov Kostel",
+  "key": "hanychov kostel",
+  "file": "pz_hanychov_kostel.mp3",
+  "orig": "PZ Hanychov Kostel"
+ },
+ {
+  "kind": "PZ",
+  "name": "Harcov Kostel",
+  "key": "harcov kostel",
+  "file": "pz_harcov_kostel.mp3",
+  "orig": "PZ Harcov Kostel"
+ },
+ {
+  "kind": "PZ",
+  "name": "Harcov Střelnice",
+  "key": "harcov strelnice",
+  "file": "pz_harcov_strelnice.mp3",
+  "orig": "PZ Harcov Střelnice"
+ },
+ {
+  "kind": "PZ",
+  "name": "Herbenova",
+  "key": "herbenova",
+  "file": "pz_herbenova.mp3",
+  "orig": "PZ Herbenova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Hlávkova",
+  "key": "hlavkova",
+  "file": "pz_hlavkova.mp3",
+  "orig": "PZ Hlávkova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Horní Kopečná",
+  "key": "horni kopecna",
+  "file": "pz_horni_kopecna.mp3",
+  "orig": "PZ Horní Kopečná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Hostina Obrů",
+  "key": "hostina obru",
+  "file": "pz_hostina_obru.mp3",
+  "orig": "PZ Hostina Obrů"
+ },
+ {
+  "kind": "PZ",
+  "name": "Hrdinů",
+  "key": "hrdinu",
+  "file": "pz_hrdinu.mp3",
+  "orig": "PZ Hrdinů"
+ },
+ {
+  "kind": "PZ",
+  "name": "Hrubínova",
+  "key": "hrubinova",
+  "file": "pz_hrubinova.mp3",
+  "orig": "PZ Hrubínova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Husitská",
+  "key": "husitska",
+  "file": "pz_husitska.mp3",
+  "orig": "PZ Husitská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Husova",
+  "key": "husova",
+  "file": "pz_husova.mp3",
+  "orig": "PZ Husova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Janův Důl",
+  "key": "januv dul",
+  "file": "pz_januv_dul.mp3",
+  "orig": "PZ Janův Důl"
+ },
+ {
+  "kind": "PZ",
+  "name": "Janův Most",
+  "key": "januv most",
+  "file": "pz_januv_most.mp3",
+  "orig": "PZ Janův Most"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ječná",
+  "key": "jecna",
+  "file": "pz_jecna.mp3",
+  "orig": "PZ Ječná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Jeřmanická",
+  "key": "jermanicka",
+  "file": "pz_jermanicka.mp3",
+  "orig": "PZ Jeřmanická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ježkova",
+  "key": "jezkova",
+  "file": "pz_jezkova.mp3",
+  "orig": "PZ Ježkova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Jedlová",
+  "key": "jedlova",
+  "file": "pz_jedlova.mp3",
+  "orig": "PZ Jedlová"
+ },
+ {
+  "kind": "PZ",
+  "name": "Jiráskova",
+  "key": "jiraskova",
+  "file": "pz_jiraskova.mp3",
+  "orig": "PZ Jiráskova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kadlická",
+  "key": "kadlicka",
+  "file": "pz_kadlicka.mp3",
+  "orig": "PZ Kadlická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kamenická",
+  "key": "kamenicka",
+  "file": "pz_kamenicka.mp3",
+  "orig": "PZ Kamenická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Karlinky",
+  "key": "karlinky",
+  "file": "pz_karlinky.mp3",
+  "orig": "PZ Karlinky"
+ },
+ {
+  "kind": "PZ",
+  "name": "Karlov",
+  "key": "karlov",
+  "file": "pz_karlov.mp3",
+  "orig": "PZ Karlov"
+ },
+ {
+  "kind": "PZ",
+  "name": "Karlovská",
+  "key": "karlovska",
+  "file": "pz_karlovska.mp3",
+  "orig": "PZ Karlovská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kateřinky Křižovatka",
+  "key": "katerinky krizovatka",
+  "file": "pz_katerinky_krizovatka.mp3",
+  "orig": "PZ Kateřinky Křižovatka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kateřinky Lesní Správa",
+  "key": "katerinky lesni sprava",
+  "file": "pz_katerinky_lesni_sprava.mp3",
+  "orig": "PZ Kateřinky Lesní Správa"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kateřinky Učiliště",
+  "key": "katerinky uciliste",
+  "file": "pz_katerinky_uciliste.mp3",
+  "orig": "PZ Kateřinky Učiliště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kateřinky Zlatá Ulička",
+  "key": "katerinky zlata ulicka",
+  "file": "pz_katerinky_zlata_ulicka.mp3",
+  "orig": "PZ Kateřinky Zlatá Ulička"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kavkazská",
+  "key": "kavkazska",
+  "file": "pz_kavkazska.mp3",
+  "orig": "PZ Kavkazská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Klášterní",
+  "key": "klasterni",
+  "file": "pz_klasterni.mp3",
+  "orig": "PZ Klášterní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Košická",
+  "key": "kosicka",
+  "file": "pz_kosicka.mp3",
+  "orig": "PZ Košická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kovošrot",
+  "key": "kovosrot",
+  "file": "pz_kovosrot.mp3",
+  "orig": "PZ Kovošrot"
+ },
+ {
+  "kind": "PZ",
+  "name": "Krásná Studánka, Švestková",
+  "key": "krasna studanka svestkova",
+  "file": "pz_krasna_studanka_svestkova.mp3",
+  "orig": "PZ Krásná Studánka, Švestková"
+ },
+ {
+  "kind": "PZ",
+  "name": "Krásná Studánka, Kovárna",
+  "key": "krasna studanka kovarna",
+  "file": "pz_krasna_studanka_kovarna.mp3",
+  "orig": "PZ Krásná Studánka, Kovárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Krásná Studánka",
+  "key": "krasna studanka",
+  "file": "pz_krasna_studanka.mp3",
+  "orig": "PZ Krásná Studánka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Krejčího",
+  "key": "krejciho",
+  "file": "pz_krejciho.mp3",
+  "orig": "PZ Krejčího"
+ },
+ {
+  "kind": "PZ",
+  "name": "Krkonošská",
+  "key": "krkonosska",
+  "file": "pz_krkonosska.mp3",
+  "orig": "PZ Krkonošská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kryštofovo Údolí lom",
+  "key": "krystofovo udoli lom",
+  "file": "pz_krystofovo_udoli_lom.mp3",
+  "orig": "PZ Kryštofovo Údolí lom"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kryštofovo Údolí ob. úřad",
+  "key": "krystofovo udoli ob urad",
+  "file": "pz_krystofovo_udoli_ob_urad.mp3",
+  "orig": "PZ Kryštofovo Údolí ob. úřad"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kryštofovo Údolí",
+  "key": "krystofovo udoli",
+  "file": "pz_krystofovo_udoli.mp3",
+  "orig": "PZ Kryštofovo Údolí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kubelíkova",
+  "key": "kubelikova",
+  "file": "pz_kubelikova.mp3",
+  "orig": "PZ Kubelíkova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kunratická Sídliště",
+  "key": "kunraticka sidliste",
+  "file": "pz_kunraticka_sidliste.mp3",
+  "orig": "PZ Kunratická Sídliště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kynologické Cvičiště",
+  "key": "kynologicke cviciste",
+  "file": "pz_kynologicke_cviciste.mp3",
+  "orig": "PZ Kynologické Cvičiště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Kyselka",
+  "key": "kyselka",
+  "file": "pz_kyselka.mp3",
+  "orig": "PZ Kyselka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Lékárna",
+  "key": "lekarna",
+  "file": "pz_lekarna.mp3",
+  "orig": "PZ Lékárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Lesní Správa",
+  "key": "lesni sprava",
+  "file": "pz_lesni_sprava.mp3",
+  "orig": "PZ Lesní Správa"
+ },
+ {
+  "kind": "PZ",
+  "name": "Letná",
+  "key": "letna",
+  "file": "pz_letna.mp3",
+  "orig": "PZ Letná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Liberecká",
+  "key": "liberecka",
+  "file": "pz_liberecka.mp3",
+  "orig": "PZ Liberecká"
+ },
+ {
+  "kind": "PZ",
+  "name": "Mařanova",
+  "key": "maranova",
+  "file": "pz_maranova.mp3",
+  "orig": "PZ Mařanova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Machnín žel. zast",
+  "key": "machnin zel zast",
+  "file": "pz_machnin_zel_zast.mp3",
+  "orig": "PZ Machnín žel. zast"
+ },
+ {
+  "kind": "PZ",
+  "name": "Machnín Statek",
+  "key": "machnin statek",
+  "file": "pz_machnin_statek.mp3",
+  "orig": "PZ Machnín Statek"
+ },
+ {
+  "kind": "PZ",
+  "name": "Machnín",
+  "key": "machnin",
+  "file": "pz_machnin.mp3",
+  "orig": "PZ Machnín"
+ },
+ {
+  "kind": "PZ",
+  "name": "Malé Náměstí",
+  "key": "male namesti",
+  "file": "pz_male_namesti.mp3",
+  "orig": "PZ Malé Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Malodoubská",
+  "key": "malodoubska",
+  "file": "pz_malodoubska.mp3",
+  "orig": "PZ Malodoubská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Melantrichova",
+  "key": "melantrichova",
+  "file": "pz_melantrichova.mp3",
+  "orig": "PZ Melantrichova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Minkovice Žel. Přejezd",
+  "key": "minkovice zel prejezd",
+  "file": "pz_minkovice_zel_prejezd.mp3",
+  "orig": "PZ Minkovice Žel. Přejezd"
+ },
+ {
+  "kind": "PZ",
+  "name": "Minkovice Kovárna",
+  "key": "minkovice kovarna",
+  "file": "pz_minkovice_kovarna.mp3",
+  "orig": "PZ Minkovice Kovárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Minkovice Statek",
+  "key": "minkovice statek",
+  "file": "pz_minkovice_statek.mp3",
+  "orig": "PZ Minkovice Statek"
+ },
+ {
+  "kind": "PZ",
+  "name": "Mlýnská",
+  "key": "mlynska",
+  "file": "pz_mlynska.mp3",
+  "orig": "PZ Mlýnská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Mněnírna",
+  "key": "mnenirna",
+  "file": "pz_mnenirna.mp3",
+  "orig": "PZ Mněnírna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Mostecká",
+  "key": "mostecka",
+  "file": "pz_mostecka.mp3",
+  "orig": "PZ Mostecká"
+ },
+ {
+  "kind": "PZ",
+  "name": "Muzeum Galerie Lázně",
+  "key": "muzeum galerie lazne",
+  "file": "pz_muzeum_galerie_lazne.mp3",
+  "orig": "PZ Muzeum Galerie Lázně"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nádraží",
+  "key": "nadrazi",
+  "file": "pz_nadrazi.mp3",
+  "orig": "PZ Nádraží"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nám. Dr. E. Beneše",
+  "key": "nam dr e benese",
+  "file": "pz_nam_dr_e_benese.mp3",
+  "orig": "PZ Nám. Dr. E. Beneše"
+ },
+ {
+  "kind": "PZ",
+  "name": "NC GÉČKO",
+  "key": "nc gecko",
+  "file": "pz_nc_gecko.mp3",
+  "orig": "PZ NC GÉČKO"
+ },
+ {
+  "kind": "PZ",
+  "name": "Na Kačírku",
+  "key": "na kacirku",
+  "file": "pz_na_kacirku.mp3",
+  "orig": "PZ Na Kačírku"
+ },
+ {
+  "kind": "PZ",
+  "name": "Na Pískovně",
+  "key": "na piskovne",
+  "file": "pz_na_piskovne.mp3",
+  "orig": "PZ Na Pískovně"
+ },
+ {
+  "kind": "PZ",
+  "name": "Na Srázu",
+  "key": "na srazu",
+  "file": "pz_na_srazu.mp3",
+  "orig": "PZ Na Srázu"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nádraží",
+  "key": "nadrazi",
+  "file": "pz_nadrazi_2.mp3",
+  "orig": "PZ Nádraží"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nad Pianovkou",
+  "key": "nad pianovkou",
+  "file": "pz_nad_pianovkou.mp3",
+  "orig": "PZ Nad Pianovkou"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nemocnice",
+  "key": "nemocnice",
+  "file": "pz_nemocnice.mp3",
+  "orig": "PZ Nemocnice"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nová Ruda",
+  "key": "nova ruda",
+  "file": "pz_nova_ruda.mp3",
+  "orig": "PZ Nová Ruda"
+ },
+ {
+  "kind": "PZ",
+  "name": "Nový Svět",
+  "key": "novy svet",
+  "file": "pz_novy_svet.mp3",
+  "orig": "PZ Nový Svět"
+ },
+ {
+  "kind": "PZ",
+  "name": "OC Nisa Kino",
+  "key": "oc nisa kino",
+  "file": "pz_oc_nisa_kino.mp3",
+  "orig": "PZ OC Nisa Kino"
+ },
+ {
+  "kind": "PZ",
+  "name": "Obchodní",
+  "key": "obchodni",
+  "file": "pz_obchodni.mp3",
+  "orig": "PZ Obchodní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Obzor",
+  "key": "obzor",
+  "file": "pz_obzor.mp3",
+  "orig": "PZ Obzor"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ostašov škola",
+  "key": "ostasov skola",
+  "file": "pz_ostasov_skola.mp3",
+  "orig": "PZ Ostašov škola"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ostašov",
+  "key": "ostasov",
+  "file": "pz_ostasov.mp3",
+  "orig": "PZ Ostašov"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ostašovská",
+  "key": "ostasovska",
+  "file": "pz_ostasovska.mp3",
+  "orig": "PZ Ostašovská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pavlovice škola",
+  "key": "pavlovice skola",
+  "file": "pz_pavlovice_skola.mp3",
+  "orig": "PZ Pavlovice škola"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pavlovice Křižovatka",
+  "key": "pavlovice krizovatka",
+  "file": "pz_pavlovice_krizovatka.mp3",
+  "orig": "PZ Pavlovice Křižovatka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pavlovice Letná",
+  "key": "pavlovice letna",
+  "file": "pz_pavlovice_letna.mp3",
+  "orig": "PZ Pavlovice Letná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pavlovice Škola",
+  "key": "pavlovice skola",
+  "file": "pz_pavlovice_skola_2.mp3",
+  "orig": "PZ Pavlovice Škola"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pavlovice Stadion",
+  "key": "pavlovice stadion",
+  "file": "pz_pavlovice_stadion.mp3",
+  "orig": "PZ Pavlovice Stadion"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pilínkov Křižovatka",
+  "key": "pilinkov krizovatka",
+  "file": "pz_pilinkov_krizovatka.mp3",
+  "orig": "PZ Pilínkov Křižovatka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pilínkov",
+  "key": "pilinkov",
+  "file": "pz_pilinkov.mp3",
+  "orig": "PZ Pilínkov"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pivovarská",
+  "key": "pivovarska",
+  "file": "pz_pivovarska.mp3",
+  "orig": "PZ Pivovarská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Plátenická",
+  "key": "platenicka",
+  "file": "pz_platenicka.mp3",
+  "orig": "PZ Plátenická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Pod Záložnou",
+  "key": "pod zaloznou",
+  "file": "pz_pod_zaloznou.mp3",
+  "orig": "PZ Pod Záložnou"
+ },
+ {
+  "kind": "PZ",
+  "name": "Poliklinika",
+  "key": "poliklinika",
+  "file": "pz_poliklinika.mp3",
+  "orig": "PZ Poliklinika"
+ },
+ {
+  "kind": "PZ",
+  "name": "Polní",
+  "key": "polni",
+  "file": "pz_polni.mp3",
+  "orig": "PZ Polní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Prům. Zóna Jih",
+  "key": "prum zona jih",
+  "file": "pz_prum_zona_jih.mp3",
+  "orig": "PZ Prům. Zóna Jih"
+ },
+ {
+  "kind": "PZ",
+  "name": "Průmyslová škola",
+  "key": "prumyslova skola",
+  "file": "pz_prumyslova_skola.mp3",
+  "orig": "PZ Průmyslová škola"
+ },
+ {
+  "kind": "PZ",
+  "name": "Průmyslová",
+  "key": "prumyslova",
+  "file": "pz_prumyslova.mp3",
+  "orig": "PZ Průmyslová"
+ },
+ {
+  "kind": "PZ",
+  "name": "Proseč n. N. Pošta",
+  "key": "prosec n n posta",
+  "file": "pz_prosec_n_n_posta.mp3",
+  "orig": "PZ Proseč n. N. Pošta"
+ },
+ {
+  "kind": "PZ",
+  "name": "Proseč n. N. Výhybna",
+  "key": "prosec n n vyhybna",
+  "file": "pz_prosec_n_n_vyhybna.mp3",
+  "orig": "PZ Proseč n. N. Výhybna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Růžodol I",
+  "key": "ruzodol i",
+  "file": "pz_ruzodol_i.mp3",
+  "orig": "PZ Růžodol I"
+ },
+ {
+  "kind": "PZ",
+  "name": "Růžodol Mlýn",
+  "key": "ruzodol mlyn",
+  "file": "pz_ruzodol_mlyn.mp3",
+  "orig": "PZ Růžodol Mlýn"
+ },
+ {
+  "kind": "PZ",
+  "name": "Radčice Rozcestí",
+  "key": "radcice rozcesti",
+  "file": "pz_radcice_rozcesti.mp3",
+  "orig": "PZ Radčice Rozcestí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Riegrova",
+  "key": "riegrova",
+  "file": "pz_riegrova.mp3",
+  "orig": "PZ Riegrova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rochlice",
+  "key": "rochlice",
+  "file": "pz_rochlice.mp3",
+  "orig": "PZ Rochlice"
+ },
+ {
+  "kind": "PZ",
+  "name": "Růžodol I",
+  "key": "ruzodol i",
+  "file": "pz_ruzodol_i_2.mp3",
+  "orig": "PZ Růžodol I"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rudolfov Elektrárna",
+  "key": "rudolfov elektrarna",
+  "file": "pz_rudolfov_elektrarna.mp3",
+  "orig": "PZ Rudolfov Elektrárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rudolfov Hasičská Zbrojnice",
+  "key": "rudolfov hasicska zbrojnice",
+  "file": "pz_rudolfov_hasicska_zbrojnice.mp3",
+  "orig": "PZ Rudolfov Hasičská Zbrojnice"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rudolfov",
+  "key": "rudolfov",
+  "file": "pz_rudolfov.mp3",
+  "orig": "PZ Rudolfov"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ruprechtice Náměstí",
+  "key": "ruprechtice namesti",
+  "file": "pz_ruprechtice_namesti.mp3",
+  "orig": "PZ Ruprechtice Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ruprechtice Sídliště",
+  "key": "ruprechtice sidliste",
+  "file": "pz_ruprechtice_sidliste.mp3",
+  "orig": "PZ Ruprechtice Sídliště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ruprechtická",
+  "key": "ruprechticka",
+  "file": "pz_ruprechticka.mp3",
+  "orig": "PZ Ruprechtická"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rybníček",
+  "key": "rybnicek",
+  "file": "pz_rybnicek.mp3",
+  "orig": "PZ Rybníček"
+ },
+ {
+  "kind": "PZ",
+  "name": "Rychtářská",
+  "key": "rychtarska",
+  "file": "pz_rychtarska.mp3",
+  "orig": "PZ Rychtářská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Sídliště Nové Vratislavice",
+  "key": "sidliste nove vratislavice",
+  "file": "pz_sidliste_nove_vratislavice.mp3",
+  "orig": "PZ Sídliště Nové Vratislavice"
+ },
+ {
+  "kind": "PZ",
+  "name": "Šaldovo Náměstí",
+  "key": "saldovo namesti",
+  "file": "pz_saldovo_namesti_2.mp3",
+  "orig": "PZ Šaldovo Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Slévárna",
+  "key": "slevarna",
+  "file": "pz_slevarna.mp3",
+  "orig": "PZ Slévárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Slovanská",
+  "key": "slovanska",
+  "file": "pz_slovanska.mp3",
+  "orig": "PZ Slovanská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Sokolská u Zdi",
+  "key": "sokolska u zdi",
+  "file": "pz_sokolska_u_zdi.mp3",
+  "orig": "PZ Sokolská u Zdi"
+ },
+ {
+  "kind": "PZ",
+  "name": "Sokolská",
+  "key": "sokolska",
+  "file": "pz_sokolska.mp3",
+  "orig": "PZ Sokolská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Spáleniště",
+  "key": "spaleniste",
+  "file": "pz_spaleniste.mp3",
+  "orig": "PZ Spáleniště"
+ },
+ {
+  "kind": "PZ",
+  "name": "Staré Pekárny",
+  "key": "stare pekarny",
+  "file": "pz_stare_pekarny.mp3",
+  "orig": "PZ Staré Pekárny"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stráž n.N. Elektrárna",
+  "key": "straz n n elektrarna",
+  "file": "pz_straz_n_n_elektrarna.mp3",
+  "orig": "PZ Stráž n.N. Elektrárna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stráž n.N. Oblouková",
+  "key": "straz n n obloukova",
+  "file": "pz_straz_n_n_obloukova.mp3",
+  "orig": "PZ Stráž n.N. Oblouková"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stráž nad Nisou, Kateřinská",
+  "key": "straz nad nisou katerinska",
+  "file": "pz_straz_nad_nisou_katerinska.mp3",
+  "orig": "PZ Stráž nad Nisou, Kateřinská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stráž nad Nisou, Neumannova",
+  "key": "straz nad nisou neumannova",
+  "file": "pz_straz_nad_nisou_neumannova.mp3",
+  "orig": "PZ Stráž nad Nisou, Neumannova"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stráž nad Nisou",
+  "key": "straz nad nisou",
+  "file": "pz_straz_nad_nisou.mp3",
+  "orig": "PZ Stráž nad Nisou"
+ },
+ {
+  "kind": "PZ",
+  "name": "Strači",
+  "key": "straci",
+  "file": "pz_straci.mp3",
+  "orig": "PZ Strači"
+ },
+ {
+  "kind": "PZ",
+  "name": "Stračí",
+  "key": "straci",
+  "file": "pz_straci_2.mp3",
+  "orig": "PZ Stračí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Technická Univerzita",
+  "key": "technicka univerzita",
+  "file": "pz_technicka_univerzita.mp3",
+  "orig": "PZ Technická Univerzita"
+ },
+ {
+  "kind": "PZ",
+  "name": "Terstu",
+  "key": "terstu",
+  "file": "pz_terstu.mp3",
+  "orig": "PZ Terstu"
+ },
+ {
+  "kind": "PZ",
+  "name": "Textilana",
+  "key": "textilana",
+  "file": "pz_textilana.mp3",
+  "orig": "PZ Textilana"
+ },
+ {
+  "kind": "PZ",
+  "name": "Tržní Náměstí",
+  "key": "trzni namesti",
+  "file": "pz_trzni_namesti.mp3",
+  "orig": "PZ Tržní Náměstí"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Beránka",
+  "key": "u beranka",
+  "file": "pz_u_beranka.mp3",
+  "orig": "PZ U Beránka"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Dvora",
+  "key": "u dvora",
+  "file": "pz_u_dvora.mp3",
+  "orig": "PZ U Dvora"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Jelena",
+  "key": "u jelena",
+  "file": "pz_u_jelena.mp3",
+  "orig": "PZ U Jelena"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Lípy",
+  "key": "u lipy",
+  "file": "pz_u_lipy.mp3",
+  "orig": "PZ U Lípy"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Lomu",
+  "key": "u lomu",
+  "file": "pz_u_lomu.mp3",
+  "orig": "PZ U Lomu"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Močálu",
+  "key": "u mocalu",
+  "file": "pz_u_mocalu.mp3",
+  "orig": "PZ U Močálu"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Pramenů",
+  "key": "u pramenu",
+  "file": "pz_u_pramenu.mp3",
+  "orig": "PZ U Pramenů"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Radčického Potoka",
+  "key": "u radcickeho potoka",
+  "file": "pz_u_radcickeho_potoka.mp3",
+  "orig": "PZ U Radčického Potoka"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Slunného Potoka",
+  "key": "u slunneho potoka",
+  "file": "pz_u_slunneho_potoka.mp3",
+  "orig": "PZ U Slunného Potoka"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Transformátoru",
+  "key": "u transformatoru",
+  "file": "pz_u_transformatoru.mp3",
+  "orig": "PZ U Transformátoru"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Trianglu",
+  "key": "u trianglu",
+  "file": "pz_u_trianglu.mp3",
+  "orig": "PZ U Trianglu"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Věže",
+  "key": "u veze",
+  "file": "pz_u_veze.mp3",
+  "orig": "PZ U Věže"
+ },
+ {
+  "kind": "PZ",
+  "name": "U Vodárny",
+  "key": "u vodarny",
+  "file": "pz_u_vodarny.mp3",
+  "orig": "PZ U Vodárny"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ulice 28. Října",
+  "key": "ulice 28 rijna",
+  "file": "pz_ulice_28_rijna.mp3",
+  "orig": "PZ Ulice 28. Října"
+ },
+ {
+  "kind": "PZ",
+  "name": "Ulice 5. Května",
+  "key": "ulice 5 kvetna",
+  "file": "pz_ulice_5_kvetna.mp3",
+  "orig": "PZ Ulice 5. Května"
+ },
+ {
+  "kind": "PZ",
+  "name": "Univerzitní Koleje",
+  "key": "univerzitni koleje",
+  "file": "pz_univerzitni_koleje.mp3",
+  "orig": "PZ Univerzitní Koleje"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vápenka",
+  "key": "vapenka",
+  "file": "pz_vapenka.mp3",
+  "orig": "PZ Vápenka"
+ },
+ {
+  "kind": "PZ",
+  "name": "Východní",
+  "key": "vychodni",
+  "file": "pz_vychodni.mp3",
+  "orig": "PZ Východní"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vřesová",
+  "key": "vresova",
+  "file": "pz_vresova.mp3",
+  "orig": "PZ Vřesová"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vesec Samoobsluha",
+  "key": "vesec samoobsluha",
+  "file": "pz_vesec_samoobsluha.mp3",
+  "orig": "PZ Vesec Samoobsluha"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vesec u Střediska",
+  "key": "vesec u strediska",
+  "file": "pz_vesec_u_strediska.mp3",
+  "orig": "PZ Vesec u Střediska"
+ },
+ {
+  "kind": "PZ",
+  "name": "Viadukt",
+  "key": "viadukt",
+  "file": "pz_viadukt.mp3",
+  "orig": "PZ Viadukt"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vlčí Vrch",
+  "key": "vlci vrch",
+  "file": "pz_vlci_vrch.mp3",
+  "orig": "PZ Vlčí Vrch"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vojtěšská",
+  "key": "vojtesska",
+  "file": "pz_vojtesska.mp3",
+  "orig": "PZ Vojtěšská"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vratislavice n. N. Kostel",
+  "key": "vratislavice n n kostel",
+  "file": "pz_vratislavice_n_n_kostel.mp3",
+  "orig": "PZ Vratislavice n. N. Kostel"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vratislavice n. N. Výhybna",
+  "key": "vratislavice n n vyhybna",
+  "file": "pz_vratislavice_n_n_vyhybna.mp3",
+  "orig": "PZ Vratislavice n. N. Výhybna"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vrchlického",
+  "key": "vrchlickeho",
+  "file": "pz_vrchlickeho.mp3",
+  "orig": "PZ Vrchlického"
+ },
+ {
+  "kind": "PZ",
+  "name": "Za Tratí",
+  "key": "za trati",
+  "file": "pz_za_trati.mp3",
+  "orig": "PZ Za Tratí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Zahrádky",
+  "key": "zahradky",
+  "file": "pz_zahradky.mp3",
+  "orig": "PZ Zahrádky"
+ },
+ {
+  "kind": "PZ",
+  "name": "Zelené Údolí",
+  "key": "zelene udoli",
+  "file": "pz_zelene_udoli.mp3",
+  "orig": "PZ Zelené Údolí"
+ },
+ {
+  "kind": "PZ",
+  "name": "Zelná",
+  "key": "zelna",
+  "file": "pz_zelna.mp3",
+  "orig": "PZ Zelná"
+ },
+ {
+  "kind": "PZ",
+  "name": "Zimní Stadion",
+  "key": "zimni stadion",
+  "file": "pz_zimni_stadion.mp3",
+  "orig": "PZ Zimní Stadion"
+ },
+ {
+  "kind": "PZ",
+  "name": "na Vršku",
+  "key": "na vrsku",
+  "file": "pz_na_vrsku.mp3",
+  "orig": "PZ na Vršku"
+ },
+ {
+  "kind": "PZK",
+  "name": "Šimonovice",
+  "key": "simonovice",
+  "file": "pzk_simonovice.mp3",
+  "orig": "PZK Šimonovice"
+ },
+ {
+  "kind": "PZK",
+  "name": "Škola Kateřinky",
+  "key": "skola katerinky",
+  "file": "pzk_skola_katerinky.mp3",
+  "orig": "PZK Škola Kateřinky"
+ },
+ {
+  "kind": "PZK",
+  "name": "Americká",
+  "key": "americka",
+  "file": "pzk_americka.mp3",
+  "orig": "PZK Americká"
+ },
+ {
+  "kind": "PZK",
+  "name": "Bauhaus",
+  "key": "bauhaus",
+  "file": "pzk_bauhaus.mp3",
+  "orig": "PZK Bauhaus"
+ },
+ {
+  "kind": "PZK",
+  "name": "Bedřichov Stadion",
+  "key": "bedrichov stadion",
+  "file": "pzk_bedrichov_stadion.mp3",
+  "orig": "PZK Bedřichov Stadion"
+ },
+ {
+  "kind": "PZK",
+  "name": "Broumovská",
+  "key": "broumovska",
+  "file": "pzk_broumovska.mp3",
+  "orig": "PZK Broumovská"
+ },
+ {
+  "kind": "PZK",
+  "name": "Dolní Hanychov",
+  "key": "dolni hanychov",
+  "file": "pzk_dolni_hanychov.mp3",
+  "orig": "PZK Dolní Hanychov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Doubí Sídliště",
+  "key": "doubi sidliste",
+  "file": "pzk_doubi_sidliste.mp3",
+  "orig": "PZK Doubí Sídliště"
+ },
+ {
+  "kind": "PZK",
+  "name": "Fügnerova Přestup na NAD",
+  "key": "fugnerova prestup na nad",
+  "file": "pzk_fugnerova_prestup_na_nad.mp3",
+  "orig": "PZK Fügnerova Přestup na NAD"
+ },
+ {
+  "kind": "PZK",
+  "name": "Fügnerova Přestup na tramvaj",
+  "key": "fugnerova prestup na tramvaj",
+  "file": "pzk_fugnerova_prestup_na_tramvaj.mp3",
+  "orig": "PZK Fügnerova Přestup na tramvaj"
+ },
+ {
+  "kind": "PZK",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "pzk_fugnerova.mp3",
+  "orig": "PZK Fügnerova"
+ },
+ {
+  "kind": "PZK",
+  "name": "Fügnerova",
+  "key": "fugnerova",
+  "file": "pzk_fugnerova_2.mp3",
+  "orig": "PZK Fügnerova"
+ },
+ {
+  "kind": "PZK",
+  "name": "Globus",
+  "key": "globus",
+  "file": "pzk_globus.mp3",
+  "orig": "PZK Globus"
+ },
+ {
+  "kind": "PZK",
+  "name": "Harcov Kostel",
+  "key": "harcov kostel",
+  "file": "pzk_harcov_kostel.mp3",
+  "orig": "PZK Harcov Kostel"
+ },
+ {
+  "kind": "PZK",
+  "name": "Harcov Myslivna",
+  "key": "harcov myslivna",
+  "file": "pzk_harcov_myslivna.mp3",
+  "orig": "PZK Harcov Myslivna"
+ },
+ {
+  "kind": "PZK",
+  "name": "Harcov Střelnice",
+  "key": "harcov strelnice",
+  "file": "pzk_harcov_strelnice.mp3",
+  "orig": "PZK Harcov Střelnice"
+ },
+ {
+  "kind": "PZK",
+  "name": "Horní Hanychov",
+  "key": "horni hanychov",
+  "file": "pzk_horni_hanychov.mp3",
+  "orig": "PZK Horní Hanychov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Jablonec n. N. Tyršovy sady",
+  "key": "jablonec n n tyrsovy sady",
+  "file": "pzk_jablonec_n_n_tyrsovy_sady.mp3",
+  "orig": "PZK Jablonec n. N. Tyršovy sady"
+ },
+ {
+  "kind": "PZK",
+  "name": "Karlov",
+  "key": "karlov",
+  "file": "pzk_karlov.mp3",
+  "orig": "PZK Karlov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Králův Háj",
+  "key": "kraluv haj",
+  "file": "pzk_kraluv_haj.mp3",
+  "orig": "PZK Králův Háj"
+ },
+ {
+  "kind": "PZK",
+  "name": "Kunratice Mšenská",
+  "key": "kunratice msenska",
+  "file": "pzk_kunratice_msenska.mp3",
+  "orig": "PZK Kunratice Mšenská"
+ },
+ {
+  "kind": "PZK",
+  "name": "Kunratická Sídliště",
+  "key": "kunraticka sidliste",
+  "file": "pzk_kunraticka_sidliste.mp3",
+  "orig": "PZK Kunratická Sídliště"
+ },
+ {
+  "kind": "PZK",
+  "name": "Lidové Sady - Zoo",
+  "key": "lidove sady zoo",
+  "file": "pzk_lidove_sady_zoo.mp3",
+  "orig": "PZK Lidové Sady - Zoo"
+ },
+ {
+  "kind": "PZK",
+  "name": "Machnín žel. zast",
+  "key": "machnin zel zast",
+  "file": "pzk_machnin_zel_zast.mp3",
+  "orig": "PZK Machnín žel. zast"
+ },
+ {
+  "kind": "PZK",
+  "name": "Novina",
+  "key": "novina",
+  "file": "pzk_novina.mp3",
+  "orig": "PZK Novina"
+ },
+ {
+  "kind": "PZK",
+  "name": "OC Nisa",
+  "key": "oc nisa",
+  "file": "pzk_oc_nisa.mp3",
+  "orig": "PZK OC Nisa"
+ },
+ {
+  "kind": "PZK",
+  "name": "Ostašov",
+  "key": "ostasov",
+  "file": "pzk_ostasov.mp3",
+  "orig": "PZK Ostašov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Pavlovice Křižovatka",
+  "key": "pavlovice krizovatka",
+  "file": "pzk_pavlovice_krizovatka.mp3",
+  "orig": "PZK Pavlovice Křižovatka"
+ },
+ {
+  "kind": "PZK",
+  "name": "Pavlovice Letná",
+  "key": "pavlovice letna",
+  "file": "pzk_pavlovice_letna.mp3",
+  "orig": "PZK Pavlovice Letná"
+ },
+ {
+  "kind": "PZK",
+  "name": "Pekárny",
+  "key": "pekarny",
+  "file": "pzk_pekarny.mp3",
+  "orig": "PZK Pekárny"
+ },
+ {
+  "kind": "PZK",
+  "name": "Pilínkov",
+  "key": "pilinkov",
+  "file": "pzk_pilinkov.mp3",
+  "orig": "PZK Pilínkov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Prům. Zóna Jih",
+  "key": "prum zona jih",
+  "file": "pzk_prum_zona_jih.mp3",
+  "orig": "PZK Prům. Zóna Jih"
+ },
+ {
+  "kind": "PZK",
+  "name": "Prům. Zóna Sever",
+  "key": "prum zona sever",
+  "file": "pzk_prum_zona_sever.mp3",
+  "orig": "PZK Prům. Zóna Sever"
+ },
+ {
+  "kind": "PZK",
+  "name": "Radčice",
+  "key": "radcice",
+  "file": "pzk_radcice.mp3",
+  "orig": "PZK Radčice"
+ },
+ {
+  "kind": "PZK",
+  "name": "Rudolfov",
+  "key": "rudolfov",
+  "file": "pzk_rudolfov.mp3",
+  "orig": "PZK Rudolfov"
+ },
+ {
+  "kind": "PZK",
+  "name": "Ruprechtice Sídliště",
+  "key": "ruprechtice sidliste",
+  "file": "pzk_ruprechtice_sidliste.mp3",
+  "orig": "PZK Ruprechtice Sídliště"
+ },
+ {
+  "kind": "PZK",
+  "name": "Stráž n.N",
+  "key": "straz n n",
+  "file": "pzk_straz_n_n.mp3",
+  "orig": "PZK Stráž n.N"
+ },
+ {
+  "kind": "PZK",
+  "name": "U Krematoria",
+  "key": "u krematoria",
+  "file": "pzk_u_krematoria.mp3",
+  "orig": "PZK U Krematoria"
+ },
+ {
+  "kind": "PZK",
+  "name": "U Pramenů",
+  "key": "u pramenu",
+  "file": "pzk_u_pramenu.mp3",
+  "orig": "PZK U Pramenů"
+ },
+ {
+  "kind": "PZK",
+  "name": "Viadukt",
+  "key": "viadukt",
+  "file": "pzk_viadukt.mp3",
+  "orig": "PZK Viadukt"
+ },
+ {
+  "kind": "PZK",
+  "name": "Vratislavice n. N. Výhybna",
+  "key": "vratislavice n n vyhybna",
+  "file": "pzk_vratislavice_n_n_vyhybna.mp3",
+  "orig": "PZK Vratislavice n. N. Výhybna"
+ },
+ {
+  "kind": "PZK",
+  "name": "Zelené Údolí",
+  "key": "zelene udoli",
+  "file": "pzk_zelene_udoli.mp3",
+  "orig": "PZK Zelené Údolí"
+ },
+ {
+  "kind": "PZK",
+  "name": "krásná Studánka",
+  "key": "krasna studanka",
+  "file": "pzk_krasna_studanka.mp3",
+  "orig": "PZK krásná Studánka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pavlovice Škola",
+  "key": "pavlovice skola",
+  "file": "cur_pavlovice_skola.mp3",
+  "orig": "Pavlovice Škola"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pavlovice Kžižovatka",
+  "key": "pavlovice kzizovatka",
+  "file": "cur_pavlovice_kzizovatka.mp3",
+  "orig": "Pavlovice Kžižovatka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pavlovice Letná",
+  "key": "pavlovice letna",
+  "file": "cur_pavlovice_letna.mp3",
+  "orig": "Pavlovice Letná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pavlovice Letná",
+  "key": "pavlovice letna",
+  "file": "cur_pavlovice_letna_2.mp3",
+  "orig": "Pavlovice Letná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pavlovice stadion",
+  "key": "pavlovice stadion",
+  "file": "cur_pavlovice_stadion.mp3",
+  "orig": "Pavlovice stadion"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pekárny",
+  "key": "pekarny",
+  "file": "cur_pekarny.mp3",
+  "orig": "Pekárny"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pilínkov Křižovatka",
+  "key": "pilinkov krizovatka",
+  "file": "cur_pilinkov_krizovatka.mp3",
+  "orig": "Pilínkov Křižovatka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pilínkov",
+  "key": "pilinkov",
+  "file": "cur_pilinkov.mp3",
+  "orig": "Pilínkov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pivovarská",
+  "key": "pivovarska",
+  "file": "cur_pivovarska.mp3",
+  "orig": "Pivovarská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Plátenická",
+  "key": "platenicka",
+  "file": "cur_platenicka.mp3",
+  "orig": "Plátenická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Pod Záložnou",
+  "key": "pod zaloznou",
+  "file": "cur_pod_zaloznou.mp3",
+  "orig": "Pod Záložnou"
+ },
+ {
+  "kind": "CUR",
+  "name": "Poliklinika",
+  "key": "poliklinika",
+  "file": "cur_poliklinika.mp3",
+  "orig": "Poliklinika"
+ },
+ {
+  "kind": "CUR",
+  "name": "Polní",
+  "key": "polni",
+  "file": "cur_polni.mp3",
+  "orig": "Polní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Prům. Zóna Jih",
+  "key": "prum zona jih",
+  "file": "cur_prum_zona_jih.mp3",
+  "orig": "Prům. Zóna Jih"
+ },
+ {
+  "kind": "CUR",
+  "name": "Prům. Zóna Sever",
+  "key": "prum zona sever",
+  "file": "cur_prum_zona_sever.mp3",
+  "orig": "Prům. Zóna Sever"
+ },
+ {
+  "kind": "CUR",
+  "name": "Průmyslová škola",
+  "key": "prumyslova skola",
+  "file": "cur_prumyslova_skola.mp3",
+  "orig": "Průmyslová škola"
+ },
+ {
+  "kind": "CUR",
+  "name": "Průmyslová",
+  "key": "prumyslova",
+  "file": "cur_prumyslova.mp3",
+  "orig": "Průmyslová"
+ },
+ {
+  "kind": "CUR",
+  "name": "Proseč n. N. Výhybna",
+  "key": "prosec n n vyhybna",
+  "file": "cur_prosec_n_n_vyhybna.mp3",
+  "orig": "Proseč n. N. Výhybna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Proseč n. N. Pošta",
+  "key": "prosec n n posta",
+  "file": "cur_prosec_n_n_posta.mp3",
+  "orig": "Proseč n. N. Pošta"
+ },
+ {
+  "kind": "CUR",
+  "name": "Růžodol I",
+  "key": "ruzodol i",
+  "file": "cur_ruzodol_i.mp3",
+  "orig": "Růžodol I"
+ },
+ {
+  "kind": "CUR",
+  "name": "Růžodol Mlýn",
+  "key": "ruzodol mlyn",
+  "file": "cur_ruzodol_mlyn.mp3",
+  "orig": "Růžodol Mlýn"
+ },
+ {
+  "kind": "CUR",
+  "name": "Radčice Rozcestí",
+  "key": "radcice rozcesti",
+  "file": "cur_radcice_rozcesti.mp3",
+  "orig": "Radčice Rozcestí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Radčice",
+  "key": "radcice",
+  "file": "cur_radcice.mp3",
+  "orig": "Radčice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Riegrova",
+  "key": "riegrova",
+  "file": "cur_riegrova.mp3",
+  "orig": "Riegrova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rochlice",
+  "key": "rochlice",
+  "file": "cur_rochlice.mp3",
+  "orig": "Rochlice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Růžodol I",
+  "key": "ruzodol i",
+  "file": "cur_ruzodol_i_2.mp3",
+  "orig": "Růžodol I"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rudolfov Elektrárna",
+  "key": "rudolfov elektrarna",
+  "file": "cur_rudolfov_elektrarna.mp3",
+  "orig": "Rudolfov Elektrárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rudolfov Hasičská Zbrojnice",
+  "key": "rudolfov hasicska zbrojnice",
+  "file": "cur_rudolfov_hasicska_zbrojnice.mp3",
+  "orig": "Rudolfov Hasičská Zbrojnice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rudolfov",
+  "key": "rudolfov",
+  "file": "cur_rudolfov.mp3",
+  "orig": "Rudolfov"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ruprechtice Náměstí",
+  "key": "ruprechtice namesti",
+  "file": "cur_ruprechtice_namesti.mp3",
+  "orig": "Ruprechtice Náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ruprechtice Sídliště",
+  "key": "ruprechtice sidliste",
+  "file": "cur_ruprechtice_sidliste.mp3",
+  "orig": "Ruprechtice Sídliště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ruprechtická",
+  "key": "ruprechticka",
+  "file": "cur_ruprechticka.mp3",
+  "orig": "Ruprechtická"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rybníček",
+  "key": "rybnicek",
+  "file": "cur_rybnicek.mp3",
+  "orig": "Rybníček"
+ },
+ {
+  "kind": "CUR",
+  "name": "Rychtářská",
+  "key": "rychtarska",
+  "file": "cur_rychtarska.mp3",
+  "orig": "Rychtářská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Sídliště Nové Vratislvice",
+  "key": "sidliste nove vratislvice",
+  "file": "cur_sidliste_nove_vratislvice.mp3",
+  "orig": "Sídliště Nové Vratislvice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Šaldovo náměstí",
+  "key": "saldovo namesti",
+  "file": "cur_saldovo_namesti_2.mp3",
+  "orig": "Šaldovo náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Satré Pekárny",
+  "key": "satre pekarny",
+  "file": "cur_satre_pekarny.mp3",
+  "orig": "Satré Pekárny"
+ },
+ {
+  "kind": "CUR",
+  "name": "Slévárna",
+  "key": "slevarna",
+  "file": "cur_slevarna.mp3",
+  "orig": "Slévárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Slovanská",
+  "key": "slovanska",
+  "file": "cur_slovanska.mp3",
+  "orig": "Slovanská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Sokolská u Zdi",
+  "key": "sokolska u zdi",
+  "file": "cur_sokolska_u_zdi.mp3",
+  "orig": "Sokolská u Zdi"
+ },
+ {
+  "kind": "CUR",
+  "name": "Sokolská",
+  "key": "sokolska",
+  "file": "cur_sokolska.mp3",
+  "orig": "Sokolská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Spáleniště",
+  "key": "spaleniste",
+  "file": "cur_spaleniste.mp3",
+  "orig": "Spáleniště"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stráž n.N. Elektrárna",
+  "key": "straz n n elektrarna",
+  "file": "cur_straz_n_n_elektrarna.mp3",
+  "orig": "Stráž n.N. Elektrárna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stráž n.N. Oblouková",
+  "key": "straz n n obloukova",
+  "file": "cur_straz_n_n_obloukova.mp3",
+  "orig": "Stráž n.N. Oblouková"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stráž n.N",
+  "key": "straz n n",
+  "file": "cur_straz_n_n.mp3",
+  "orig": "Stráž n.N"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stráž nad Nisou, Kateřinská",
+  "key": "straz nad nisou katerinska",
+  "file": "cur_straz_nad_nisou_katerinska.mp3",
+  "orig": "Stráž nad Nisou, Kateřinská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stráž nad Nisou, Neumannova",
+  "key": "straz nad nisou neumannova",
+  "file": "cur_straz_nad_nisou_neumannova.mp3",
+  "orig": "Stráž nad Nisou, Neumannova"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stračí",
+  "key": "straci",
+  "file": "cur_straci.mp3",
+  "orig": "Stračí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Stračí",
+  "key": "straci",
+  "file": "cur_straci_2.mp3",
+  "orig": "Stračí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Technická Univerzita",
+  "key": "technicka univerzita",
+  "file": "cur_technicka_univerzita.mp3",
+  "orig": "Technická Univerzita"
+ },
+ {
+  "kind": "CUR",
+  "name": "Textilana",
+  "key": "textilana",
+  "file": "cur_textilana.mp3",
+  "orig": "Textilana"
+ },
+ {
+  "kind": "CUR",
+  "name": "Tržní Náměstí",
+  "key": "trzni namesti",
+  "file": "cur_trzni_namesti.mp3",
+  "orig": "Tržní Náměstí"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Beránka",
+  "key": "u beranka",
+  "file": "cur_u_beranka.mp3",
+  "orig": "U Beránka"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Dvora",
+  "key": "u dvora",
+  "file": "cur_u_dvora.mp3",
+  "orig": "U Dvora"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Jelena",
+  "key": "u jelena",
+  "file": "cur_u_jelena.mp3",
+  "orig": "U Jelena"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Krematoria",
+  "key": "u krematoria",
+  "file": "cur_u_krematoria.mp3",
+  "orig": "U Krematoria"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Lípy",
+  "key": "u lipy",
+  "file": "cur_u_lipy.mp3",
+  "orig": "U Lípy"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Lomu",
+  "key": "u lomu",
+  "file": "cur_u_lomu.mp3",
+  "orig": "U Lomu"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Močálu",
+  "key": "u mocalu",
+  "file": "cur_u_mocalu.mp3",
+  "orig": "U Močálu"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Pramenů",
+  "key": "u pramenu",
+  "file": "cur_u_pramenu.mp3",
+  "orig": "U Pramenů"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Radčického Potoka",
+  "key": "u radcickeho potoka",
+  "file": "cur_u_radcickeho_potoka.mp3",
+  "orig": "U Radčického Potoka"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Slunného Potoka",
+  "key": "u slunneho potoka",
+  "file": "cur_u_slunneho_potoka.mp3",
+  "orig": "U Slunného Potoka"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Terstu",
+  "key": "u terstu",
+  "file": "cur_u_terstu.mp3",
+  "orig": "U Terstu"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Transformátoru",
+  "key": "u transformatoru",
+  "file": "cur_u_transformatoru.mp3",
+  "orig": "U Transformátoru"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Trianglu",
+  "key": "u trianglu",
+  "file": "cur_u_trianglu.mp3",
+  "orig": "U Trianglu"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Věže",
+  "key": "u veze",
+  "file": "cur_u_veze.mp3",
+  "orig": "U Věže"
+ },
+ {
+  "kind": "CUR",
+  "name": "U Vodárny",
+  "key": "u vodarny",
+  "file": "cur_u_vodarny.mp3",
+  "orig": "U Vodárny"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ulice 28. Října",
+  "key": "ulice 28 rijna",
+  "file": "cur_ulice_28_rijna.mp3",
+  "orig": "Ulice 28. Října"
+ },
+ {
+  "kind": "CUR",
+  "name": "Ulice 5. Května",
+  "key": "ulice 5 kvetna",
+  "file": "cur_ulice_5_kvetna.mp3",
+  "orig": "Ulice 5. Května"
+ },
+ {
+  "kind": "CUR",
+  "name": "Univerzitní Koleje",
+  "key": "univerzitni koleje",
+  "file": "cur_univerzitni_koleje.mp3",
+  "orig": "Univerzitní Koleje"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vápenka",
+  "key": "vapenka",
+  "file": "cur_vapenka.mp3",
+  "orig": "Vápenka"
+ },
+ {
+  "kind": "CUR",
+  "name": "Východní",
+  "key": "vychodni",
+  "file": "cur_vychodni.mp3",
+  "orig": "Východní"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vřesová",
+  "key": "vresova",
+  "file": "cur_vresova.mp3",
+  "orig": "Vřesová"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vesec Samoobsluha",
+  "key": "vesec samoobsluha",
+  "file": "cur_vesec_samoobsluha.mp3",
+  "orig": "Vesec Samoobsluha"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vesec u Střediska",
+  "key": "vesec u strediska",
+  "file": "cur_vesec_u_strediska.mp3",
+  "orig": "Vesec u Střediska"
+ },
+ {
+  "kind": "CUR",
+  "name": "Viadukt",
+  "key": "viadukt",
+  "file": "cur_viadukt.mp3",
+  "orig": "Viadukt"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vlčí Vrch",
+  "key": "vlci vrch",
+  "file": "cur_vlci_vrch.mp3",
+  "orig": "Vlčí Vrch"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vojtěšská",
+  "key": "vojtesska",
+  "file": "cur_vojtesska.mp3",
+  "orig": "Vojtěšská"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vratislavice n. N. Kostel",
+  "key": "vratislavice n n kostel",
+  "file": "cur_vratislavice_n_n_kostel.mp3",
+  "orig": "Vratislavice n. N. Kostel"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vratislavice nad Nisou Výhybna",
+  "key": "vratislavice nad nisou vyhybna",
+  "file": "cur_vratislavice_nad_nisou_vyhybna.mp3",
+  "orig": "Vratislavice nad Nisou Výhybna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vrchlického",
+  "key": "vrchlickeho",
+  "file": "cur_vrchlickeho.mp3",
+  "orig": "Vrchlického"
+ },
+ {
+  "kind": "CUR",
+  "name": "Za Tratí",
+  "key": "za trati",
+  "file": "cur_za_trati.mp3",
+  "orig": "Za Tratí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Zahrádky",
+  "key": "zahradky",
+  "file": "cur_zahradky.mp3",
+  "orig": "Zahrádky"
+ },
+ {
+  "kind": "CUR",
+  "name": "Zelené Údolí",
+  "key": "zelene udoli",
+  "file": "cur_zelene_udoli.mp3",
+  "orig": "Zelené Údolí"
+ },
+ {
+  "kind": "CUR",
+  "name": "Zelná",
+  "key": "zelna",
+  "file": "cur_zelna.mp3",
+  "orig": "Zelná"
+ },
+ {
+  "kind": "CUR",
+  "name": "Zimní Stadion",
+  "key": "zimni stadion",
+  "file": "cur_zimni_stadion.mp3",
+  "orig": "Zimní Stadion"
+ },
+ {
+  "kind": "PZ",
+  "name": "Vozovna",
+  "key": "vozovna",
+  "file": "pz_vozovna.mp3",
+  "orig": "PZ Vozovna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vozovna",
+  "key": "vozovna",
+  "file": "cur_vozovna.mp3",
+  "orig": "Vozovna"
+ }
+]

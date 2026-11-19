@@ -1,0 +1,4 @@
+pygame>=2.5
+numpy
+Pillow
+# volitelné – hlasový výstup ručního hlášení a budíku:
