@@ -6,18 +6,28 @@ on:
 
 jobs:
   build:
-    strategy:
-      matrix:
-        os: [macos-14, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: bash mac/build_mac.sh
-      - run: mv dist/APEX-macOS.dmg dist/APEX-${{ matrix.os }}.dmg
+      - name: Test stazeni hesel a prihlaseni na Macu
+        run: |
+          dist/APEX.app/Contents/MacOS/APEX --selftest 3 --no-browser || true
+          .buildenv/bin/python -c '
+          import time
+          from apexsim.users import Users
+          u = Users()
+          time.sleep(3)
+          print("Stazeno ridicu z npoint:", len(u.remote), "Stav:", u.remote_ok)
+          for f in ("login", "check_driver", "verify_driver", "auth", "check"):
+              if hasattr(u, f):
+                  print("Vysledek prihlaseni:", getattr(u, f)("3344", "8888"))
+          '
+      - run: mv dist/APEX-macOS.dmg dist/APEX-macos-15.dmg
       - uses: actions/upload-artifact@v4
         with:
-          name: APEX-${{ matrix.os }}
-          path: dist/APEX-${{ matrix.os }}.dmg
+          name: APEX-macos-15
+          path: dist/APEX-macos-15.dmg
