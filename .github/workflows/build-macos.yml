@@ -1,11 +1,11 @@
 name: Build macOS App
 
 on:
-  workflow_dispatch: # Umožní spustit sestavení ručně tlačítkem na GitHubu
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-13 # Vytvoří Intel verzi (funguje na všech Macích s 12.7)
+    runs-on: macos-13
     steps:
       - name: Stažení kódu
         uses: actions/checkout@v4
@@ -20,17 +20,31 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
-      - name: Zabalení aplikace
+      - name: Zabalení APEX.app se všemi složkami
         run: |
-          pyinstaller --windowed --name "MojeAplikace" main.py
+          pyinstaller --windowed --noconfirm --name "APEX" \
+            --add-data "apexsim:apexsim" \
+            --add-data "assets:assets" \
+            --add-data "data:data" \
+            --add-data "mac:mac" \
+            --add-data "tools:tools" \
+            --add-data "web:web" \
+            --add-data "PRECTI-MNE.txt:." \
+            --add-data "README.md:." \
+            --hidden-import "tools.make_pdf" \
+            app.py
+
+      - name: Test zabalené aplikace (selftest)
+        run: |
+          ./dist/APEX.app/Contents/MacOS/APEX --selftest 3 --no-browser
 
       - name: Zazipování výsledku
         run: |
           cd dist
-          zip -r MojeAplikace-macOS.zip MojeAplikace.app
+          zip -r APEX-macOS.zip APEX.app ../PRECTI-MNE.txt
 
-      - name: Uložení hotové aplikace ke stažení
+      - name: Nahrání hotové aplikace ke stažení
         uses: actions/upload-artifact@v4
         with:
-          name: macos-app
-          path: dist/MojeAplikace-macOS.zip
+          name: APEX-macOS-12.7
+          path: dist/APEX-macOS.zip
