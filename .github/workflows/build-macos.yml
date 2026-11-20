@@ -48,3 +48,4 @@ jobs:
         with:
           name: APEX-macOS-12.7
           path: dist/APEX-macOS.zip
+
