@@ -9,7 +9,7 @@ if sys.stdout is None:                      # pythonw / aplikace bez konzole
     sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 os.chdir(HERE)
 
@@ -38,6 +38,7 @@ from apexsim.gtfs import Gtfs, DAYNAMES, hhmm
 from apexsim.audio import Announcer
 from apexsim.engine import Engine
 from apexsim import server
+
 
 def find_gtfs():
     if ARGS.gtfs:
@@ -103,7 +104,6 @@ def main():
     t0 = time.time()
     running = True
     last = time.time()
-    shot_done = False
     while running:
         for ev in pygame.event.get():
             if ev.type == pygame.QUIT:
@@ -176,13 +176,8 @@ def main():
             screen.blit(scaled, view[:2])
             pygame.display.flip()
         clock.tick(20)
-        if ARGS.selftest:
-            if not shot_done and time.time() - t0 > ARGS.selftest * 0.5:
-                os.makedirs("shots", exist_ok=True)
-                Image.fromarray(np.asarray(eng.apex.last_img)).save("shots/app_window.png")
-                shot_done = True
-            if time.time() - t0 > ARGS.selftest:
-                running = False
+        if ARGS.selftest and (now - t0) >= ARGS.selftest:
+            running = False
     pygame.quit()
 
 
