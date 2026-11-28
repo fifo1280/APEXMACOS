@@ -140,49 +140,60 @@ class Gtfs:
                 dep = arr if dep is None else dep
                 stops.append(dict(name=s.get("stop_name", "?"), id=x["stop_id"], arr=arr, dep=dep, zone=(s.get("zone_id", "") or "1").split(",")[0].strip()))
             out.append(dict(id=tid, route=t["route_id"], line=r.get("route_short_name", "?"), headsign=t.get("trip_headsign", ""),
-                            short=t.get("trip_short_name", ""), color=r.get("route_color", ""), stops=stops, dep=stops[0]["dep"], end=stops[-1]["arr"]))
+                            short=t.get("trip_short_name", ""), color=r.get("route_color", ""), rt=str(r.get("route_type", "")), stops=stops, dep=stops[0]["dep"], end=stops[-1]["arr"]))
         out.sort(key=lambda t: (t["dep"], t["line"]))
         self._cache[d] = out
         return out
 
     def duties(self, d):
-        """Oběhy (služby). GTFS DPMLJ neobsahuje block_id, proto se oběhy odvozují spojováním návazných spojů
-        stejné linky (konec spoje = začátek dalšího, přestávka do 90 min). Číslování: 001.. podle linky a času."""
+        """Oběhy (služby). GTFS DPMLJ neobsahuje block_id, proto se oběhy odvozují spojováním návazných spojů:
+        stejná linka (konec spoje = začátek dalšího, přestávka do 90 min); autobusy se navíc mohou navázat na jinou městskou
+        linku na téže zastávce (do 30 min; nejvýš 2 linky ve službě). Služba trvá nejvýš 14 h (delší oběh se rozdělí na dvě služby).
+        Číslování: 001–099 tramvaje (vč. výlukových X2/X3), 101–699 městské autobusy, 801+ zvláštní linky (500, 600, poptávková…)."""
         key = ("duties", d)
         if key in self._cache:
             return self._cache[key]
-        by_line = defaultdict(list)
-        for t in self.trips_on(d):
-            by_line[t["line"]].append(t)
+        MAXSPAN = 14 * 3600
 
         def lk(l):
             m = re.match(r'(\d+)', l)
             return (int(m.group(1)) if m else 9999, l)
 
-        groups = []
-        for line in sorted(by_line, key=lk):
+        def kind(t):
+            if t["rt"] == "0":
+                return "tram"
+            m = re.fullmatch(r'\d+', t["line"])
+            return "bus" if m and int(t["line"]) < 100 else "special"
+
+        by_kind = defaultdict(list)
+        for t in self.trips_on(d):
+            by_kind[kind(t)].append(t)
+        res, nxt = {}, dict(tram=1, bus=101, special=801)
+        for kd in ("tram", "bus", "special"):
             duties = []
-            for t in sorted(by_line[line], key=lambda z: z["dep"]):
+            for t in sorted(by_kind[kd], key=lambda z: (z["dep"], lk(z["line"]))):
                 best = None
                 for du in duties:
                     last = du[-1]
                     gap = t["dep"] - last["end"]
-                    if gap < 0 or gap > 90 * 60:
+                    if gap < 0 or gap > 90 * 60 or t["end"] - du[0]["dep"] > MAXSPAN:
                         continue
+                    same_line = last["line"] == t["line"]
                     same = norm(last["stops"][-1]["name"]) == norm(t["stops"][0]["name"])
+                    if not same_line and not (kd == "bus" and same and gap <= 30 * 60 and len({x["line"] for x in du} | {t["line"]}) <= 2):
+                        continue
                     if not same and gap > 25 * 60:
                         continue
-                    score = (same, last["end"])
+                    score = (same_line, same, last["end"])
                     if best is None or score > best[0]:
                         best = (score, du)
                 if best:
                     best[1].append(t)
                 else:
                     duties.append([t])
-            groups += [(line, du) for du in sorted(duties, key=lambda z: z[0]["dep"])]
-        width = 3 if len(groups) < 1000 else 4
-        res = {}
-        for i, (line, du) in enumerate(groups, 1):
-            res[f"{i:0{width}d}"] = du
+            duties.sort(key=lambda z: (lk(z[0]["line"]), z[0]["dep"]))
+            for du in duties:
+                res[f"{nxt[kd]:03d}"] = du
+                nxt[kd] += 1
         self._cache[key] = res
         return res

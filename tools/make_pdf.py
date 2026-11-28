@@ -114,7 +114,7 @@ def build(g, out):
            "Spoje jdou shora dolů v pořadí, v jakém je řidič jede.<br/>"
            "<b>Jak službu zadat v APEXu:</b> Menu → Otevření odpočtu (přihlášení), pak Služba/Typ JŘ → číslo služby (např. <b>034</b>), Enter, "
            "typ JŘ (<b>1</b> pracovní den · <b>2</b> sobota · <b>3</b> neděle a svátek), Enter.<br/>"
-           "<b>Pozor:</b> číslo služby závisí na typu JŘ. GTFS oběhy neobsahuje, služby jsou sestavené řetězením spojů téže linky (ne originální turnusy DPMLJ).")
+           "<b>Číslování:</b> <b>001–099 tramvaje</b> (vč. výlukových X2/X3), <b>101–699 městské autobusy</b>, <b>801+ zvláštní linky</b> (500, 600, poptávková). Číslo služby závisí na typu JŘ. GTFS oběhy neobsahuje, služby jsou sestavené řetězením návazných spojů (autobusy mohou střídat nejvýš dvě linky na téže zastávce; služba trvá nejvýš 14 h) – nejsou to originální turnusy DPMLJ.")
     el += [Paragraph(how, BODY), Spacer(1, 12)]
     for typ, date, du, bylines in secs:
         el += [Paragraph(f'<a name="idx{typ}"/>Typ JŘ {typ} – {DAYNAMES[typ]} <font size="9" color="#6b7785">· jízdní řád pro {date:%d. %m. %Y} · {len(du)} služeb</font>', H2), Spacer(1, 4)]
@@ -164,3 +164,53 @@ if __name__ == "__main__":
     gp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "data", "gtfs")
     op = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "prehled_sluzeb.pdf")
     print(build(Gtfs(gp), op))
+
+
+def build_stext(g, out):
+    """PDF s kódy služebních textů: zvláštní texty (čertovská jízda, autoškola…) a kódy všech zastávek."""
+    from apexsim.stext import SPECIAL, stop_codes
+    codes = stop_codes(g)
+    doc = BaseDocTemplate(out, pagesize=PAGE, leftMargin=M, rightMargin=M, topMargin=M, bottomMargin=13 * mm,
+                          title="Služební texty – kódy", author="APEX simulace")
+    H = PAGE[1] - M - 13 * mm
+
+    def foot(c, d):
+        c.saveState(); c.setFont("S", 7.5); c.setFillColor(MUTED)
+        c.drawString(M, 7 * mm, f"Služební texty – kódy · {g.agency}")
+        c.drawRightString(PAGE[0] - M, 7 * mm, f"strana {d.page}")
+        c.restoreState()
+    doc.addPageTemplates([
+        PageTemplate("cover", frames=[Frame(M, 13 * mm, PAGE[0] - 2 * M, H, id="c", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)], onPage=foot),
+        PageTemplate("cols", frames=[Frame(M, 13 * mm, CW, H, id="a", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
+                                     Frame(M + CW + GAP, 13 * mm, CW, H, id="b", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)], onPage=foot),
+    ])
+    el = [Paragraph("Služební texty – kódy", H1), Spacer(1, 4),
+          Paragraph(f"{g.agency} · jízdní řád (feed {g.feed.get('feed_version', '?')})", BODY), Spacer(1, 10)]
+    how = ("<b>Jak zadat služební text v APEXu:</b> Menu → <b>2. strana</b> → <b>Služební text</b>. "
+           "Zadejte <b>linku</b> (nepovinné, např. <b>99</b>) a <b>kód cíle / textu</b> (nepovinné, např. <b>106</b> nebo <b>902</b>), "
+           "mezi poli přepíná <b>Ent</b>. Pod kódem se hned ukáže název. Potvrzení druhým <b>Ent</b>.<br/>"
+           "Na panelu se objeví linka a název cíle (např. <b>99 · KUNRATICE MŠENSKÁ</b>), na APEXu se název ukáže v poli Cílová zastávka. "
+           "Obě pole jde vyplnit zvlášť – stačí jen linka, nebo jen kód. <b>Obě prázdná + Ent</b> = text zrušit. "
+           "Text se zruší také zadáním služby nebo odhlášením.")
+    el += [Paragraph(how, BODY), Spacer(1, 12), Paragraph("Zvláštní texty (kódy 901 a výš)", H2), Spacer(1, 4)]
+    rows = [[Paragraph(x, HDR) for x in ("KÓD", "TEXT NA PANELU")]]
+    for c, t in sorted(SPECIAL.items()):
+        rows.append([Paragraph(f"<b>{c}</b>", CELLB), Paragraph(t.upper(), CELL)])
+    t = Table(rows, colWidths=[24 * mm, 110 * mm], hAlign="LEFT", repeatRows=1)
+    sty = [("BACKGROUND", (0, 0), (-1, 0), HEAD), ("LINEBELOW", (0, 1), (-1, -1), .3, LINE), ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]
+    for r in range(2, len(rows), 2):
+        sty.append(("BACKGROUND", (0, r), (-1, r), ZEBRA))
+    t.setStyle(TableStyle(sty))
+    el += [t, Spacer(1, 10), Paragraph("Kódy zastávek jsou na dalších stranách (řazeno podle názvu). Kód zastávky = sloupec stop_code z GTFS.", SMALL),
+           NextPageTemplate("cols"), PageBreak(), Paragraph("Kódy zastávek", H2), Spacer(1, 4)]
+    rows = [[Paragraph(x, HDR) for x in ("KÓD", "ZASTÁVKA")]]
+    for c, n in sorted(codes.items(), key=lambda kv: (kv[1].lower(), int(kv[0]) if kv[0].isdigit() else 0)):
+        rows.append([Paragraph(f"<b>{c}</b>", CELLB), Paragraph(n, CELL)])
+    t = Table(rows, colWidths=[18 * mm, CW - 18 * mm], repeatRows=1)
+    sty = [("BACKGROUND", (0, 0), (-1, 0), HEAD), ("LINEBELOW", (0, 1), (-1, -1), .3, LINE), ("TOPPADDING", (0, 0), (-1, -1), 1.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.6)]
+    for r in range(2, len(rows), 2):
+        sty.append(("BACKGROUND", (0, r), (-1, r), ZEBRA))
+    t.setStyle(TableStyle(sty))
+    el.append(t)
+    doc.build(el)
+    return out

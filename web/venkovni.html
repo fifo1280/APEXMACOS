@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Venkovní LED panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html,body { margin:0; height:100%; background:#000; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  #wrap { width:100vw; max-width:calc(100vh * 7.29); }
+  #img, #cv { display:block; width:100%; height:auto; background:#000; image-rendering:auto; }
+  #off { position:fixed; left:8px; top:8px; color:#f66; font:14px sans-serif; display:none; }
+</style>
+</head>
+<body>
+<div id="wrap"><img id="img" alt=""><canvas id="cv" width="560" height="77"></canvas></div>
+<div id="off">Simulátor neodpovídá…</div>
+<script>
+const q = new URLSearchParams(location.search);
+const styl = ['zluty', 'bily', 'rgb'].includes(q.get('styl')) ? q.get('styl') : 'zluty';
+const img = document.getElementById('img'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
+let last = null;
+function render(s) {
+  const key = JSON.stringify([s.led, s.led_line, s.led_dest, s.led_off]);
+  if (key === last) return; last = key;
+  if (s.led_off) { img.style.display = 'none'; cv.style.display = 'block'; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); return; }
+  if (s.led >= 0) { img.src = `/led/${styl}/${String(s.led).padStart(2, '0')}.png`; img.style.display = 'block'; cv.style.display = 'none'; }
+  else { img.style.display = 'none'; cv.style.display = 'block'; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); }   // bez hotové fotky zůstane panel zhasnutý
+}
+let fails = 0;
+async function tick() {
+  try { const r = await fetch('/state', { cache: 'no-store' }); render(await r.json()); fails = 0; document.getElementById('off').style.display = 'none'; }
+  catch (e) { if (++fails > 3) document.getElementById('off').style.display = 'block'; }
+}
+tick(); setInterval(tick, 500);
+</script>
+</body>
+</html>

@@ -23,9 +23,32 @@ def font(size, bold=False, cond=False, serif=False, light=False):
 
 class SD:
     """Obálka ImageDraw: souřadnice zadáváme v logických 800x450, kreslí se S-krát větší."""
-    def __init__(self, d, img=None):
+    def __init__(self, d, img=None, night=False):
         self.d = d
         self.img = img
+        self.night = night
+        self.ctx = None          # None | 'dim' (tlačítka: stejné barvy, ztmavené) | 'raw' | 'amber' (ikony)
+
+    def _c(self, c, text=False):
+        """Noční zobrazení rovnou při kreslení (plná kvalita, žádné dodatečné zpracování obrazu)."""
+        if not self.night or c is None or isinstance(c, str):
+            return c
+        r, g, b = c[0], c[1], c[2]
+        if self.ctx == 'raw':
+            return c
+        mx, mn = max(r, g, b), min(r, g, b)
+        L = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+        if self.ctx == 'dim' or (mx and (mx - mn) / mx > 0.30):
+            return (int(r * 0.62), int(g * 0.62), int(b * 0.62))
+        if self.ctx == 'amber' and L < 0.5:
+            return (222, 156, 92)
+        if text:
+            return (238, 238, 238)
+        if L >= 0.85:
+            return (44, 44, 46)
+        if L >= 0.32:
+            return (6, 6, 6)
+        return c
 
     @staticmethod
     def _sc(v):
@@ -34,24 +57,25 @@ class SD:
         return type(v)(SD._sc(x) for x in v) if isinstance(v, tuple) else [SD._sc(x) for x in v]
 
     def rectangle(self, xy, fill=None, outline=None, width=1):
-        self.d.rectangle(self._sc(xy), fill=fill, outline=outline, width=max(1, int(width * S)))
+        self.d.rectangle(self._sc(xy), fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
 
     def rounded_rectangle(self, xy, radius=0, fill=None, outline=None, width=1):
-        self.d.rounded_rectangle(self._sc(xy), radius=radius * S, fill=fill, outline=outline, width=max(1, int(width * S)))
+        self.d.rounded_rectangle(self._sc(xy), radius=radius * S, fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
 
     def ellipse(self, xy, fill=None, outline=None, width=1):
-        self.d.ellipse(self._sc(xy), fill=fill, outline=outline, width=max(1, int(width * S)))
+        self.d.ellipse(self._sc(xy), fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
 
     def line(self, xy, fill=None, width=1):
-        self.d.line(self._sc(xy), fill=fill, width=max(1, int(width * S)))
+        self.d.line(self._sc(xy), fill=self._c(fill), width=max(1, int(width * S)))
 
     def polygon(self, xy, fill=None, outline=None):
-        self.d.polygon(self._sc(xy), fill=fill, outline=outline)
+        self.d.polygon(self._sc(xy), fill=self._c(fill), outline=self._c(outline))
 
     def arc(self, xy, start, end, fill=None, width=1):
-        self.d.arc(self._sc(xy), start, end, fill=fill, width=max(1, int(width * S)))
+        self.d.arc(self._sc(xy), start, end, fill=self._c(fill), width=max(1, int(width * S)))
 
     def text(self, xy, text, font=None, fill=None, anchor=None):
+        fill = self._c(fill, text=True)
         if anchor:
             self.d.text(self._sc(xy), text, font=font.real, fill=fill, anchor=anchor)
         else:
@@ -59,37 +83,48 @@ class SD:
 
     def bevel(self, rect, fill, radius=4, border=None, pressed=False):
         """3D tlačítko: stín, přechod (světlejší nahoře), zvýrazněná horní/levá a tmavší dolní/pravá hrana."""
+        fill = self._c(fill)
+        border = self._c(border) if border else border
         x0, y0, x1, y1 = [int(round(v * S)) for v in rect]
         w, h = x1 - x0, y1 - y0
         r = int(radius * S)
-        sh = int(1.5 * S)
+        sh = int(2.2 * S)
         base = np.array(fill, dtype=np.float32)
         # stín
         if self.img is not None:
             m = Image.new("L", (w, h), 0)
             ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=255)
-            shadow = Image.new("RGB", (w, h), (105, 107, 105))
+            shadow = Image.new("RGB", (w, h), (0, 0, 0) if self.night else (105, 107, 105))
             self.img.paste(shadow, (x0, y0 + sh), m)
             t = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
-            top = np.clip(base * 1.02 + 8, 0, 255)
-            bot = np.clip(base * 0.95 - 1, 0, 255)
+            top = np.clip(base * 1.04 + 16, 0, 255)
+            bot = np.clip(base * 0.89 - 4, 0, 255)
             if pressed:
                 top, bot = bot, top
             g = top * (1 - t) + bot * t
-            g = np.broadcast_to(g, (h, w, 3)).astype(np.uint8)
+            g = np.broadcast_to(g, (h, w, 3)).astype(np.uint8).copy()
+            hi = tuple(int(min(255, v * 0.3 + 255 * 0.7)) for v in fill)
+            lo = tuple(int(v * 0.4) for v in fill)
+            bw = max(1, S)                              # šířka obrysu
+            bw2 = max(1, int(1.6 * S))                  # šířka světlé/tmavé hrany
+            # hrany jako pásy uvnitř obrysu; v rozích se dělí diagonálně (žádné „zoubky“)
+            e1 = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(e1).rounded_rectangle((bw, bw, w - 1 - bw, h - 1 - bw), radius=max(0, r - bw), fill=255)
+            e1 = np.array(e1) > 0
+            def shift(a_, dx, dy):
+                o = np.zeros_like(a_)
+                ys, xs = slice(max(dy, 0), h + min(dy, 0)), slice(max(dx, 0), w + min(dx, 0))
+                yd, xd = slice(max(-dy, 0), h + min(-dy, 0)), slice(max(-dx, 0), w + min(-dx, 0))
+                o[ys, xs] = a_[yd, xd]
+                return o
+            band_hi = e1 & ~shift(e1, bw2, bw2)
+            band_lo = e1 & ~shift(e1, -bw2, -bw2)
+            yy, xx = np.mgrid[0:h, 0:w]
+            dt, db = np.minimum(yy, xx), np.minimum(h - 1 - yy, w - 1 - xx)
+            g[band_hi & (dt <= db)] = hi
+            g[band_lo & (db < dt)] = lo
             self.img.paste(Image.fromarray(g, "RGB"), (x0, y0), m)
-            dr = ImageDraw.Draw(self.img)
-            hi = tuple(int(min(255, v * 0.4 + 255 * 0.6)) for v in fill)
-            lo = tuple(int(v * 0.45) for v in fill)
-            bw = max(1, S)
-            bw2 = max(1, S)
-            dr.rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=r, outline=border or lo, width=bw)
-            # horní a levá světlá hrana
-            dr.line((x0 + r, y0 + bw2 // 2 + bw, x1 - r - 1, y0 + bw2 // 2 + bw), fill=hi, width=bw2)
-            dr.line((x0 + bw2 // 2 + bw, y0 + r, x0 + bw2 // 2 + bw, y1 - r - 1), fill=hi, width=bw2)
-            # spodní a pravá tmavá hrana
-            dr.line((x0 + r, y1 - 1 - bw2 // 2 - bw, x1 - r - 1, y1 - 1 - bw2 // 2 - bw), fill=lo, width=bw2)
-            dr.line((x1 - 1 - bw2 // 2 - bw, y0 + r, x1 - 1 - bw2 // 2 - bw, y1 - r - 1), fill=lo, width=bw2)
+            ImageDraw.Draw(self.img).rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=r, outline=border or lo, width=bw)
 
 W, H = 800, 450
 
@@ -141,8 +176,12 @@ class Apex:
         self.alarm_buf = ["", ""]
         self.alarm_sel = 0
         self.alarm_ringing = 0.0
+        self.tbuf = ["", "", ""]      # nastavení času simulace (hod, min, sek)
+        self.tsel = 0
+        self.cb_time = None
         self.announcer_mode = "den"
         self.auto = True
+        self.skipmode = False
         self.logged = False
         self.driver_name = ''
         self.lf = {'evc': '', 'heslo': '', 'kod': ''}
@@ -162,6 +201,11 @@ class Apex:
         # callbacky nastavuje aplikace
         self.cb_service = None     # (code, typ) -> (ok, msg)
         self.cb_login = None
+        self.cb_stext = None
+        self.cb_stext_name = None
+        self.stext_cur = dict(linka='', kod='')
+        self.sf = dict(linka='', kod='')
+        self.stext_sel = 0
         self.cb_logout = None
         self.cb_step = None
         self.cb_announce = None
@@ -194,6 +238,8 @@ class Apex:
     # ------------------------------------------------------------------
     def _btn(self, d, rect, label, fill=BTN, fg=DARK, action=None, fsize=24, icon=None, border=None, bold=False, flat=False):
         x0, y0, x1, y1 = rect
+        mx_, mn_ = max(fill[:3]), min(fill[:3])
+        d.ctx = 'dim' if (mx_ and (mx_ - mn_) / mx_ > 0.30) else None       # barevná tlačítka: ve dne stejné, v noci ztmavená
         if flat:
             d.rectangle(rect, fill=fill, outline=border or (110, 110, 110), width=2)
         else:
@@ -209,6 +255,7 @@ class Apex:
                 d.text((tx0 + 2, cy), label, font=f, fill=fg, anchor='lm')
         elif label:
             d.text(((x0 + x1) / 2, cy), label, font=f, fill=fg, anchor='mm')
+        d.ctx = None
         if action is not None and not self.slave:
             self.buttons.append((rect, action))
 
@@ -219,11 +266,12 @@ class Apex:
         ix = x0 + 18                                   # ikona 40×34, stejné místo u obou tlačítek
         iy = cy - 17
         if icon == 'menu':
-            d.rectangle((ix, iy, ix + 40, iy + 34), fill=(236, 240, 242), outline=(110, 114, 120), width=2)
-            d.rectangle((ix, iy, ix + 40, iy + 8), fill=(120, 130, 155))
-            gc = (60, 180, 70) if not sl else fg
-            d.polygon([(ix + 22, iy + 34), (ix + 36, iy + 34), (ix + 29, iy + 20)], fill=gc)
-            d.rectangle((ix + 26.5, iy + 28, ix + 31.5, iy + 40), fill=gc)
+            # okénko s titulkem, bílá plocha a zelená šipka nahoru vpravo dole
+            d.rectangle((ix, iy + 2, ix + 38, iy + 32), fill=(246, 248, 250), outline=(176, 184, 196), width=1.6)
+            d.rectangle((ix + 1, iy + 3, ix + 37, iy + 9), fill=(198, 208, 224))
+            d.line((ix + 3, iy + 12, ix + 30, iy + 12), fill=(220, 226, 234), width=1)
+            gc = (110, 200, 60) if not sl else fg
+            d.polygon([(ix + 25, iy + 36), (ix + 33, iy + 36), (ix + 33, iy + 29), (ix + 37, iy + 29), (ix + 29, iy + 20), (ix + 21, iy + 29), (ix + 25, iy + 29)], fill=gc)
         else:
             # reproduktor jen obrysem (jako na skutečném APEXu): krabička, kužel a dva oblouky
             pts = [(ix, iy + 11), (ix + 9, iy + 11), (ix + 22, iy), (ix + 22, iy + 34), (ix + 9, iy + 23), (ix, iy + 23), (ix, iy + 11)]
@@ -233,26 +281,34 @@ class Apex:
             for r_ in (7, 13):
                 d.arc((ix + 24 - r_, cy - r_, ix + 24 + r_, cy + r_), -50, 50, fill=fg, width=2)
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
+        d.ctx = None
 
     def _framed(self, d, rect, fill, action):
         """Menu, Vyhlaš: vnější bílý rámeček hranatý, vnitřní plocha jen nepatrně zaoblená."""
         x0, y0, x1, y1 = rect
-        d.rectangle(rect, fill=(255, 255, 255), outline=(235, 235, 235), width=1)
+        d.ctx = 'raw'
+        d.rectangle(rect, fill=(228, 228, 228) if d.night else (255, 255, 255), outline=(205, 205, 205) if d.night else (235, 235, 235), width=1)    # bílý okraj zůstává bílý
+        d.ctx = 'dim'
         d.rounded_rectangle((x0 + 4, y0 + 4, x1 - 4, y1 - 4), radius=2, fill=fill)
         if action is not None and not self.slave:
             self.buttons.append((rect, action))
 
     def _door_icon(self, d, x, y, h):
-        d.rectangle((x + h * 0.38, y, x + h * 0.95, y + h), fill=(120, 120, 120), outline=(60, 60, 60), width=2)
-        d.rectangle((x + h * 0.48, y + h * 0.1, x + h * 0.85, y + h * 0.9), fill=(190, 190, 190))
+        fr = (150, 152, 154)
+        d.rectangle((x, y, x + h * 0.42, y + h), fill=(196, 198, 200), outline=fr, width=2)          # zárubeň
+        d.polygon([(x + h * 0.06, y + h * 0.08), (x + h * 0.30, y + h * 0.16), (x + h * 0.30, y + h * 0.94), (x + h * 0.06, y + h * 0.92)], fill=(104, 106, 108))  # křídlo
+        d.line((x - 1, y + h, x + h * 0.5, y + h), fill=fr, width=2)
         cy = y + h * 0.5
-        d.line((x + h * 0.78, cy, x + h * 0.14, cy), fill=RED, width=3)
-        d.polygon([(x + h * 0.02, cy), (x + h * 0.22, cy - h * 0.16), (x + h * 0.22, cy + h * 0.16)], fill=RED)
+        d.line((x + h * 0.92, cy, x + h * 0.36, cy), fill=RED, width=3)
+        d.polygon([(x + h * 0.26, cy), (x + h * 0.46, cy - h * 0.15), (x + h * 0.46, cy + h * 0.15)], fill=RED)
 
     def _esc_btn(self, d, rect):
         self._btn(d, rect, "esc", fill=YELLOW, fg=(170, 80, 10), action=('esc',), icon='door', fsize=20)
 
-    def _tri(self, d, rect, direction, fg=DARK):
+    def _tri(self, d, rect, direction, fg=DARK, on_color=False):
+        if d.night and not on_color:
+            fg = (230, 230, 230)
+            d.ctx = 'raw'
         x0, y0, x1, y1 = rect
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         s = min(x1 - x0, y1 - y0) * 0.28
@@ -265,6 +321,25 @@ class Apex:
         else:
             pts = [(cx - s * 1.2, cy - s), (cx + s * 1.2, cy - s), (cx, cy + s)]
         d.polygon(pts, fill=fg)
+        if d.ctx == 'raw':
+            d.ctx = None
+
+    def _chev(self, d, rect, direction, fg=(30, 30, 34)):
+        """Tenká šipka (chevron) ^ / v jako u posuvníku na skutečném APEXu."""
+        if d.night:
+            fg = (230, 230, 230)
+            d.ctx = 'raw'
+        x0, y0, x1, y1 = rect
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        w_, h_ = 17, 8
+        if direction == 'u':
+            pts = [(cx - w_, cy + h_ / 2), (cx, cy - h_ / 2), (cx + w_, cy + h_ / 2)]
+        else:
+            pts = [(cx - w_, cy - h_ / 2), (cx, cy + h_ / 2), (cx + w_, cy - h_ / 2)]
+        d.line(pts[0] + pts[1], fill=fg, width=3)
+        d.line(pts[1] + pts[2], fill=fg, width=3)
+        if d.ctx == 'raw':
+            d.ctx = None
 
     def _ring_overlay(self, d):
         """Zvonící budík: malé okno s barevným budíčkem a jediným nápisem; potvrzuje se klepnutím."""
@@ -301,10 +376,10 @@ class Apex:
     # ------------------------------------------------------------------
     def render(self):
         self.buttons = []
-        img = Image.new("RGB", (W * S, H * S), GREY_BG)
-        d = SD(ImageDraw.Draw(img), img)
+        img = Image.new("RGB", (W * S, H * S), (6, 6, 6) if self.night else GREY_BG)
+        d = SD(ImageDraw.Draw(img), img, night=self.night)
         sc = self.screen
-        if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'service_text', 'skip', 'bright'):
+        if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'):
             self._main(d)
         if sc == 'menu':
             self._menu(d)
@@ -316,16 +391,16 @@ class Apex:
             self._numpad_screen(d, "Otevření odpočtu – přihlášení", LIGHT, params='login')
         elif sc == 'alarm':
             self._numpad_screen(d, "Nastavení budíku", (86, 90, 88), params=False)
+        elif sc == 'timeset':
+            self._numpad_screen(d, "Nastavení času simulace", (86, 90, 88), params='time')
         elif sc == 'phone':
             self._phone(d)
-        elif sc == 'manual':
-            self._manual(d)
         elif sc == 'announcer':
             self._announcer(d)
         elif sc == 'version':
             self._popup(d, "Verze prog. a dat", ["APEX – simulace palubního počítače", "Autor: fifo1280", "Neoficiální fanouškovský projekt, bez vazby na DPMLJ ani APEX.", "Data JŘ: DPMLJ (GTFS) " + str(self.info.get('tt_source', ''))[:24], "Hlášení: nahrávky DPMLJ"], size=21)
         elif sc == 'service_text':
-            self._popup(d, "Služební text", [self.info.get('service_text', '')])
+            self._numpad_screen(d, "Služební text", LIGHT, params='stext')
         elif sc == 'skip':
             self._skip(d)
         elif sc == 'bright':
@@ -341,11 +416,12 @@ class Apex:
                 d.text((W / 2 - f.getlength(ln) / 2, y0 + 12 + n * 32), ln, font=f, fill=(150, 20, 20))
         if self.ring:
             self._ring_overlay(d)
-        arr = np.asarray(img).astype(np.float32)
+        arr = np.asarray(img)
         k = 0.35 + 0.65 * self.brightness
         if self.night:
-            k *= 0.45
-        arr = np.clip(arr * k, 0, 255).astype(np.uint8)
+            k *= 1.0
+        if k < 0.999:
+            arr = np.clip(np.arange(256) * k, 0, 255).astype(np.uint8)[arr]
         self.last_img = arr
         self.dirty = False
         return arr
@@ -378,18 +454,24 @@ class Apex:
         nxt = "" if sl else info['next_stop']
         if not sl and not self.logged:
             tgt, nxt = "Odpočet uzavřen", "Nepřihlášen"
-        self._field(d, (6, 31, 416, 106), tgt, 46, clip=True)
+        fs = 46                                   # cíl se zmenší nejvýš na 36 (≈78 %), delší se uřízne; příští zastávka má vždy pevných 46 a když je dlouhá, uřízne se
+        while fs > 36 and font(fs).getlength(tgt) > (416 - 6) - 20:
+            fs -= 1
+        self._field(d, (6, 31, 416, 106), tgt, fs, clip=True)
         self._field(d, (6, 144, 417, 218), nxt, 46, clip=True)
         if sl:
             self._field(d, (6, 236, 417, 310), "Terminál podřízený", 34, fill=(228, 228, 226))
         # ikony: signál, GPS, tramvaj
-        ic = (30, 30, 30) if not sl else (110, 110, 110)
-        for i in range(5):
-            h_ = 7 + i * 5
-            d.rectangle((447 + i * 7, 36 - h_, 452 + i * 7, 36), fill=ic)
-        d.ellipse((493, 8, 513, 28), outline=ic, width=3)            # GPS špendlík
-        d.polygon([(495, 22), (511, 22), (503, 36)], fill=ic)
+        d.ctx = 'amber'                                                # ikony signál/GPS jantarové (v noci)
+        ic = (52, 52, 54) if not sl else (110, 110, 110)
+        for i in range(5):                                             # signál: 5 zaoblených sloupků
+            h_ = 6 + i * 5.5
+            d.rounded_rectangle((447 + i * 6.6, 36 - h_, 451.4 + i * 6.6, 36), radius=1.2, fill=ic)
+        gk_ = (30, 30, 30) if not sl else (110, 110, 110)
+        d.ellipse((493, 8, 513, 28), outline=gk_, width=3)            # GPS špendlík
+        d.polygon([(495, 22), (511, 22), (503, 36)], fill=gk_)
         d.ellipse((499, 13, 507, 21), fill=GREY_BG)
+        d.ctx = 'raw'                                                  # tramvaj zůstává jako ve dne
         # ikona tramvaje (boční pohled: sběrač, černé tělo s okénky, bílý a červený pruh)
         dk_ = (22, 22, 24) if not sl else (110, 110, 110)
         red_ = (214, 30, 40) if not sl else (140, 140, 140)
@@ -402,17 +484,25 @@ class Apex:
             d.rectangle((xx, 64, xx + 2, 78), fill=dk_)
         d.rectangle((454, 80, 492, 82.5), fill=(250, 250, 250))
         d.rounded_rectangle((453, 82.5, 493, 88), radius=2, fill=red_)
+        d.ctx = None
         # hodiny (patkové písmo jako na fotce)
         d.rectangle((527, 12, 798, 87), fill=WHITE, outline=(100, 100, 100), width=1)
         f = font(62, serif=True)
         d.text((662, 50), info['clock'], font=f, fill=(20, 20, 20), anchor='mm')
         # budík (ikona jen při nastaveném budíku) + datum
         if self.alarm:
-            ac = (60, 60, 60)
-            d.ellipse((525, 96, 560, 131), outline=ac, width=3)
-            d.line((542, 114, 542, 103), fill=ac, width=2); d.line((542, 114, 551, 114), fill=ac, width=2)
-            d.ellipse((519, 92, 534, 104), outline=ac, width=2); d.ellipse((551, 92, 566, 104), outline=ac, width=2)
-            d.line((530, 131, 526, 140), fill=ac, width=2); d.line((555, 131, 559, 140), fill=ac, width=2)
+            d.ctx = 'amber'
+            ac = (74, 76, 78)
+            cx_, cy_, r_ = 542, 115, 17
+            d.ellipse((cx_ - r_, cy_ - r_, cx_ + r_, cy_ + r_), outline=ac, width=2)
+            d.arc((cx_ - 21, cy_ - 26, cx_ - 5, cy_ - 10), 150, 330, fill=ac, width=2)      # zvonky
+            d.arc((cx_ + 5, cy_ - 26, cx_ + 21, cy_ - 10), 210, 390, fill=ac, width=2)
+            d.line((cx_, cy_ - 22, cx_, cy_ - 19), fill=ac, width=2)
+            d.line((cx_ - 11, cy_ + 14, cx_ - 15, cy_ + 22), fill=ac, width=2)             # nožičky
+            d.line((cx_ + 11, cy_ + 14, cx_ + 15, cy_ + 22), fill=ac, width=2)
+            d.line((cx_, cy_, cx_ - 3, cy_ - 9), fill=ac, width=1.6)                       # ručičky
+            d.line((cx_, cy_, cx_ + 8, cy_ + 4), fill=ac, width=1.6)
+            d.ctx = None
         f = font(32, serif=True)
         d.text((665, 106), info['date'], font=f, fill=(40, 40, 50), anchor='mm')
         # boxy
@@ -434,15 +524,15 @@ class Apex:
         mfg = (50, 50, 50) if not sl else (130, 130, 130)
         self._btn_content(d, (10, 342, 197, 424), "Menu", mfg, "menu", sl)
         mc = RED
-        uc = RED if self.auto else GREEN
+        uc = ORANGE if self.skipmode else RED
         if sl:
             mc = uc = grey
         self._btn(d, (220, 342, 317, 424), "", fill=mc, action=('step', -1), flat=True)
-        self._tri(d, (220, 342, 317, 424), 'l')
-        self._btn(d, (345, 342, 443, 424), "", fill=uc, action=('auto',), flat=True)
-        self._tri(d, (345, 342, 443, 424), 'u')
+        self._tri(d, (220, 342, 317, 424), 'l', on_color=True)
+        self._btn(d, (345, 342, 443, 424), "", fill=uc, action=('skipoff',) if self.skipmode else ('noop',), flat=True)
+        self._tri(d, (345, 342, 443, 424), 'u', on_color=True)
         self._btn(d, (470, 342, 567, 424), "", fill=mc, action=('step', 1), flat=True)
-        self._tri(d, (470, 342, 567, 424), 'r')
+        self._tri(d, (470, 342, 567, 424), 'r', on_color=True)
         vf = grey if sl else (WHITE if self.announce_flash > 0 else GREEN)
         vfg = (30, 80, 30) if not sl else (130, 130, 130)
         self._framed(d, (596, 342, 783, 424), vf, ('announce',))
@@ -495,7 +585,7 @@ class Apex:
         d.text((400 - f.getlength("Menu") / 2, 48), "Menu", font=f, fill=(30, 30, 30))
         L = [("Služba/Typ JŘ", ('goto', 'params')), ("Uzavření odpočtu", ('close',)), ("Otevření odpočtu", ('open',))]
         fills = [BTN, BTN, BTN if self.logged else (196, 236, 196)]
-        R = [("Telefon", ('goto', 'phone')), ("Budík", ('goto', 'alarm')), ("Ruční hlášení", ('goto', 'manual')), ("Další ...", ('goto', 'menu2'))]
+        R = [("Telefon", ('goto', 'phone')), ("Budík", ('goto', 'alarm')), ("Další ...", ('goto', 'menu2'))]
         for i, (t, a) in enumerate(L):
             self._btn(d, (115, 95 + i * 78, 395, 160 + i * 78), t, fill=fills[i], action=a, fsize=24)
         self._esc_btn(d, (115, 95 + 3 * 78, 395, 160 + 3 * 78))
@@ -507,7 +597,7 @@ class Apex:
         f = font(26)
         d.text((400 - f.getlength("Menu 2") / 2, 48), "Menu 2", font=f, fill=(30, 30, 30))
         L = [("Verze prog. a dat", ('goto', 'version')), ("Služební text", ('goto', 'service_text')), ("Hlásič", ('goto', 'announcer'))]
-        R = [("Vynechání zastávek", ('goto', 'skip')), ("Noční zobrazení", ('night',)), ("Nastavení jasu", ('goto', 'bright'))]
+        R = [("Vynechání zastávek", ('skipmode',)), ("Noční zobrazení", ('night',)), ("Nastavení jasu", ('goto', 'bright'))]
         for i, (t, a) in enumerate(L):
             self._btn(d, (115, 95 + i * 78, 395, 160 + i * 78), t, fill=BTN, action=a, fsize=24)
         for i, (t, a) in enumerate(R):
@@ -534,6 +624,29 @@ class Apex:
                     d.rectangle((cx + 2, y + 30, cx + 4, y + 62), fill=(20, 20, 220))
                 self.buttons.append((rect, ('lfield', n)))
             d.text((14, 346), "Ent = další pole / přihlásit", font=font(14), fill=fg)
+        elif params == 'time':
+            for i_, lb in enumerate(("hod", "min", "sek")):
+                x0 = 18 + i_ * 66
+                d.text((x0 + 4, 70), lb, font=lab, fill=fg)
+                self._field(d, (x0, 92, x0 + 58, 150), self.tbuf[i_].ljust(2, '_') if self.tbuf[i_] else "", 34, align='center')
+                if self.tsel == i_:
+                    d.rectangle((x0, 148, x0 + 58, 154), fill=(20, 20, 220))
+                self.buttons.append(((x0, 92, x0 + 58, 150), ('tfield', i_)))
+            d.text((20, 190), f"Teď: {self.info.get('clock', '')}", font=font(18), fill=fg)
+            d.text((20, 230), "Ent = přetočit čas", font=font(15), fill=fg)
+        elif params == 'stext':
+            labs = [("Linka", self.sf['linka']), ("Kód cíle", self.sf['kod'])]
+            for n, (lb, val) in enumerate(labs):
+                y = 52 + n * 84
+                d.text((16, y), lb, font=lab, fill=fg)
+                rect = (14, y + 20, 226, y + 66)
+                self._field(d, rect, val, 32)
+                if self.stext_sel == n:
+                    d.rectangle(rect, outline=(20, 20, 220), width=4)
+                    cx = 24 + font(32).getlength(val)
+                    d.rectangle((cx + 2, y + 28, cx + 4, y + 58), fill=(20, 20, 220))
+                self.buttons.append((rect, ('sfield', n)))
+            d.text((16, 232), "Ent – potvrdit · prázdné + Ent – zrušit", font=font(12), fill=fg)
         elif params:
             d.text((20, 62), "Služba", font=lab, fill=fg)
             self._field(d, (14, 82, 200, 142), self.fields['sluzba'], 34)
@@ -584,6 +697,7 @@ class Apex:
 
     def _phone_icon(self, d, x, y):
         """Telefon se sluchátkem a číselníkem (☎)."""
+        d.ctx = 'amber'
         k = (22, 22, 24)
         d.polygon([(x + 2, y + 44), (x + 50, y + 44), (x + 42, y + 24), (x + 10, y + 24)], fill=k)
         d.rounded_rectangle((x, y + 40, x + 52, y + 50), radius=3, fill=k)
@@ -596,6 +710,7 @@ class Apex:
         d.rounded_rectangle((x - 2, y + 6, x + 54, y + 17), radius=6, fill=k)     # sluchátko
         d.rounded_rectangle((x - 2, y + 6, x + 8, y + 24), radius=4, fill=k)
         d.rounded_rectangle((x + 44, y + 6, x + 54, y + 24), radius=4, fill=k)
+        d.ctx = None
 
     def _header(self, d, title, bg=LIGHT, icon=False):
         d.rectangle((0, 0, W, H), fill=bg)
@@ -614,9 +729,9 @@ class Apex:
             d.text((50, 100 + i * 46), t, font=font(30), fill=(250, 250, 250))
         self._btn(d, (710, 92, 790, 330), "", fill=(235, 240, 245), action=None)
         self._btn(d, (710, 340, 790, 430), "", fill=(150, 154, 152), action=('scroll', 'phone', 1))
-        self._tri(d, (710, 340, 790, 430), 'd', fg=(20, 20, 20))
+        self._chev(d, (710, 340, 790, 430), 'd')
         self._btn(d, (710, 92, 790, 150), "", fill=(150, 154, 152), action=('scroll', 'phone', -1))
-        self._tri(d, (710, 92, 790, 150), 'u', fg=(20, 20, 20))
+        self._chev(d, (710, 92, 790, 150), 'u')
 
     def _manual(self, d):
         self._header(d, "Ruční hlášení")
@@ -627,10 +742,16 @@ class Apex:
             r, c = divmod(i, 2)
             rect = (14 + c * 346, 92 + r * 56, 14 + c * 346 + 340, 92 + r * 56 + 52)
             self._btn(d, rect, t, fill=BTN, action=('manual', off * 2 + i), fsize=22)
+        d.rectangle((710, 160, 790, 360), fill=(150, 154, 152))                       # dráha posuvníku
+        n_ = max(1, (len(items) + 1) // 2 // 6 + (1 if len(items) > 12 else 0))
+        th = max(50, 200 // n_)
+        ty = 160 + (200 - th) * (off / max(1, n_ - 1))
+        d.rectangle((710, ty, 790, ty + th), fill=(150, 196, 236))
+        d.line((718, ty + th / 2, 782, ty + th / 2), fill=(120, 160, 205), width=2)
         self._btn(d, (710, 92, 790, 160), "", fill=(235, 235, 235), action=('scroll', 'manual', -1))
-        self._tri(d, (710, 92, 790, 160), 'u', fg=(60, 60, 60))
+        self._chev(d, (710, 92, 790, 160), 'u')
         self._btn(d, (710, 360, 790, 430), "", fill=(235, 235, 235), action=('scroll', 'manual', 1))
-        self._tri(d, (710, 360, 790, 430), 'd', fg=(20, 20, 20))
+        self._chev(d, (710, 360, 790, 430), 'd')
 
     def _announcer(self, d):
         d.rectangle((60, 40, 740, 420), fill=(95, 99, 97), outline=(60, 60, 60), width=3)
@@ -642,18 +763,38 @@ class Apex:
             self._btn(d, (x0, 130, x0 + 140, 270), "", fill=GREEN if sel else YELLOW, fg=(30, 90, 30) if sel else (150, 120, 20), action=('ann', nm), fsize=26)
             d.text((x0 + 70, 252), lbl, font=font(26), fill=(30, 90, 30) if sel else (150, 120, 20), anchor='mm')   # text pod ikonou, ne přes ni
             cx, cy = x0 + 70, 180
+            k_ = (28, 28, 28)
+            d.ctx = 'dim'
             if nm == 'den':
-                d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), outline=(30, 30, 30), width=3)
-                for a in range(0, 360, 30):
-                    r0, r1 = 20, 30
-                    d.line((cx + r0 * math.cos(math.radians(a)), cy + r0 * math.sin(math.radians(a)), cx + r1 * math.cos(math.radians(a)), cy + r1 * math.sin(math.radians(a))), fill=(30, 30, 30), width=2)
+                d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), outline=k_, width=2.2)
+                for a in range(0, 360, 24):
+                    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+                    d.line((cx + 17 * ca, cy + 17 * sa, cx + 27 * ca, cy + 27 * sa), fill=k_, width=1.8)
             elif nm == 'noc':
-                d.ellipse((cx - 18, cy - 22, cx + 18, cy + 14), fill=(250, 250, 250))
-                d.ellipse((cx - 8, cy - 26, cx + 28, cy + 10), fill=YELLOW)
+                R1, c2x, c2y, R2 = 23, cx + 9, cy - 4, 20                                   # srpek = velký kruh bez menšího
+                def _pts(ox, oy, R, inside_of, keep_inside):
+                    out = []
+                    for n in range(0, 361, 3):
+                        px, py = ox + R * math.cos(math.radians(n)), oy + R * math.sin(math.radians(n))
+                        ins = (px - inside_of[0]) ** 2 + (py - inside_of[1]) ** 2 < inside_of[2] ** 2
+                        out.append((px, py) if ins == keep_inside else None)
+                    return out
+                o_ = _pts(cx - 4, cy, R1, (c2x, c2y, R2), False)
+                i_ = _pts(c2x, c2y, R2, (cx - 4, cy, R1), True)
+                def _run(lst):
+                    n_ = len(lst)
+                    st = next((k for k in range(n_) if lst[k] is None), 0)
+                    seq = [lst[(st + k) % n_] for k in range(n_)]
+                    return [q for q in seq if q is not None]
+                poly = _run(o_) + list(reversed(_run(i_)))
+                if len(poly) > 3:
+                    d.polygon(poly, fill=(250, 250, 248))
             else:
-                d.rounded_rectangle((cx - 8, cy - 26, cx + 8, cy + 6), radius=8, fill=(30, 30, 30))
-                d.arc((cx - 16, cy - 14, cx + 16, cy + 18), 0, 180, fill=(30, 30, 30), width=3)
-                d.line((cx, cy + 18, cx, cy + 30), fill=(30, 30, 30), width=3)
+                d.rounded_rectangle((cx - 7, cy - 28, cx + 7, cy + 2), radius=7, fill=k_)
+                d.arc((cx - 14, cy - 12, cx + 14, cy + 14), 0, 180, fill=k_, width=2.4)
+                d.line((cx, cy + 14, cx, cy + 22), fill=k_, width=2.4)
+                d.line((cx - 9, cy + 23, cx + 9, cy + 23), fill=k_, width=2.4)
+        d.ctx = None
         self._esc_btn(d, (80, 300, 260, 380))
 
     def _skip(self, d):
@@ -669,9 +810,9 @@ class Apex:
             rect = (14 + c * 346, 92 + r * 56, 14 + c * 346 + 340, 92 + r * 56 + 52)
             self._btn(d, rect, nm[:26], fill=(250, 170, 160) if skipped else BTN, action=('skipstop', idx), fsize=18)
         self._btn(d, (710, 92, 790, 160), "", fill=(235, 235, 235), action=('scroll', 'skip', -1))
-        self._tri(d, (710, 92, 790, 160), 'u', fg=(60, 60, 60))
+        self._chev(d, (710, 92, 790, 160), 'u')
         self._btn(d, (710, 360, 790, 430), "", fill=(235, 235, 235), action=('scroll', 'skip', 1))
-        self._tri(d, (710, 360, 790, 430), 'd', fg=(20, 20, 20))
+        self._chev(d, (710, 360, 790, 430), 'd')
 
     def _bright(self, d):
         d.rectangle((95, 60, 705, 400), fill=(180, 180, 178), outline=(90, 90, 90), width=3)
@@ -721,7 +862,7 @@ class Apex:
                 self.field_sel = 0 if k == 'up' else 1
                 self.cursor = 0
                 self.dirty = True
-        elif self.screen == 'login':
+        elif self.screen in ('login', 'service_text'):
             if k.isdigit():
                 self.act(('pad', k))
             elif k == 'back':
@@ -732,6 +873,16 @@ class Apex:
                 self.act(('pad', 'l'))
             elif k in ('right', 'down'):
                 self.act(('pad', 'r'))
+        elif self.screen == 'timeset':
+            if k.isdigit():
+                self.act(('pad', k))
+            elif k == 'back':
+                self.act(('pad', 'del'))
+            elif k == 'enter':
+                self.act(('pad', 'ent'))
+            elif k in ('left', 'right'):
+                self.tsel = max(0, min(2, self.tsel + (-1 if k == 'left' else 1)))
+                self.dirty = True
         elif self.screen == 'alarm':
             if k.isdigit():
                 self.act(('pad', k))
@@ -746,6 +897,10 @@ class Apex:
             self.act(('esc',))
         elif sc0 == 'main' and k == 'enter':
             self.act(('menu',))
+        elif sc0 == 'main' and self.skipmode and k in ('left', 'right'):
+            self.act(('step', -1 if k == 'left' else 1))
+        elif sc0 == 'main' and self.skipmode and k == 'up':
+            self.act(('skipoff',))
 
     def act(self, a):
         self.dirty = True
@@ -753,7 +908,7 @@ class Apex:
         if k == 'menu':
             self.screen = 'menu'
         elif k == 'esc':
-            if self.screen in ('menu', 'params', 'login', 'alarm', 'phone', 'manual', 'announcer', 'version', 'service_text', 'skip', 'bright'):
+            if self.screen in ('menu', 'params', 'login', 'alarm', 'timeset', 'phone', 'manual', 'announcer', 'version', 'service_text', 'skip', 'bright'):
                 self.screen = 'menu2' if self.screen in ('version', 'service_text', 'announcer', 'skip', 'bright') else 'main'
                 if self.screen == 'main' and a is not None:
                     pass
@@ -763,6 +918,8 @@ class Apex:
                 self.screen = 'main'
         elif k == 'lfield':
             self.login_sel = a[1]
+        elif k == 'sfield':
+            self.stext_sel = a[1]
         elif k == 'goto':
             if a[1] == 'params' and not self.logged:
                 self.flash("Nejprve se přihlaste: Otevření odpočtu", force=True)
@@ -773,6 +930,12 @@ class Apex:
                 self.cursor = 0
                 self.fields['sluzba'] = self.service_code if self.service_code != "910" else ""
                 self.fields['typ'] = self.typ
+            if a[1] == 'service_text':
+                self.sf = dict(self.stext_cur)
+                self.stext_sel = 0
+            if a[1] == 'timeset':
+                self.tbuf = (self.info.get('clock', '00:00:00').split(':') + ['00', '00', '00'])[:3]
+                self.tsel = 0
             if a[1] == 'alarm':
                 self.alarm_buf = [f"{self.alarm[0]:02d}", f"{self.alarm[1]:02d}"] if self.alarm else ["", ""]
                 self.alarm_sel = 0
@@ -781,6 +944,8 @@ class Apex:
             self.cursor = len(self.fields['sluzba' if a[1] == 0 else 'typ'])
         elif k == 'afield':
             self.alarm_sel = a[1]
+        elif k == 'tfield':
+            self.tsel = a[1]
         elif k == 'pad':
             self._pad(a[1])
         elif k == 'close':
@@ -792,19 +957,19 @@ class Apex:
                 self.flash("Již přihlášen: " + self.driver_name)
                 self.screen = 'main'
             else:
-                self.lf = {'evc': self.evc, 'heslo': '', 'kod': ''}
-                self.login_sel = 1
+                self.lf = {'evc': '', 'heslo': '', 'kod': ''}
+                self.login_sel = 0
                 self.screen = 'login'
         elif k == 'step':
-            if not self.auto and self.cb_step:
+            if self.skipmode and self.cb_step:
                 self.cb_step(a[1])
-            elif self.auto:
-                self.flash("Automatický režim – ručně krokujte po stisku ▲ (zezelená)")
-        elif k == 'auto':
-            self.auto = not self.auto
-            self.flash("Automatický režim zapnut" if self.auto else "Ruční režim", 1.5)
-            if self.cb_step is not None:
-                self.cb_step(0)
+        elif k == 'skipmode':
+            self.skipmode = True
+            self.screen = 'main'
+        elif k == 'skipoff':
+            self.skipmode = False
+        elif k == 'noop':
+            pass
         elif k == 'announce':
             if self.cb_announce:
                 self.cb_announce(None)
@@ -838,6 +1003,24 @@ class Apex:
                 self.cb_skip(self.skipped)
 
     def _pad(self, c):
+        if self.screen == 'service_text':
+            key = ['linka', 'kod'][self.stext_sel]
+            if c.isdigit():
+                if len(self.sf[key]) < 4:
+                    self.sf[key] += c
+            elif c == 'del':
+                self.sf[key] = self.sf[key][:-1]
+            elif c in ('l', 'r'):
+                self.stext_sel = 0 if c == 'l' else 1
+            elif c == 'ent':
+                if self.stext_sel == 0 and (self.sf['linka'] or self.sf['kod']):
+                    self.stext_sel = 1
+                else:
+                    ok, msg = self.cb_stext(self.sf['linka'], self.sf['kod']) if self.cb_stext else (False, "Nedostupné")
+                    self.flash(msg, 2.5, force=True)
+                    if ok:
+                        self.screen = 'menu2'
+            return
         if self.screen == 'login':
             key = ['evc', 'heslo', 'kod'][self.login_sel]
             mx = [8, 8, 6][self.login_sel]
@@ -911,6 +1094,33 @@ class Apex:
                     self.typ = typ
                     self.screen = 'main'
                 self.flash(msg or ("Služba " + code if ok else "Neplatná služba"))
+        elif self.screen == 'timeset':
+            i = self.tsel
+            if c.isdigit():
+                b = self.tbuf[i]
+                if len(b) >= 2:
+                    b = ""
+                b += c
+                self.tbuf[i] = b
+                if len(b) == 2 and i < 2:
+                    self.tsel = i + 1
+                    self.tbuf[i + 1] = ""
+            elif c == 'del':
+                self.tbuf[i] = self.tbuf[i][:-1]
+            elif c in ('l', 'r'):
+                self.tsel = max(0, min(2, i + (-1 if c == 'l' else 1)))
+            elif c == 'ent':
+                try:
+                    h_, m_, s_ = (int(x or 0) for x in self.tbuf)
+                    if 0 <= h_ < 24 and 0 <= m_ < 60 and 0 <= s_ < 60:
+                        if self.cb_time:
+                            self.cb_time(h_, m_, s_)
+                        self.screen = 'main'
+                        self.flash(f"Čas {h_:02d}:{m_:02d}:{s_:02d}")
+                    else:
+                        self.flash("Neplatný čas")
+                except ValueError:
+                    self.flash("Neplatný čas")
         elif self.screen == 'alarm':
             i = self.alarm_sel
             if c.isdigit():

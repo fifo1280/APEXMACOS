@@ -112,6 +112,12 @@ def make_handler(engine):
                 return self._json(res)
             if path == "/state":
                 return self._send(200, json.dumps(engine.panel_state(), ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+            if path in ("/panely", "/panely.html"):
+                return self._file(WEB, "panely.html")
+            if path in ("/venkovni", "/venkovni.html"):
+                return self._file(WEB, "venkovni.html")
+            if path.startswith("/led/"):
+                return self._file(os.path.join(WEB, "led"), path[5:])
             if path.startswith("/audio/"):
                 return self._file(AUDIO, path[7:])
             if path.startswith("/fonts/"):

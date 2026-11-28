@@ -21,7 +21,7 @@ Volby: `--service 034 --typ 3` (rovnou zadá službu) · `--time 16:55` (začít
 
 ## Co zadat do APEXu (krok za krokem)
 Okno ukazuje **jen displej APEXu** (bez rámu a lišt). Ovládání: myš (klik na displej) a klávesnice – číslice, **Enter**, **Backspace**, šipky, **Esc**.
-Klávesy simulace: **F2** přehled služeb (PDF) · **F3 / F4** zdržení −/+30 s · **F5** panel v prohlížeči · **F11** celá obrazovka.
+Klávesy simulace: **F1** ladění (výpis, co se děje a proč něco nejde) · **F2** přehled služeb (PDF) · **F3 / F9** zdržení −/+30 s · **F5** výběr panelu v prohlížeči (vnitřní / venkovní LED) · **F10** nastavení přesného času simulace · **F11** celá obrazovka.
 
 1. Na hlavní obrazovce stiskněte **Menu** (nebo Enter) → **Služba/Typ JŘ**.
 2. Zadejte **Službu** (3 číslice, např. `034`), šipkou ↓ / klikem přejděte na **Typ JŘ** a zadejte `1`, `2` nebo `3`:
@@ -31,10 +31,10 @@ Klávesy simulace: **F2** přehled služeb (PDF) · **F3 / F4** zdržení −/+3
 4. Které služby existují, uvidíte v **prehled_sluzeb.pdf** (v balíčku; **F2** ho znovu vytvoří a otevře) – přehledně podle typu JŘ a linky, včetně odjezdů spojů.
 
 **Linka 17 (příklady):** typ 1 → služby `063`, `064` · typ 2 → `035` · typ 3 → `034`.
-Tramvaje: linka 2 → `001`–`003` (typ 1), linka 3 → `004`–`009`, linka 11 → `018`–`023` (čísla závisí na typu JŘ – viz přehled).
+Číslování služeb: **001–099 tramvaje** (linky 2, 3, 5, 11 a výlukové X2/X3), **101–699 městské autobusy** (podle linky a času odjezdu), **801+ zvláštní linky** (500, 600, poptávková doprava). Přesná čísla závisí na typu JŘ a dni – viz přehled služeb (F2).
 
 > **Poctivá poznámka ke službám:** GTFS neobsahuje oběhy vozidel (`block_id` je prázdné), proto jsou **čísla služeb odvozená**:
-> návazné spoje stejné linky (konec spoje = začátek dalšího, přestávka do 90 min) se spojí do jedné služby a očíslují se 001, 002, …
+> návazné spoje stejné linky (konec spoje = začátek dalšího, přestávka do 90 min; autobusy mohou na téže zastávce střídat nejvýš dvě linky, do 30 min) se spojí do jedné služby (nejvýš 14 h) a očíslují podle druhu vozidla (viz výše)
 > podle linky a času. Spoje, názvy zastávek, časy, pásma i směry jsou **reálné z GTFS**; skutečná čísla služeb DPMLJ se mohou lišit.
 
 ### Hlavní obrazovka a režimy
@@ -147,3 +147,14 @@ Program se kopíruje do `%LOCALAPPDATA%\APEX-Simulator` (Windows), resp. `~/APEX
 Trvalá data (řidiči, hesla, protokol, PDF přehled) jsou v `~/Library/Application Support/apex-sim`.
 
 Zkratky na MacBooku (F-klávesy vyžadují fn): **⌘P** panel · **⌘S** hledání spojů · **⌘Z** zastávky na znamení · **⌘A** správa řidičů · **⌘D** PDF přehled · **⌘F** celá obrazovka · **⌘[ / ⌘]** zdržení −/+30 s · **⌘Q** konec.
+
+
+## Služební texty
+
+Menu → 2. strana → **Služební text**: zadejte **linku** a/nebo **kód cíle** (nepovinné; Ent přepíná pole a potvrzuje). Kód je číslo zastávky (stop_code z GTFS, např. `106` = Kunratice Mšenská) nebo zvláštní text: `901` Čertovská jízda, `902` Mikulášská jízda, `903` Manipulační jízda, `904` Služební jízda, `905` Autoškola, `906` DPMLJ, `907` Vánoční jízda, `908` Zvláštní jízda, `909` Mimo provoz, `910` Nenastupovat, `911` Jízda do vozovny, `912` Zkušební jízda, `913` Vůz jede do garáží, `914` Vůz jede do vozovny, `915`–`932` další (celý seznam je v PDF). Zadání služebního textu zruší aktuální službu (nepojede se podle jízdního řádu). Na panelu se objeví linka a cíl (např. „99 · KUNRATICE MŠENSKÁ“), na APEXu se cíl ukáže v poli Cílová zastávka. Obě pole prázdná + Ent = zrušit; text se zruší i zadáním služby nebo odhlášením. PDF se všemi kódy: klávesa **F4** (macOS ⌘T), uloží se do složky s trvalými daty jako `sluzebni_texty.pdf`.
+
+
+## Venkovní LED panely a přetočení času
+- **F5** otevře v prohlížeči výběr panelu: vnitřní informační panel, nebo venkovní LED panel ve třech stylech – **klasický BUSE (žlutý)**, **bílý BUSE** a **RGB Bustec** (zelené číslo linky, oranžový cíl). Přímé adresy: `/panel`, `/venkovni?styl=zluty|bily|rgb`.
+- Venkovní panel ukazuje hotové obrázky podle linky a cíle aktuální jízdy (linky 12–30, obrázky ve `web/led/`). Panely se otevírají každý na samostatné kartě. Obrázky se zobrazují beze změny; pro linky a cíle, které zatím obrázek nemají (např. okružní 21), zůstane panel zhasnutý.
+- **F10** otevře v palubáku „Nastavení času simulace“ (hod, min, sek). Po **Ent** se čas přetočí na zadaný a aktivní služba se zařadí podle nového času.

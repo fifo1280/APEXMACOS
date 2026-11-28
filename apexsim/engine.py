@@ -71,8 +71,12 @@ class Engine:
         self.apex.cb_step = self.step
         self.apex.cb_announce = self.manual_announce
         self.apex.cb_alarm = self.set_alarm
+        self.apex.cb_time = self.set_time
         self.apex.cb_skip = lambda sk: None
         self.apex.cb_login = self.login
+        self.apex.cb_stext = self.set_stext
+        self.apex.cb_stext_name = lambda c: __import__('apexsim.stext', fromlist=['x']).resolve(self.g, c)
+        self.stext = None                          # dict(line, dest, kod) – služební text
         self.apex.cb_logout = self.logout
         self.users = Users()
         self.driver = None
@@ -133,6 +137,8 @@ class Engine:
 
     def login(self, evc, heslo, kod):
         """Otevření odpočtu = přihlášení (ev. č. vozu, heslo, kód řidiče)."""
+        if not str(evc).strip():
+            return False, "Zadejte ev. číslo vozu", False
         with self.lock:
             if heslo is None:                         # zkratka --service (vývoj): bez ověřování
                 drv, msg = dict(kod=kod, jmeno="Zkušební řidič"), "Přihlášen"
@@ -160,11 +166,40 @@ class Engine:
             self.refresh_info()
             return True, msg, preset
 
+    def set_stext(self, linka, kod):
+        """Služební text: linka a/nebo kód cíle (zastávky či zvláštního textu). Prázdné obojí = zrušit."""
+        from . import stext
+        linka, kod = str(linka).strip(), str(kod).strip()
+        with self.lock:
+            if not linka and not kod:
+                self.stext = None
+                self.apex.stext_cur = dict(linka="", kod="")
+                self.refresh_info()
+                return True, "Služební text zrušen"
+            dest = ""
+            if kod:
+                dest = stext.resolve(self.g, kod)
+                if not dest:
+                    return False, "Neznámý kód " + kod
+            if self.duty_code is not None or self.trip is not None:       # služební text ruší službu – nepojede se podle jízdního řádu
+                self.counting = False
+                self.duty_code, self.duty, self.trip, self.stops = None, [], None, []
+                self.phase = "idle"
+                self.pz_at = None
+                self.apex.service_code = "910"
+                self.apex.skipped.clear()
+            self.stext = dict(line=linka, dest=dest, kod=kod)
+            self.apex.stext_cur = dict(linka=linka, kod=kod)
+            self.log_event("sluzebni-text", f"{linka} {dest}".strip())
+            self.refresh_info()
+            return True, ("Služební text: " + " ".join(x for x in (linka, dest) if x))
+
     def logout(self):
         with self.lock:
             if self.driver:
                 self.log_event("logout", self.driver["jmeno"])
             self.driver = None
+            self.stext = None
             self.apex.logged = False
             self.apex.driver_name = ""
             self.counting = False
@@ -191,6 +226,18 @@ class Engine:
     # ---------------------------------------------------------------- čas
     def now(self):
         return (self.t_base + (time.time() - self._real0) * self.warp) % 86400
+
+    def set_time(self, h, m, sec=0):
+        """Přetočí čas simulace na přesný čas (dnešní datum zůstává); aktivní služba se znovu zařadí podle nového času."""
+        with self.lock:
+            target = h * 3600 + m * 60 + sec
+            self.t_base = target - (time.time() - self._real0) * self.warp
+            self.alarm_fired = None if hasattr(self, "alarm_fired") else None
+            code, typ = self.duty_code, self.typ
+            if code and self.duty and not self.stext:
+                self.set_service(code, typ, force=True)
+            self.log_event("cas", f"čas přetočen na {h:02d}:{m:02d}:{sec:02d}")
+            self.refresh_info()
 
     def _default_typ(self):
         from .gtfs import day_type
@@ -235,6 +282,8 @@ class Engine:
                         k = n
                         break
             self._load_trip(k, t)
+            self.stext = None
+            self.apex.stext_cur = dict(linka="", kod="")
             self.log_event("sluzba", f"{code}/{duty[0]['line']} typ {typ}")
             self.refresh_info()
             self.apex.screen = "main"
@@ -322,6 +371,9 @@ class Engine:
         self.stops = [dict(name=dest, arr=0, dep=0, zone="1")]
         self.manip_dest = dest
         self.i, self.j = 0, 0
+        t = self.now()
+        nxt = self.duty[self.ti + 1]["stops"][0]["dep"] if self.ti + 1 < len(self.duty) else None
+        self.manip_next = nxt                                    # odchylka a Odjezd se po celou manipulační jízdu vztahují k odjezdu dalšího spoje
         self.phase = "manip"
         self.cur_announced = False
         self.pz_at = None
@@ -600,11 +652,16 @@ class Engine:
 
     # ---------------------------------------------------------------- odvozené údaje
     def deviation(self):
-        if not self.stops or self.phase in ("idle", "done", "manip"):
+        if not self.stops or self.phase in ("idle", "done"):
             return None
         t = self.now()
+        if self.phase == "manip":                    # čas do odjezdu dalšího spoje: − = ještě je čas (napřed), + = zpoždění
+            nx = getattr(self, "manip_next", None)
+            return None if nx is None else t - nx
         st = self.stops
         if self.phase == "end":
+            if self.ti + 1 < len(self.duty) and not self._manip_after_trip():
+                return t - self.duty[self.ti + 1]["dep"]      # do odjezdu dalšího spoje − , po něm +
             return t - st[self.i]["arr"]
         if self.phase == "wait":
             # na zastávce se odchylka počítá vždy k jízdnímu řádem danému odjezdu (nic neskáče při hlášení)
@@ -638,7 +695,7 @@ class Engine:
         info["date"] = d.strftime("%d. %m. %Y").replace(" 0", " ").lstrip("0")
         info["tt_source"] = self.g.feed.get("feed_version", "")
         if self.phase == "manip":
-            info.update(target="MANIPULAČNÍ JÍZDA", next_stop=self.manip_dest, dep="--:--", dev=None, stops=[self.manip_dest], active=True,
+            info.update(target="MANIPULAČNÍ JÍZDA", next_stop=self.manip_dest, dep=hhmm(self.manip_next) if getattr(self, "manip_next", None) is not None else "--:--", dev=self.deviation(), stops=[self.manip_dest], active=True,
                         line_txt=f"{self.duty_code}/{disp_line(self.trip['line'])}", service_text="Manipulační jízda")
         elif self.stops and self.phase not in ("idle", "done"):
             st = self.stops
@@ -660,13 +717,15 @@ class Engine:
             info.update(target="", next_stop="", dep="00:00", line_txt="910/910", dev=None, stops=[], active=False)
             if self.phase == "done":
                 info["target"] = "KONEC SLUŽBY"
+        if self.stext and self.stext.get("dest"):
+            info["target"] = self.stext["dest"].upper()
         info["driver"] = (self.driver or {}).get("jmeno", "")
         info["pax"] = self.stats["ve_voze"]
         info["trip_txt"] = (f"Spoj {self.ti + 1}/{len(self.duty)}  ·  {self.stops[0]['name']} → {self.stops[-1]['name']}" if self.stops else "")
         info["stats"] = dict(self.stats, odchylky=list(self.stats["odchylky"]))
         info["msgs"] = list(self.msgs)
         info["since"] = dt.datetime.fromtimestamp(self.session_t0).strftime("%H:%M") if self.session_t0 else ""
-        key = repr(sorted((k, repr(v)) for k, v in info.items()))
+        key = repr(sorted((k, repr(round(v) if isinstance(v, float) else v)) for k, v in info.items()))   # desetinná odchylka nesmí překreslovat každý snímek
         if key != getattr(self, "_infokey", None):
             self._infokey = key
             self.apex.dirty = True
@@ -709,6 +768,19 @@ class Engine:
                     out["upcoming"] = [row(k) for k in rest[:3]]
                     out["hidden"] = len(rest) > 3
                 out["bottom_is_current"] = self.phase == "wait" and not self.cur_announced
+            if self.stext:                                    # služební text přepíše linku a/nebo cíl na panelu
+                if self.stext.get("line"):
+                    out["line"] = self.stext["line"]
+                if self.stext.get("dest"):
+                    out.update(dest=dict(name=self.stext["dest"].upper()), bottom=None, upcoming=[], hidden=False)
+            try:                                              # venkovní LED panel: obrázek podle linky a cíle
+                from . import led
+                dn = (out.get("dest") or {}).get("name", "")
+                out["led"] = led.match(out["line"], dn) if out["line"] else -1
+                out["led_off"] = (self.phase == "idle" and not self.stext)
+                out["led_line"], out["led_dest"] = out["line"], dn
+            except Exception:
+                out["led"] = -1
             c = self.ann.current
             if c:
                 out["ann"] = dict(seq=c["seq"], file=c["file"], text=c["text"], kind=c["kind"], name=c["name"], dur=c["dur"])

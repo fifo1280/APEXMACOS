@@ -6,10 +6,9 @@ Spuštění:  python app.py            (volitelně:  --port 8017  --gtfs cesta/k
 import os, sys, time, argparse, threading, webbrowser, datetime as dt
 
 if sys.stdout is None:                      # pythonw / aplikace bez konzole
-    sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
+    sys.stdout = sys.stderr = open(os.devnull, "w")
 
-
-HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.chdir(HERE)
 
@@ -39,7 +38,6 @@ from apexsim.audio import Announcer
 from apexsim.engine import Engine
 from apexsim import server
 
-
 def find_gtfs():
     if ARGS.gtfs:
         return ARGS.gtfs
@@ -48,16 +46,41 @@ def find_gtfs():
     return zips[-1] if zips else os.path.join(d, "gtfs")
 
 
+DBG = []
+
+
+def dbg(msg):
+    """Záznam pro ladicí okno (F1) a soubor debug.log."""
+    line = time.strftime("%H:%M:%S ") + str(msg)
+    DBG.append(line)
+    del DBG[:-200]
+    print("DBG", line)
+    try:
+        from apexsim.users import CONF
+        with open(os.path.join(CONF, "debug.log"), "a", encoding="utf8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+
 def open_file(path):
+    """Otevře soubor; když systém nepomůže, zkusí prohlížeč. Vrací True/False."""
     try:
         if sys.platform.startswith("win"):
             os.startfile(path)
-        elif sys.platform == "darwin":
-            os.system(f'open "{path}"')
-        else:
-            os.system(f'xdg-open "{path}" >/dev/null 2>&1 &')
+            return True
+        if sys.platform == "darwin":
+            return os.system(f'open "{path}"') == 0
+        if os.system(f'xdg-open "{path}" >/dev/null 2>&1') == 0:
+            return True
     except Exception as ex:
-        print("Soubor nelze otevřít:", ex)
+        dbg(f"open_file: systém selhal: {ex!r}")
+    try:
+        import webbrowser, pathlib
+        return bool(webbrowser.open(pathlib.Path(path).resolve().as_uri()))
+    except Exception as ex:
+        dbg(f"open_file: prohlížeč selhal: {ex!r}")
+        return False
 
 
 def make_pdf(gt):
@@ -88,7 +111,7 @@ def main():
     print(f"Zastávky na znamení (jen správce, F8): {url}{eng.users.secret}/znameni")
     print(f"Trvalá data (řidiči, heslo, protokol) – přežijí výměnu verze: {CONF}")
     print(f"Správa řidičů (tajná adresa, F6): {url}{eng.users.secret}")
-    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F2 přehled služeb (PDF) · F3/F4 zdržení −/+30 s · F5 panel · F7 hledání spojů · F11 celá obrazovka")
+    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 ladění · F2 přehled služeb (PDF) · F4 kódy služebních textů (PDF) · F3/F9 zdržení −/+30 s · F5 panel · F7 hledání spojů · F11 celá obrazovka")
     pygame.init()
     size = (1280, 720)
     screen = pygame.display.set_mode(size, pygame.RESIZABLE)
@@ -98,14 +121,119 @@ def main():
     view = (0, 0, 800, 450)  # x, y, w, h displeje v okně
     if not ARGS.no_browser and not ARGS.selftest:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    from apexsim import updater
+    upd = dict(info=None, state="none", msg="")           # none | ask | busy | error
+    if not ARGS.selftest and not os.environ.get("APEX_NO_UPDATE"):
+        def _chk():
+            try:
+                i = updater.check()
+                if i:
+                    upd.update(info=i, state="ask")
+            except Exception:
+                pass
+        threading.Thread(target=_chk, daemon=True).start()
+    restart = False
+    uf = {}
+
+    def upd_font(sz, bold=False):
+        k = (sz, bold)
+        if k not in uf:
+            from apexsim.fonts import font as _f
+            uf[k] = pygame.font.Font(os.path.join(HERE, "assets", "fonts", "LiberationSans-%s.ttf" % ("Bold" if bold else "Regular")), sz)
+        return uf[k]
+
+    def upd_rects(sw, sh):
+        w, h = min(sw - 30, 560), 210
+        bx, by = (sw - w) // 2, (sh - h) // 2
+        return (bx, by, w, h), (bx + w - 330, by + h - 62, 150, 44), (bx + w - 165, by + h - 62, 135, 44)
+
+    def upd_draw(scr):
+        sw, sh = scr.get_size()
+        box, b1, b2 = upd_rects(sw, sh)
+        shade = pygame.Surface((sw, sh), pygame.SRCALPHA); shade.fill((0, 0, 0, 150)); scr.blit(shade, (0, 0))
+        pygame.draw.rect(scr, (38, 40, 43), box, border_radius=14)
+        pygame.draw.rect(scr, (255, 153, 0), (box[0], box[1], box[2], 5), border_top_left_radius=14, border_top_right_radius=14)
+        i = upd["info"]
+        scr.blit(upd_font(24, True).render("Je dostupná nová verze", True, (255, 255, 255)), (box[0] + 28, box[1] + 26))
+        if upd["state"] == "ask":
+            scr.blit(upd_font(17).render(f"{i['name']}  (nainstalováno: {updater.installed() or '?'})", True, (190, 195, 200)), (box[0] + 28, box[1] + 66))
+            scr.blit(upd_font(17).render("Chcete aktualizovat? Program se po aktualizaci restartuje.", True, (232, 232, 232)), (box[0] + 28, box[1] + 94))
+            for r, t, fill, fg in ((b1, "Později", (70, 74, 79), (232, 232, 232)), (b2, "Aktualizovat", (255, 153, 0), (23, 24, 26))):
+                pygame.draw.rect(scr, fill, r, border_radius=10)
+                tt = upd_font(18, True).render(t, True, fg); scr.blit(tt, tt.get_rect(center=(r[0] + r[2] // 2, r[1] + r[3] // 2)))
+        elif upd["state"] == "busy":
+            scr.blit(upd_font(18).render("Aktualizuji… prosím čekejte.", True, (232, 232, 232)), (box[0] + 28, box[1] + 90))
+        else:
+            scr.blit(upd_font(16).render("Aktualizace selhala: " + upd["msg"][:60], True, (255, 107, 107)), (box[0] + 28, box[1] + 90))
+            r = b2; pygame.draw.rect(scr, (70, 74, 79), r, border_radius=10)
+            tt = upd_font(18, True).render("Zavřít", True, (232, 232, 232)); scr.blit(tt, tt.get_rect(center=(r[0] + r[2] // 2, r[1] + r[3] // 2)))
+
+    def dbg_draw(scr):
+        sw, sh = scr.get_size()
+        if scaled is not None:
+            scr.fill((0, 0, 0)); scr.blit(scaled, view[:2])
+        shade = pygame.Surface((sw, sh), pygame.SRCALPHA); shade.fill((0, 0, 0, 225)); scr.blit(shade, (0, 0))
+        fs = max(11, min(16, sh // 32))
+        ft = upd_font(fs)
+        try:
+            import reportlab
+            rl = "reportlab " + reportlab.Version
+        except Exception as ex:
+            rl = "reportlab CHYBÍ (" + type(ex).__name__ + ") → pip install reportlab"
+        try:
+            from apexsim.users import CONF as _C
+            w_ = os.access(_C, os.W_OK)
+        except Exception:
+            _C, w_ = "?", False
+        head = [f"LADĚNÍ (F1 zavře)  ·  python {sys.version.split()[0]}  ·  {sys.platform}  ·  pygame {pygame.version.ver}",
+                f"{rl}  ·  {sys.executable}",
+                f"data: {_C}  (zápis {'OK' if w_ else 'NELZE'})",
+                f"fps {clock.get_fps():.0f}  ·  okno {sw}×{sh}  ·  aktualizace: {upd['state']}  ·  fáze: {getattr(eng, 'phase', '?')}",
+                "-" * 60]
+        y = 8
+        for i_, t in enumerate(head):
+            scr.blit(ft.render(t, True, (255, 200, 80) if i_ == 0 else (200, 220, 255)), (10, y)); y += fs + 3
+        rows = int((sh - y - 8) / (fs + 3))
+        for t in DBG[-rows:]:
+            col = (255, 110, 110) if ("CHYBA" in t or "SELHALO" in t or "PROČ" in t or "selhal" in t) else (225, 225, 225)
+            scr.blit(ft.render(t[:int(sw / (fs * 0.52))], True, col), (10, y)); y += fs + 3
+        pygame.display.flip()
+
+    def upd_go():
+        def _w():
+            try:
+                updater.apply(upd["info"]["tag"])
+                upd["state"] = "restart"
+            except Exception as ex:
+                upd.update(state="error", msg=str(ex))
+        upd["state"] = "busy"
+        threading.Thread(target=_w, daemon=True).start()
+
     clock = pygame.time.Clock()
+    dbg_on = [False]
+    full = [False]
+    win_size = [(1280, 720)]
+    dbg(f'start: python {sys.version.split()[0]}, {sys.platform}, pygame {pygame.version.ver}')
     keymap = {pygame.K_RETURN: "enter", pygame.K_KP_ENTER: "enter", pygame.K_BACKSPACE: "back", pygame.K_DELETE: "back",
               pygame.K_LEFT: "left", pygame.K_RIGHT: "right", pygame.K_UP: "up", pygame.K_DOWN: "down", pygame.K_ESCAPE: "esc"}
     t0 = time.time()
     running = True
     last = time.time()
+    shot_done = False
     while running:
         for ev in pygame.event.get():
+            if upd["state"] in ("ask", "error") and ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
+                _, b1, b2 = upd_rects(*screen.get_size())
+                inr = lambda r: ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r[0] <= ev.pos[0] < r[0] + r[2] and r[1] <= ev.pos[1] < r[1] + r[3]
+                if upd["state"] == "ask":
+                    if inr(b2) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER)):
+                        upd_go()
+                    elif inr(b1) or (ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE):
+                        upd["state"] = "none"; scaled = None
+                else:
+                    if inr(b2) or (ev.type == pygame.KEYDOWN and ev.key in (pygame.K_RETURN, pygame.K_ESCAPE)):
+                        upd["state"] = "none"; scaled = None
+                continue
             if ev.type == pygame.QUIT:
                 running = False
             elif ev.type == getattr(pygame, 'WINDOWEXPOSED', -1):
@@ -121,26 +249,54 @@ def main():
                     eng.play_click()
             elif ev.type == pygame.KEYDOWN:
                 k = ev.key
+                dbg(f"klávesa {pygame.key.name(k)} (kód {k}, mod {ev.mod})")
+                if k == pygame.K_F1:
+                    dbg_on[0] = not dbg_on[0]
+                    scaled = None
+                    continue
                 if ev.mod & pygame.KMOD_META:       # macOS: zkratky s ⌘ (F-klávesy na MacBooku vyžadují fn)
                     k = {pygame.K_p: pygame.K_F5, pygame.K_s: pygame.K_F7, pygame.K_z: pygame.K_F8, pygame.K_a: pygame.K_F6,
-                         pygame.K_d: pygame.K_F2, pygame.K_f: pygame.K_F11, pygame.K_LEFTBRACKET: pygame.K_F3,
-                         pygame.K_RIGHTBRACKET: pygame.K_F4, pygame.K_q: None}.get(k, k)
+                         pygame.K_d: pygame.K_F2, pygame.K_t: pygame.K_F4, pygame.K_f: pygame.K_F11, pygame.K_LEFTBRACKET: pygame.K_F3,
+                         pygame.K_RIGHTBRACKET: pygame.K_F9, pygame.K_q: None}.get(k, k)
                     if k is None:
                         running = False
                         continue
-                if k == pygame.K_F2:
-                    try:
-                        p = make_pdf(gt)
-                        eng.apex.flash("Přehled služeb: prehled_sluzeb.pdf", 3.0)
-                        open_file(p)
-                    except Exception as ex:
-                        print("PDF se nepodařilo vytvořit:", ex)
-                elif k == pygame.K_F3:
-                    eng.add_lag(-30)
-                elif k == pygame.K_F4:
+                if k in (pygame.K_F2, pygame.K_F4):
+                    def _pdf(kind=k):
+                        dbg("PDF: start " + ("F2 přehled služeb" if kind == pygame.K_F2 else "F4 služební texty"))
+
+                        def _build():
+                            if kind == pygame.K_F2:
+                                return make_pdf(gt)
+                            from tools.make_pdf import build_stext
+                            from apexsim.users import CONF as _C
+                            return build_stext(gt, os.path.join(_C, "sluzebni_texty.pdf"))
+                        try:
+                            try:
+                                p = _build()
+                            except ImportError as ex:
+                                dbg(f"PDF: chybí modul '{getattr(ex, 'name', ex)}' v tomto Pythonu: {sys.executable}")
+                                dbg("PDF: instaluji reportlab přímo do tohoto Pythonu (chvíli to trvá)…")
+                                import subprocess, importlib
+                                r = subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "reportlab"],
+                                                   capture_output=True, text=True, timeout=300)
+                                for ln in ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-4:]:
+                                    dbg("pip: " + ln[:110])
+                                importlib.invalidate_caches()
+                                p = _build()
+                            dbg(f"PDF: vytvořeno {p} ({os.path.getsize(p)} B)")
+                            ok = open_file(p)
+                            dbg(f"PDF: otevření {'OK' if ok else 'SELHALO'}")
+                        except Exception as ex:
+                            import traceback; traceback.print_exc()
+                            dbg(f"PDF: CHYBA {type(ex).__name__}: {ex}")
+                    threading.Thread(target=_pdf, daemon=True).start()
+                elif k == pygame.K_F9:
                     eng.add_lag(30)
                 elif k == pygame.K_F5:
-                    webbrowser.open(url)
+                    webbrowser.open(url + "panely")
+                elif k == pygame.K_F10:
+                    eng.apex.act(('goto', 'timeset'))
                 elif k == pygame.K_F8:
                     webbrowser.open(url + eng.users.secret + "/znameni")
                 elif k == pygame.K_F7:
@@ -148,7 +304,16 @@ def main():
                 elif k == pygame.K_F6:
                     webbrowser.open(url + eng.users.secret)
                 elif k == pygame.K_F11:
-                    pygame.display.toggle_fullscreen()
+                    try:
+                        if not full[0]:
+                            win_size[0] = screen.get_size()
+                            screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+                        else:
+                            screen = pygame.display.set_mode(win_size[0], pygame.RESIZABLE)
+                        full[0] = not full[0]
+                        dbg(f"celá obrazovka: {'zapnuta' if full[0] else 'vypnuta'} ({screen.get_size()})")
+                    except Exception as ex:
+                        dbg(f"F11 selhalo: {ex!r}")
                     scaled = None
                 else:
                     name = keymap.get(k)
@@ -175,10 +340,25 @@ def main():
             screen.fill((0, 0, 0))
             screen.blit(scaled, view[:2])
             pygame.display.flip()
-        clock.tick(20)
-        if ARGS.selftest and (now - t0) >= ARGS.selftest:
-            running = False
+        if upd["state"] in ("ask", "busy", "error"):
+            upd_draw(screen)
+            pygame.display.flip()
+        if dbg_on[0]:
+            dbg_draw(screen)
+        if upd["state"] == "restart":
+            restart = True; running = False
+        clock.tick(60)
+        if ARGS.selftest:
+            if not shot_done and time.time() - t0 > ARGS.selftest * 0.5:
+                os.makedirs("shots", exist_ok=True)
+                Image.fromarray(np.asarray(eng.apex.last_img)).save("shots/app_window.png")
+                shot_done = True
+            if time.time() - t0 > ARGS.selftest:
+                running = False
     pygame.quit()
+    if restart:                                        # po aktualizaci spustit program znovu
+        time.sleep(0.5)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
 
 
 if __name__ == "__main__":

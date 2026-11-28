@@ -1,0 +1,416 @@
+[
+{
+"i": 0,
+"line": 16,
+"d1": "MACHNÍN",
+"d2": "ŽELEZNIČNÍ ZASTÁVKA"
+},
+{
+"i": 1,
+"line": 13,
+"d1": "KATEŘINKY",
+"d2": "LESNÍ SPRÁVA"
+},
+{
+"i": 2,
+"line": 12,
+"d1": "PAVLOVICE LETNÁ",
+"d2": ""
+},
+{
+"i": 3,
+"line": 12,
+"d1": "PAVLOVICE KŘIŽ.",
+"d2": ""
+},
+{
+"i": 4,
+"line": 12,
+"d1": "ZELENÉ ÚDOLÍ",
+"d2": ""
+},
+{
+"i": 5,
+"line": 12,
+"d1": "BROUMOVSKÁ",
+"d2": ""
+},
+{
+"i": 6,
+"line": 12,
+"d1": "BROUMOVSKÁ",
+"d2": "Přes Zelené Údolí"
+},
+{
+"i": 7,
+"line": 12,
+"d1": "PEKÁRNY",
+"d2": ""
+},
+{
+"i": 8,
+"line": 12,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 9,
+"line": 13,
+"d1": "ŠKOLA KATEŘINKY",
+"d2": ""
+},
+{
+"i": 10,
+"line": 13,
+"d1": "DOUBÍ SÍDLIŠTĚ",
+"d2": ""
+},
+{
+"i": 11,
+"line": 14,
+"d1": "FÜGNEROVA",
+"d2": "přes Polní"
+},
+{
+"i": 12,
+"line": 14,
+"d1": "GLOBUS",
+"d2": "přes Polní"
+},
+{
+"i": 13,
+"line": 14,
+"d1": "RŮŽODOL MLÝN",
+"d2": ""
+},
+{
+"i": 14,
+"line": 14,
+"d1": "PAVLOVICE LETNÁ",
+"d2": ""
+},
+{
+"i": 15,
+"line": 14,
+"d1": "RŮŽODOL I.",
+"d2": "dále jako linka č. 12"
+},
+{
+"i": 16,
+"line": 14,
+"d1": "POLNÍ",
+"d2": ""
+},
+{
+"i": 17,
+"line": 15,
+"d1": "HARCOV KOSTEL",
+"d2": ""
+},
+{
+"i": 18,
+"line": 15,
+"d1": "HARCOV MYSLIVNA",
+"d2": ""
+},
+{
+"i": 19,
+"line": 15,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 20,
+"line": 16,
+"d1": "NOVINA",
+"d2": ""
+},
+{
+"i": 21,
+"line": 16,
+"d1": "KŘIŽANSKÉ SEDLO",
+"d2": ""
+},
+{
+"i": 22,
+"line": 16,
+"d1": "KARLOV",
+"d2": ""
+},
+{
+"i": 23,
+"line": 16,
+"d1": "OSTAŠOV",
+"d2": ""
+},
+{
+"i": 24,
+"line": 15,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 25,
+"line": 16,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 26,
+"line": 17,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 27,
+"line": 18,
+"d1": "U PRAMENŮ",
+"d2": ""
+},
+{
+"i": 28,
+"line": 18,
+"d1": "BLANICKÁ",
+"d2": ""
+},
+{
+"i": 29,
+"line": 18,
+"d1": "ŠKOLA KATEŘINKY",
+"d2": ""
+},
+{
+"i": 30,
+"line": 18,
+"d1": "BEDŘICHOV STADION",
+"d2": ""
+},
+{
+"i": 31,
+"line": 18,
+"d1": "RUDOLFOV",
+"d2": ""
+},
+{
+"i": 32,
+"line": 18,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 33,
+"line": 19,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 34,
+"line": 19,
+"d1": "HARCOV STŘELNICE",
+"d2": ""
+},
+{
+"i": 35,
+"line": 19,
+"d1": "RUDOLFOV",
+"d2": ""
+},
+{
+"i": 36,
+"line": 20,
+"d1": "ŠIMONOVICE",
+"d2": ""
+},
+{
+"i": 37,
+"line": 20,
+"d1": "PILÍNKOV",
+"d2": ""
+},
+{
+"i": 38,
+"line": 20,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 39,
+"line": 22,
+"d1": "PRŮM. ZÓNA JIH",
+"d2": ""
+},
+{
+"i": 40,
+"line": 22,
+"d1": "AMERICKÁ",
+"d2": ""
+},
+{
+"i": 41,
+"line": 22,
+"d1": "OC NISA",
+"d2": ""
+},
+{
+"i": 42,
+"line": 22,
+"d1": "KUNRATICKÁ SÍDL.",
+"d2": ""
+},
+{
+"i": 43,
+"line": 22,
+"d1": "KUNRATICE MŠENSKÁ",
+"d2": ""
+},
+{
+"i": 44,
+"line": 22,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 45,
+"line": 23,
+"d1": "PEKÁRNY",
+"d2": ""
+},
+{
+"i": 46,
+"line": 23,
+"d1": "STRÁŽ NAD NISOU",
+"d2": ""
+},
+{
+"i": 47,
+"line": 24,
+"d1": "RADČICE",
+"d2": ""
+},
+{
+"i": 48,
+"line": 24,
+"d1": "PAVLOVICE KŘIŽ.",
+"d2": ""
+},
+{
+"i": 49,
+"line": 24,
+"d1": "DOUBÍ SÍDLIŠTĚ",
+"d2": ""
+},
+{
+"i": 50,
+"line": 25,
+"d1": "PAVLOVICE KŘIŽ.",
+"d2": ""
+},
+{
+"i": 51,
+"line": 25,
+"d1": "RUPRECHTICE SÍDL.",
+"d2": ""
+},
+{
+"i": 52,
+"line": 25,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 53,
+"line": 25,
+"d1": "HLÁVKOVA",
+"d2": "dále jako linka č. 14"
+},
+{
+"i": 54,
+"line": 25,
+"d1": "PAVLOVICE KŘIŽ.",
+"d2": "dále jako linka č. 13"
+},
+{
+"i": 55,
+"line": 25,
+"d1": "BROUMOVSKÁ",
+"d2": ""
+},
+{
+"i": 56,
+"line": 26,
+"d1": "KRÁSNÁ STUDÁNKA",
+"d2": ""
+},
+{
+"i": 57,
+"line": 26,
+"d1": "DOUBÍ SÍDLIŠTĚ",
+"d2": ""
+},
+{
+"i": 58,
+"line": 26,
+"d1": "STRÁŽ NAD NISOU",
+"d2": ""
+},
+{
+"i": 59,
+"line": 26,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 60,
+"line": 27,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 61,
+"line": 27,
+"d1": "PRŮM. ZÓNA SEVER",
+"d2": ""
+},
+{
+"i": 62,
+"line": 28,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 63,
+"line": 28,
+"d1": "RADČICE",
+"d2": ""
+},
+{
+"i": 64,
+"line": 28,
+"d1": "RŮŽODOL MLÝN",
+"d2": ""
+},
+{
+"i": 65,
+"line": 29,
+"d1": "KUNRATICKÁ SÍDL.",
+"d2": ""
+},
+{
+"i": 66,
+"line": 29,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 67,
+"line": 30,
+"d1": "FÜGNEROVA",
+"d2": "Terminál MHD"
+},
+{
+"i": 68,
+"line": 30,
+"d1": "STRÁŽ NAD NISOU",
+"d2": ""
+}
+]
