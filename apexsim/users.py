@@ -57,7 +57,7 @@ def canon(name):
 
 
 ITER = 200_000
-ADMIN = dict(salt="4631aa7716070bcd5ae307b556a2f593", hash="3ecfba70fd1456824214c2a9736cc4cb32a4fc6577a0361a32f324bbfbd99ed6")     # heslo správce (jen hash, čisté heslo není nikde uloženo)
+ADMIN = dict(salt="f3198d2ee1686276e07d52e5c820fe91", hash="c49c43799190976174651e3f204cacc00349fa364c781df96383c13fde4ec931")     # heslo správce (jen hash, čisté heslo není nikde uloženo)
 
 
 def _hash(pw, salt_hex):
