@@ -8,12 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: bash mac/build_mac.sh
-      - run: |
-          mv dist/APEX-macOS.zip dist/APEX-Intel.zip
-          mv dist/APEX-macOS.dmg dist/APEX-Intel.dmg
+      - run: mv dist/APEX-macOS.zip dist/APEX-Intel.zip
       - uses: actions/upload-artifact@v4
         with:
           name: APEX-Intel
-          path: |
-            dist/APEX-Intel.zip
-            dist/APEX-Intel.dmg
+          path: dist/APEX-Intel.zip
