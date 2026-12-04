@@ -1,58 +1,25 @@
-name: Build macOS App
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
+name: Build macOS
+on: [workflow_dispatch, push]
 jobs:
   build:
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-13, name: Intel }        # Intel Mac (běží i na macOS 12.7)
+          - { os: macos-14, name: AppleSilicon } # M1/M2/M3
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Stažení kódu
-        uses: actions/checkout@v4
-
-      - name: Nastavení Pythonu
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: bash mac/build_mac.sh
+      - run: |
+          mv dist/APEX-macOS.zip dist/APEX-${{ matrix.name }}.zip
+          mv dist/APEX-macOS.dmg dist/APEX-${{ matrix.name }}.dmg
+      - uses: actions/upload-artifact@v4
         with:
-          python-version: '3.11'
-
-      - name: Instalace závislostí
-        env:
-          MACOSX_DEPLOYMENT_TARGET: "12.0"
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install --force-reinstall "numpy<2.0"
-          pip install pyinstaller
-
-      - name: Zabalení APEX.app se všemi složkami
-        env:
-          MACOSX_DEPLOYMENT_TARGET: "12.0"
-        run: |
-          pyinstaller --windowed --noconfirm --name "APEX" \
-            --add-data "apexsim:apexsim" \
-            --add-data "assets:assets" \
-            --add-data "data:data" \
-            --add-data "mac:mac" \
-            --add-data "tools:tools" \
-            --add-data "web:web" \
-            --add-data "PRECTI-MNE.txt:." \
-            --add-data "README.md:." \
-            --hidden-import "tools.make_pdf" \
-            app.py
-
-      - name: Test zabalené aplikace (selftest)
-        run: |
-          ./dist/APEX.app/Contents/MacOS/APEX --selftest 3 --no-browser
-
-      - name: Zazipování výsledku
-        run: |
-          cd dist
-          zip -ry APEX-macOS.zip APEX.app ../PRECTI-MNE.txt
-
-      - name: Nahrání hotové aplikace ke stažení
-        uses: actions/upload-artifact@v4
-        with:
-          name: APEX-macOS-12.7
-          path: dist/APEX-macOS.zip
+          name: APEX-${{ matrix.name }}
+          path: |
+            dist/APEX-${{ matrix.name }}.zip
+            dist/APEX-${{ matrix.name }}.dmg

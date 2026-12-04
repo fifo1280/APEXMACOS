@@ -8,6 +8,12 @@ import os, sys, time, argparse, threading, webbrowser, datetime as dt
 if sys.stdout is None:                      # pythonw / aplikace bez konzole
     sys.stdout = sys.stderr = open(os.devnull, "w")
 
+for _st in (sys.stdout, sys.stderr):          # konzole cp1250 neumí všechny znaky (−, ▲ …)
+    try:
+        _st.reconfigure(errors="replace")
+    except Exception:
+        pass
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.chdir(HERE)
@@ -123,7 +129,7 @@ def main():
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     from apexsim import updater
     upd = dict(info=None, state="none", msg="")           # none | ask | busy | error
-    if not ARGS.selftest and not os.environ.get("APEX_NO_UPDATE"):
+    if not ARGS.selftest and not os.environ.get("APEX_NO_UPDATE") and not getattr(sys, "frozen", False):
         def _chk():
             try:
                 i = updater.check()
