@@ -2,24 +2,18 @@ name: Build macOS
 on: [workflow_dispatch, push]
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: macos-13, name: Intel }        # Intel Mac (běží i na macOS 12.7)
-          - { os: macos-14, name: AppleSilicon } # M1/M2/M3
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15-intel      # Intel build, cíl macOS 12.0 (běží i na macOS 12.7)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: bash mac/build_mac.sh
       - run: |
-          mv dist/APEX-macOS.zip dist/APEX-${{ matrix.name }}.zip
-          mv dist/APEX-macOS.dmg dist/APEX-${{ matrix.name }}.dmg
+          mv dist/APEX-macOS.zip dist/APEX-Intel.zip
+          mv dist/APEX-macOS.dmg dist/APEX-Intel.dmg
       - uses: actions/upload-artifact@v4
         with:
-          name: APEX-${{ matrix.name }}
+          name: APEX-Intel
           path: |
-            dist/APEX-${{ matrix.name }}.zip
-            dist/APEX-${{ matrix.name }}.dmg
+            dist/APEX-Intel.zip
+            dist/APEX-Intel.dmg
