@@ -74,11 +74,15 @@ class Engine:
         self.apex.cb_time = self.set_time
         self.apex.cb_skip = lambda sk: None
         self.apex.cb_login = self.login
+        self.apex.cb_autologin = self.toggle_autologin
+        self.apex.cb_evc = self.set_evc
+        self._last_login = None
         self.apex.cb_stext = self.set_stext
         self.apex.cb_stext_name = lambda c: __import__('apexsim.stext', fromlist=['x']).resolve(self.g, c)
         self.stext = None                          # dict(line, dest, kod) – služební text
         self.apex.cb_logout = self.logout
         self.users = Users()
+        self.apex.auto_on = bool(self.users.get_auto())
         self.driver = None
         self.session_t0 = None
         self.events = collections.deque(maxlen=300)
@@ -147,6 +151,8 @@ class Engine:
             if not drv:
                 self.log_event("login-selhal", f"evc {evc}, kód {kod}")
                 return False, msg, False
+            if heslo is not None:
+                self._last_login = (evc.zfill(4), heslo, kod)
             self.driver = drv
             self.apex.evc = evc.zfill(4)
             self.apex.logged = True
@@ -213,6 +219,34 @@ class Engine:
 
     def force_login(self):
         return self.login(self.apex.evc, None, "0000")
+
+    def toggle_autologin(self):
+        with self.lock:
+            if self.apex.auto_on:
+                self.users.set_auto(None)
+                self.apex.auto_on = False
+                self.apex.flash("Automatické přihlášení vypnuto", force=True)
+            else:
+                if not self._last_login:
+                    self.apex.flash("Nejdřív se přihlas heslem, pak zapni automatické přihlášení", force=True)
+                    return
+                self.users.set_auto(*self._last_login)
+                self.apex.auto_on = True
+                self.apex.flash("Automatické přihlášení zapnuto", force=True)
+            self.apex.dirty = True
+
+    def set_evc(self, val):
+        val = (val or "").strip()
+        if not val.isdigit() or not (1 <= len(val) <= 4):
+            self.apex.flash("Neplatné evidenční číslo")
+            return
+        val = val.zfill(4)
+        self.apex.evc = val
+        if self.apex.auto_on and self._last_login:
+            _, heslo, kod = self._last_login
+            self._last_login = (val, heslo, kod)
+            self.users.set_auto(val, heslo, kod)
+        self.apex.flash(f"Ev. číslo vozu {val}", force=True)
 
     def status(self):
         with self.lock:
@@ -701,7 +735,7 @@ class Engine:
         info["date"] = d.strftime("%d. %m. %Y").replace(" 0", " ").lstrip("0")
         info["tt_source"] = self.g.feed.get("feed_version", "")
         if self.phase == "manip":
-            info.update(target="MANIPULAČNÍ JÍZDA", next_stop=self.manip_dest, dep=hhmm(self.manip_next) if getattr(self, "manip_next", None) is not None else "--:--", dev=self.deviation(), stops=[self.manip_dest], active=True,
+            info.update(target="MANIPULAČNÍ JÍZDA", next_stop=self.manip_dest, dep=hhmm(self.manip_next) if getattr(self, "manip_next", None) is not None else "", dev=self.deviation(), stops=[self.manip_dest], active=True,
                         line_txt=f"{self.duty_code}/{disp_line(self.trip['line'])}", service_text="Manipulační jízda")
         elif self.stops and self.phase not in ("idle", "done"):
             st = self.stops
@@ -749,10 +783,10 @@ class Engine:
                        local_audio=self.ann.local)
             if self.phase == "manip":
                 out["dest"] = dict(name=self.manip_dest.upper())
-                out["line"] = ""
+                out["line"] = "99"
             elif not self.stops or self.phase in ("idle", "done"):
                 out["dest"] = dict(name="MANIPULAČNÍ JÍZDA")      # nic zadáno / odpočet neotevřen
-                out["line"] = ""
+                out["line"] = "99"
             if self.stops and self.phase not in ("idle", "done", "manip"):
                 st = self.stops
                 last = len(st) - 1
@@ -777,6 +811,8 @@ class Engine:
             if self.stext:                                    # služební text přepíše linku a/nebo cíl na panelu
                 if self.stext.get("line"):
                     out["line"] = self.stext["line"]
+                elif self.stext.get("dest"):
+                    out["line"] = "99"                            # služební cíl bez linky – obecný kód místo linky
                 if self.stext.get("dest"):
                     out.update(dest=dict(name=self.stext["dest"].upper()), bottom=None, upcoming=[], hidden=False)
             try:                                              # venkovní LED panel: obrázek podle linky a cíle

@@ -39,6 +39,7 @@ def _persist(name):
 
 USERS = _persist("users.json")
 REQ = _persist("znameni.json")
+AUTO = _persist("auto_login.json")
 
 DEFAULT = {
     "vehicles": [
@@ -150,6 +151,23 @@ class Users:
         with self.lock:
             with open(REQ, "w", encoding="utf-8") as f:
                 json.dump({"seeded": self.seeded, "stops": sorted(self.req)}, f, ensure_ascii=False, indent=2)
+
+    def get_auto(self):
+        """Uložené přihlašovací údaje pro automatické přihlášení při startu (jen na tomto počítači)."""
+        d = self._load(AUTO, {})
+        return d if d.get("on") and d.get("evc") and d.get("kod") else None
+
+    def set_auto(self, evc=None, heslo=None, kod=None):
+        with self.lock:
+            if evc is None:
+                try:
+                    os.remove(AUTO)
+                except Exception:
+                    pass
+                return
+            with open(AUTO, "w", encoding="utf-8") as f:
+                json.dump({"on": True, "evc": evc, "heslo": heslo, "kod": kod}, f, ensure_ascii=False)
+            _secure(AUTO)
 
     # --- sdílený seznam řidičů (stahuje se z adresy, kterou nastavíte jednou; nové řidiče pak přidáváte bez nového balíčku)
     def remote_url(self):

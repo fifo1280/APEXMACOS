@@ -211,6 +211,10 @@ class Apex:
         self.cb_announce = None
         self.cb_alarm = None
         self.cb_skip = None
+        self.cb_autologin = None
+        self.cb_evc = None
+        self.auto_on = False
+        self.evcbuf = ""
         self.last_img = None
 
     # ------------------------------------------------------------------
@@ -376,7 +380,7 @@ class Apex:
     # ------------------------------------------------------------------
     def render(self):
         self.buttons = []
-        img = Image.new("RGB", (W * S, H * S), (6, 6, 6) if self.night else GREY_BG)
+        img = Image.new("RGB", (W * S, H * S), (17, 17, 19) if self.night else GREY_BG)
         d = SD(ImageDraw.Draw(img), img, night=self.night)
         sc = self.screen
         if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'):
@@ -393,6 +397,10 @@ class Apex:
             self._numpad_screen(d, "Nastavení budíku", (86, 90, 88), params=False)
         elif sc == 'timeset':
             self._numpad_screen(d, "Nastavení času simulace", (86, 90, 88), params='time')
+        elif sc == 'settings':
+            self._settings(d)
+        elif sc == 'evcset':
+            self._numpad_screen(d, "Evidenční číslo vozu", (86, 90, 88), params='evc')
         elif sc == 'phone':
             self._phone(d)
         elif sc == 'announcer':
@@ -516,7 +524,7 @@ class Apex:
         self._field(d, (604, 145, 782, 218), "910/910" if sl else info["line_txt"], 41, align='center', fill=FIELD if not sl else dis, fg=DARK if not sl else (130, 130, 130))
         dv = None if sl else info['dev']
         dcol = DARK
-        self._field(d, (434, 248, 592, 320), dev_text(dv) if dv is not None else "--:--", 45, align='center', fg=dcol if not sl else (130, 130, 130), fill=FIELD if not sl else dis)
+        self._field(d, (434, 248, 592, 320), dev_text(dv) if dv is not None else "", 45, align='center', fg=dcol if not sl else (130, 130, 130), fill=FIELD if not sl else dis)
         self._field(d, (605, 248, 783, 320), self.evc, 45, align='center')
         # tlačítka
         grey = (200, 200, 198)
@@ -604,6 +612,19 @@ class Apex:
             self._btn(d, (410, 95 + i * 78, 690, 160 + i * 78), t, fill=BTN, action=a, fsize=24)
         self._esc_btn(d, (115, 95 + 3 * 78, 395, 160 + 3 * 78))
 
+    def _settings(self, d):
+        d.rectangle((95, 40, 705, 410), fill=(176, 178, 176), outline=(90, 90, 90), width=3)
+        f = font(26)
+        t_ = "Nastavení simulace"
+        d.text((400 - f.getlength(t_) / 2, 48), t_, font=f, fill=(30, 30, 30))
+        L = [("Čas simulace", ('goto', 'timeset')),
+             ("Automatické přihlášení: " + ("ZAPNUTO" if self.auto_on else "VYPNUTO"), ('autologin_toggle',)),
+             ("Evidenční číslo vozu: " + self.evc, ('goto', 'evcset'))]
+        for i, (t, a) in enumerate(L):
+            fill = GREEN if (i == 1 and self.auto_on) else BTN
+            self._btn(d, (115, 95 + i * 78, 690, 160 + i * 78), t, fill=fill, action=a, fsize=22)
+        self._esc_btn(d, (115, 95 + 3 * 78, 395, 160 + 3 * 78))
+
     def _numpad_screen(self, d, title, bg, params):
         d.rectangle((0, 0, W, H), fill=bg)
         dark = bg[0] < 120
@@ -634,6 +655,12 @@ class Apex:
                 self.buttons.append(((x0, 92, x0 + 58, 150), ('tfield', i_)))
             d.text((20, 190), f"Teď: {self.info.get('clock', '')}", font=font(18), fill=fg)
             d.text((20, 230), "Ent = přetočit čas", font=font(15), fill=fg)
+        elif params == 'evc':
+            d.text((20, 70), "Ev. číslo", font=lab, fill=fg)
+            rect = (14, 92, 190, 150)
+            self._field(d, rect, self.evcbuf, 34, align='center')
+            d.text((20, 190), f"Nyní: {self.evc}", font=font(18), fill=fg)
+            d.text((20, 230), "Ent = uložit", font=font(15), fill=fg)
         elif params == 'stext':
             labs = [("Linka", self.sf['linka']), ("Kód cíle", self.sf['kod'])]
             for n, (lb, val) in enumerate(labs):
@@ -883,6 +910,16 @@ class Apex:
             elif k in ('left', 'right'):
                 self.tsel = max(0, min(2, self.tsel + (-1 if k == 'left' else 1)))
                 self.dirty = True
+        elif self.screen == 'evcset':
+            if c.isdigit():
+                if len(self.evcbuf) < 4:
+                    self.evcbuf += c
+            elif c == 'del':
+                self.evcbuf = self.evcbuf[:-1]
+            elif c == 'ent':
+                if self.evcbuf and self.cb_evc:
+                    self.cb_evc(self.evcbuf)
+                self.screen = 'settings'
         elif self.screen == 'alarm':
             if k.isdigit():
                 self.act(('pad', k))
@@ -908,7 +945,13 @@ class Apex:
         if k == 'menu':
             self.screen = 'menu'
         elif k == 'esc':
-            if self.screen in ('menu', 'params', 'login', 'alarm', 'timeset', 'phone', 'manual', 'announcer', 'version', 'service_text', 'skip', 'bright'):
+            if self.screen == 'evcset':
+                self.screen = 'settings'
+            elif self.screen == 'timeset':
+                self.screen = 'settings'
+            elif self.screen == 'settings':
+                self.screen = 'main'
+            elif self.screen in ('menu', 'params', 'login', 'alarm', 'phone', 'manual', 'announcer', 'version', 'service_text', 'skip', 'bright'):
                 self.screen = 'menu2' if self.screen in ('version', 'service_text', 'announcer', 'skip', 'bright') else 'main'
                 if self.screen == 'main' and a is not None:
                     pass
@@ -939,6 +982,11 @@ class Apex:
             if a[1] == 'alarm':
                 self.alarm_buf = [f"{self.alarm[0]:02d}", f"{self.alarm[1]:02d}"] if self.alarm else ["", ""]
                 self.alarm_sel = 0
+            if a[1] == 'evcset':
+                self.evcbuf = self.evc
+        elif k == 'autologin_toggle':
+            if self.cb_autologin:
+                self.cb_autologin()
         elif k == 'field':
             self.field_sel = a[1]
             self.cursor = len(self.fields['sluzba' if a[1] == 0 else 'typ'])
