@@ -45,7 +45,7 @@ class SD:
         if text:
             return (238, 238, 238)
         if L >= 0.85:
-            return (44, 44, 46)
+            return (64, 64, 67)
         if L >= 0.32:
             return (6, 6, 6)
         return c
