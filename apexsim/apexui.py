@@ -380,7 +380,7 @@ class Apex:
     # ------------------------------------------------------------------
     def render(self):
         self.buttons = []
-        img = Image.new("RGB", (W * S, H * S), (17, 17, 19) if self.night else GREY_BG)
+        img = Image.new("RGB", (W * S, H * S), (36, 36, 38) if self.night else GREY_BG)
         d = SD(ImageDraw.Draw(img), img, night=self.night)
         sc = self.screen
         if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'):
