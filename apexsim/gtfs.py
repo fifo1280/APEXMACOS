@@ -147,8 +147,9 @@ class Gtfs:
 
     def duties(self, d):
         """Oběhy (služby). GTFS DPMLJ neobsahuje block_id, proto se oběhy odvozují spojováním návazných spojů:
-        stejná linka (konec spoje = začátek dalšího, přestávka do 90 min); autobusy se navíc mohou navázat na jinou městskou
-        linku na téže zastávce (do 30 min; nejvýš 2 linky ve službě). Služba trvá nejvýš 14 h (delší oběh se rozdělí na dvě služby).
+        stejná linka pokračuje dál i po delší přestávce (do 3 h, typicky oběd), aby služba nekončila zbytečně na konečné;
+        na konečné lze navázat i jinou linkou (do 25 min, nejvýš 3 linky ve službě – běžné přesedlání vozu/řidiče na
+        konečné). Služba trvá nejvýš 14 h (delší oběh se rozdělí na dvě služby).
         Číslování: 001–099 tramvaje (vč. výlukových X2/X3), 101–699 městské autobusy, 801+ zvláštní linky (500, 600, poptávková…)."""
         key = ("duties", d)
         if key in self._cache:
@@ -176,13 +177,19 @@ class Gtfs:
                 for du in duties:
                     last = du[-1]
                     gap = t["dep"] - last["end"]
-                    if gap < 0 or gap > 90 * 60 or t["end"] - du[0]["dep"] > MAXSPAN:
+                    if gap < 0 or t["end"] - du[0]["dep"] > MAXSPAN:
                         continue
                     same_line = last["line"] == t["line"]
                     same = norm(last["stops"][-1]["name"]) == norm(t["stops"][0]["name"])
-                    if not same_line and not (kd == "bus" and same and gap <= 30 * 60 and len({x["line"] for x in du} | {t["line"]}) <= 2):
-                        continue
-                    if not same and gap > 25 * 60:
+                    n_lines = len({x["line"] for x in du} | {t["line"]})
+                    if same_line:
+                        # stejná linka dál – i po delší přestávce (oběd), aby služba nekončila na konečné zbytečně
+                        if gap > 180 * 60:
+                            continue
+                    elif same and gap <= 25 * 60 and n_lines <= 3:
+                        # na konečné pokračuje jinou linkou (řidič/vůz tam běžně přesedlá), max 3 linky v jedné službě
+                        pass
+                    else:
                         continue
                     score = (same_line, same, last["end"])
                     if best is None or score > best[0]:

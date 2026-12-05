@@ -34,6 +34,19 @@ SPECIAL = {
     "930": "Výměna řidiče",
     "931": "Návrat do vozovny",
     "932": "Jízda na pracoviště",
+    "933": "Smluvní doprava",
+    "934": "Objednaná jízda",
+    "935": "Soukromá akce",
+    "936": "Svatební jízda",
+    "937": "Filmování",
+    "938": "Výcviková jízda",
+    "939": "Kontrolní jízda",
+    "940": "Technická prohlídka",
+    "941": "Diagnostika vozu",
+    "942": "Zkouška brzd",
+    "943": "Přejezd na vozovnu",
+    "944": "Přejezd z vozovny",
+    "945": "Seřizovací jízda",
 }
 
 

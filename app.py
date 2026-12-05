@@ -113,11 +113,12 @@ def main():
     print(f"GTFS: {gt.agency} · feed {gt.feed.get('feed_version')} · {gt.first} – {gt.last}")
     print(f"Panel: {url}   (hlášení: {len(ann.items)} souborů, zvuk v aplikaci: {ann.local})")
     from apexsim.users import CONF
-    print(f"Hledání spojů a služeb (F7): {url}sluzby")
-    print(f"Zastávky na znamení (jen správce, F8): {url}{eng.users.secret}/znameni")
+    print(f"Hledání spojů a služeb (F6): {url}sluzby")
+    print(f"Zastávky na znamení (jen správce, F10): {url}{eng.users.secret}/znameni")
     print(f"Trvalá data (řidiči, heslo, protokol) – přežijí výměnu verze: {CONF}")
-    print(f"Správa řidičů (tajná adresa, F6): {url}{eng.users.secret}")
-    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 ladění · F2 přehled služeb (PDF) · F4 kódy služebních textů (PDF) · F3/F9 zdržení −/+30 s · F5 panel · F7 hledání spojů · F11 celá obrazovka")
+    print(f"Správa řidičů (tajná adresa, F9): {url}{eng.users.secret}")
+    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 ladění · F2/F3 zdržení −/+30 s · F4 panel · F5 nastavení času"
+          " · F6 hledání spojů · F7 přehled služeb (PDF) · F8 kódy služebních textů (PDF) · F9 správa řidičů · F10 zastávky na znamení · F11 celá obrazovka")
     pygame.init()
     size = (1280, 720)
     screen = pygame.display.set_mode(size, pygame.RESIZABLE)
@@ -261,18 +262,18 @@ def main():
                     scaled = None
                     continue
                 if ev.mod & pygame.KMOD_META:       # macOS: zkratky s ⌘ (F-klávesy na MacBooku vyžadují fn)
-                    k = {pygame.K_p: pygame.K_F5, pygame.K_s: pygame.K_F7, pygame.K_z: pygame.K_F8, pygame.K_a: pygame.K_F6,
-                         pygame.K_d: pygame.K_F2, pygame.K_t: pygame.K_F4, pygame.K_f: pygame.K_F11, pygame.K_LEFTBRACKET: pygame.K_F3,
-                         pygame.K_RIGHTBRACKET: pygame.K_F9, pygame.K_q: None}.get(k, k)
+                    k = {pygame.K_LEFTBRACKET: pygame.K_F2, pygame.K_RIGHTBRACKET: pygame.K_F3, pygame.K_p: pygame.K_F4,
+                         pygame.K_t: pygame.K_F5, pygame.K_s: pygame.K_F6, pygame.K_d: pygame.K_F7, pygame.K_x: pygame.K_F8,
+                         pygame.K_a: pygame.K_F9, pygame.K_z: pygame.K_F10, pygame.K_f: pygame.K_F11, pygame.K_q: None}.get(k, k)
                     if k is None:
                         running = False
                         continue
-                if k in (pygame.K_F2, pygame.K_F4):
+                if k in (pygame.K_F7, pygame.K_F8):
                     def _pdf(kind=k):
-                        dbg("PDF: start " + ("F2 přehled služeb" if kind == pygame.K_F2 else "F4 služební texty"))
+                        dbg("PDF: start " + ("F7 přehled služeb" if kind == pygame.K_F7 else "F8 služební texty"))
 
                         def _build():
-                            if kind == pygame.K_F2:
+                            if kind == pygame.K_F7:
                                 return make_pdf(gt)
                             from tools.make_pdf import build_stext
                             from apexsim.users import CONF as _C
@@ -297,18 +298,20 @@ def main():
                             import traceback; traceback.print_exc()
                             dbg(f"PDF: CHYBA {type(ex).__name__}: {ex}")
                     threading.Thread(target=_pdf, daemon=True).start()
-                elif k == pygame.K_F9:
+                elif k == pygame.K_F2:
+                    eng.add_lag(-30)
+                elif k == pygame.K_F3:
                     eng.add_lag(30)
-                elif k == pygame.K_F5:
+                elif k == pygame.K_F4:
                     webbrowser.open(url + "panely")
-                elif k == pygame.K_F10:
+                elif k == pygame.K_F5:
                     eng.apex.act(('goto', 'timeset'))
-                elif k == pygame.K_F8:
-                    webbrowser.open(url + eng.users.secret + "/znameni")
-                elif k == pygame.K_F7:
-                    webbrowser.open(url + "sluzby")
                 elif k == pygame.K_F6:
+                    webbrowser.open(url + "sluzby")
+                elif k == pygame.K_F9:
                     webbrowser.open(url + eng.users.secret)
+                elif k == pygame.K_F10:
+                    webbrowser.open(url + eng.users.secret + "/znameni")
                 elif k == pygame.K_F11:
                     try:
                         if not full[0]:

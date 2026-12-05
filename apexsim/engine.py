@@ -1,5 +1,5 @@
 """Logika simulace: služba -> spoje (GTFS) -> poloha vozidla podle jízdního řádu, odchylka, hlášení, budík, stav panelu."""
-import time, threading, datetime as dt, math, os, wave, struct, tempfile, random, collections
+import time, threading, datetime as dt, math, os, wave, struct, tempfile, random, collections, zlib
 from .gtfs import hhmm, DAYNAMES, norm
 from .apexui import Apex
 from .users import Users, HERE as _HERE, CONF as _CONF
@@ -289,10 +289,16 @@ class Engine:
             self.apex.screen = "main"
             return True, f"Služba {code}, linka {duty[0]['line']}"
 
+    def _dcase(self, name):
+        """Reálný APEX zobrazuje cíl nekonzistentně – u některých linek/dnů velkými písmeny, jinde normálně."""
+        return name.upper() if getattr(self, "_dest_upper", True) else name
+
     def _load_trip(self, k, t):
         self.ti = k
         self.trip = self.duty[k]
         self.stops = self.trip["stops"]
+        seed = f"{self.duty_code}-{self.trip.get('id', '')}"
+        self._dest_upper = (zlib.crc32(seed.encode("utf-8")) % 2) == 0
         self.lag = 0.0
         self.apex.skipped.clear()
         self.cur_announced = False
@@ -702,7 +708,7 @@ class Engine:
             k = self.display_idx()
             if k is None:
                 k = self.i
-            info["target"] = st[-1]["name"].upper()
+            info["target"] = self._dcase(st[-1]["name"])
             info["next_stop"] = st[k]["name"]
             if self.phase == "end":
                 info["dep"] = hhmm(st[self.i]["arr"])
@@ -750,7 +756,7 @@ class Engine:
             if self.stops and self.phase not in ("idle", "done", "manip"):
                 st = self.stops
                 last = len(st) - 1
-                out["dest"] = dict(name=st[last]["name"].upper())
+                out["dest"] = dict(name=self._dcase(st[last]["name"]))
                 b = self.bottom_idx()
 
                 def row(k):

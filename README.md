@@ -21,17 +21,17 @@ Volby: `--service 034 --typ 3` (rovnou zadá službu) · `--time 16:55` (začít
 
 ## Co zadat do APEXu (krok za krokem)
 Okno ukazuje **jen displej APEXu** (bez rámu a lišt). Ovládání: myš (klik na displej) a klávesnice – číslice, **Enter**, **Backspace**, šipky, **Esc**.
-Klávesy simulace: **F1** ladění (výpis, co se děje a proč něco nejde) · **F2** přehled služeb (PDF) · **F3 / F9** zdržení −/+30 s · **F5** výběr panelu v prohlížeči (vnitřní / venkovní LED) · **F10** nastavení přesného času simulace · **F11** celá obrazovka.
+Klávesy simulace: **F1** ladění (výpis, co se děje a proč něco nejde) · **F2 / F3** zdržení −/+30 s · **F4** výběr panelu v prohlížeči (vnitřní / venkovní LED) · **F5** nastavení přesného času simulace · **F6** hledání spojů · **F7** přehled služeb (PDF) · **F8** kódy služebních textů (PDF) · **F9** správa řidičů · **F10** zastávky na znamení · **F11** celá obrazovka. Klávesy jsou seřazené od nejpoužívanějších.
 
 1. Na hlavní obrazovce stiskněte **Menu** (nebo Enter) → **Služba/Typ JŘ**.
 2. Zadejte **Službu** (3 číslice, např. `034`), šipkou ↓ / klikem přejděte na **Typ JŘ** a zadejte `1`, `2` nebo `3`:
    `1` = pracovní den, `2` = sobota, `3` = neděle/svátek. Potvrďte **Ent**.
 3. APEX načte skutečné spoje služby z GTFS pro nejbližší den daného typu (dnes = typ 3, neděle), umístí vozidlo podle jízdního řádu
    a ukáže **cílovou zastávku, příští zastávku, odjezd, službu/linku (např. `034/17`), odchylku** a **ev. číslo vozu**.
-4. Které služby existují, uvidíte v **prehled_sluzeb.pdf** (v balíčku; **F2** ho znovu vytvoří a otevře) – přehledně podle typu JŘ a linky, včetně odjezdů spojů.
+4. Které služby existují, uvidíte v **prehled_sluzeb.pdf** (v balíčku; **F7** ho znovu vytvoří a otevře) – přehledně podle typu JŘ a linky, včetně odjezdů spojů.
 
 **Linka 17 (příklady):** typ 1 → služby `063`, `064` · typ 2 → `035` · typ 3 → `034`.
-Číslování služeb: **001–099 tramvaje** (linky 2, 3, 5, 11 a výlukové X2/X3), **101–699 městské autobusy** (podle linky a času odjezdu), **801+ zvláštní linky** (500, 600, poptávková doprava). Přesná čísla závisí na typu JŘ a dni – viz přehled služeb (F2).
+Číslování služeb: **001–099 tramvaje** (linky 2, 3, 5, 11 a výlukové X2/X3), **101–699 městské autobusy** (podle linky a času odjezdu), **801+ zvláštní linky** (500, 600, poptávková doprava). Přesná čísla závisí na typu JŘ a dni – viz přehled služeb (F7).
 
 > **Poctivá poznámka ke službám:** GTFS neobsahuje oběhy vozidel (`block_id` je prázdné), proto jsou **čísla služeb odvozená**:
 > návazné spoje stejné linky (konec spoje = začátek dalšího, přestávka do 90 min; autobusy mohou na téže zastávce střídat nejvýš dvě linky, do 30 min) se spojí do jedné služby (nejvýš 14 h) a očíslují podle druhu vozidla (viz výše)
@@ -44,7 +44,7 @@ Klávesy simulace: **F1** ladění (výpis, co se děje a proč něco nejde) · 
 - **Ručně** (▲ zelená; ◄ ► krokují): **Vyhlaš** 1× = aktuální zastávka · 2× = odjezd, přepne se na příští zastávku a zazní `PZ` ·
   3× = příjezd a aktuální · 4× = odjezd a `PZ` … (stále dokola; na konečné `KZ`).
 - Všechny tři šipky jsou červené, **Vyhlaš** zelené (jako na přístroji).
-- **F3 / F4** simulují zpoždění/náskok vozidla (úsek pak trvá o 30 s déle/kratší).
+- **F2 / F3** simulují zpoždění/náskok vozidla (úsek pak trvá o 30 s déle/kratší).
 - Zadní vůz soupravy (terminál podřízený) tu není – simulace je jeden přístroj; hodiny jdou podle skutečného času.
 
 ### Menu
@@ -90,8 +90,8 @@ Panel poslouchá jen na 127.0.0.1 (z jiných počítačů není dostupný).
 ## Přihlášení (otevření odpočtu), správa řidičů a ostatní novinky
 - Bez přihlášení nejde zadat službu. V APEXu: **Menu → Otevření odpočtu** → ev. č. vozu, heslo, kód řidiče (Enter = další pole, na posledním přihlášení).
   Po přihlášení se rovnou nabídne zadání služby a typu JŘ; **Uzavření odpočtu** řidiče odhlásí.
-- Výchozí účty nejsou. Řidiče vytvoříš na skryté stránce správy (F6): otevřeš ji heslem správce (nastavené v programu, v souborech je jen jeho hash), pak přidáš řidiče (jméno, heslo, kód). Hesla se ukládají jen jako hash se solí (PBKDF2), stránka je neukazuje a soubory s daty mají práva jen pro tvůj účet.
-- **Správa řidičů přes server:** stránka je skrytá na **náhodné tajné adrese** (vypíše se při startu do konzole, uložená v `data/admin_path.txt`, otevře ji **F6**).
+- Výchozí účty nejsou. Řidiče vytvoříš na skryté stránce správy (F9): otevřeš ji heslem správce (nastavené v programu, v souborech je jen jeho hash), pak přidáš řidiče (jméno, heslo, kód). Hesla se ukládají jen jako hash se solí (PBKDF2), stránka je neukazuje a soubory s daty mají práva jen pro tvůj účet.
+- **Správa řidičů přes server:** stránka je skrytá na **náhodné tajné adrese** (vypíše se při startu do konzole, uložená v `data/admin_path.txt`, otevře ji **F9**).
   Obsahuje jen jméno, heslo a číslo řidiče. Ev. číslo vozu při přihlášení může být libovolné (až 8 číslic). Data: `data/users.json`, protokol `data/log.csv`.
 - **Zastávky na znamení** (oranžově vyplněné kolečko na panelu) se berou z trvalého seznamu (viz níže).
 - **▲** přepíná režim: **červená = automat (výchozí), zelená = ruční režim**.
@@ -99,7 +99,7 @@ Panel poslouchá jen na 127.0.0.1 (z jiných počítačů není dostupný).
 - Displej APEXu se vykresluje ve dvojnásobném rozlišení a plynule škáluje na velikost okna.
 - `prehled_sluzeb.pdf`: rejstřík linek (klikací) a pro každou službu tabulka spojů – odjezd, odkud, kam, příjezd.
 
-## Hledání spojů a služeb (`/sluzby`, klávesa F7)
+## Hledání spojů a služeb (`/sluzby`, klávesa F6)
 Samostatná stránka: vyberete **zastávku**, **čas** a typ JŘ → ukáže nejbližší odjezdy z této zastávky (volitelně jen jedna linka nebo celý den)
 a u každého **číslo služby, ve které ten spoj jede** (+ který je to spoj ve službě). Tlačítko „Zadat do APEXu“ službu rovnou načte (po přihlášení).
 
@@ -109,7 +109,7 @@ Při výměně verze (rozbalení nového zipu) se tak nic neztratí; cesta se vy
 Pokud máte starší verzi s `data/users.json`, soubor se při prvním spuštění sám převezme.
 
 ## Zastávky na znamení pro všechny linky
-GTFS informaci o zastávkách na znamení neobsahuje. Označíte je na stránce pro správce (tajná adresa `…/znameni`, klávesa **F8**, vyžaduje heslo správce):
+GTFS informaci o zastávkách na znamení neobsahuje. Označíte je na stránce pro správce (tajná adresa `…/znameni`, klávesa **F10**, vyžaduje heslo správce):
 hledání, filtr podle linky, tlačítka „označit všechny zobrazené“. Označení platí pro všechny linky a směry a ukládá se trvale.
 
 ### Import zastávek na znamení z PDF jízdních řádů DPMLJ
@@ -151,10 +151,10 @@ Zkratky na MacBooku (F-klávesy vyžadují fn): **⌘P** panel · **⌘S** hled�
 
 ## Služební texty
 
-Menu → 2. strana → **Služební text**: zadejte **linku** a/nebo **kód cíle** (nepovinné; Ent přepíná pole a potvrzuje). Kód je číslo zastávky (stop_code z GTFS, např. `106` = Kunratice Mšenská) nebo zvláštní text: `901` Čertovská jízda, `902` Mikulášská jízda, `903` Manipulační jízda, `904` Služební jízda, `905` Autoškola, `906` DPMLJ, `907` Vánoční jízda, `908` Zvláštní jízda, `909` Mimo provoz, `910` Nenastupovat, `911` Jízda do vozovny, `912` Zkušební jízda, `913` Vůz jede do garáží, `914` Vůz jede do vozovny, `915`–`932` další (celý seznam je v PDF). Zadání služebního textu zruší aktuální službu (nepojede se podle jízdního řádu). Na panelu se objeví linka a cíl (např. „99 · KUNRATICE MŠENSKÁ“), na APEXu se cíl ukáže v poli Cílová zastávka. Obě pole prázdná + Ent = zrušit; text se zruší i zadáním služby nebo odhlášením. PDF se všemi kódy: klávesa **F4** (macOS ⌘T), uloží se do složky s trvalými daty jako `sluzebni_texty.pdf`.
+Menu → 2. strana → **Služební text**: zadejte **linku** a/nebo **kód cíle** (nepovinné; Ent přepíná pole a potvrzuje). Kód je číslo zastávky (stop_code z GTFS, např. `106` = Kunratice Mšenská) nebo zvláštní text: `901` Čertovská jízda, `902` Mikulášská jízda, `903` Manipulační jízda, `904` Služební jízda, `905` Autoškola, `906` DPMLJ, `907` Vánoční jízda, `908` Zvláštní jízda, `909` Mimo provoz, `910` Nenastupovat, `911` Jízda do vozovny, `912` Zkušební jízda, `913` Vůz jede do garáží, `914` Vůz jede do vozovny, `915`–`932` další, `933` Smluvní doprava, `934`–`945` další (celý seznam je v PDF). Zadání služebního textu zruší aktuální službu (nepojede se podle jízdního řádu). Na panelu se objeví linka a cíl (např. „99 · KUNRATICE MŠENSKÁ“), na APEXu se cíl ukáže v poli Cílová zastávka. Obě pole prázdná + Ent = zrušit; text se zruší i zadáním služby nebo odhlášením. PDF se všemi kódy: klávesa **F8**, uloží se do složky s trvalými daty jako `sluzebni_texty.pdf`.
 
 
 ## Venkovní LED panely a přetočení času
-- **F5** otevře v prohlížeči výběr panelu: vnitřní informační panel, nebo venkovní LED panel ve třech stylech – **klasický BUSE (žlutý)**, **bílý BUSE** a **RGB Bustec** (zelené číslo linky, oranžový cíl). Přímé adresy: `/panel`, `/venkovni?styl=zluty|bily|rgb`.
+- **F4** otevře v prohlížeči výběr panelu: vnitřní informační panel, nebo venkovní LED panel ve třech stylech – **klasický BUSE (žlutý)**, **bílý BUSE** a **RGB Bustec** (zelené číslo linky, oranžový cíl). Přímé adresy: `/panel`, `/venkovni?styl=zluty|bily|rgb`.
 - Venkovní panel ukazuje hotové obrázky podle linky a cíle aktuální jízdy (linky 12–30, obrázky ve `web/led/`). Panely se otevírají každý na samostatné kartě. Obrázky se zobrazují beze změny; pro linky a cíle, které zatím obrázek nemají (např. okružní 21), zůstane panel zhasnutý.
-- **F10** otevře v palubáku „Nastavení času simulace“ (hod, min, sek). Po **Ent** se čas přetočí na zadaný a aktivní služba se zařadí podle nového času.
+- **F5** otevře v palubáku „Nastavení času simulace“ (hod, min, sek). Po **Ent** se čas přetočí na zadaný a aktivní služba se zařadí podle nového času.
