@@ -783,10 +783,10 @@ class Engine:
                        local_audio=self.ann.local)
             if self.phase == "manip":
                 out["dest"] = dict(name=self.manip_dest.upper())
-                out["line"] = "99"
+                out["line"] = "903"                               # 903 = Manipulační jízda (viz stext.SPECIAL)
             elif not self.stops or self.phase in ("idle", "done"):
                 out["dest"] = dict(name="MANIPULAČNÍ JÍZDA")      # nic zadáno / odpočet neotevřen
-                out["line"] = "99"
+                out["line"] = "903"
             if self.stops and self.phase not in ("idle", "done", "manip"):
                 st = self.stops
                 last = len(st) - 1
@@ -811,8 +811,8 @@ class Engine:
             if self.stext:                                    # služební text přepíše linku a/nebo cíl na panelu
                 if self.stext.get("line"):
                     out["line"] = self.stext["line"]
-                elif self.stext.get("dest"):
-                    out["line"] = "99"                            # služební cíl bez linky – obecný kód místo linky
+                elif self.stext.get("kod"):
+                    out["line"] = self.stext["kod"]               # bez linky – ukáže se zadaný kód (např. 910, 903…)
                 if self.stext.get("dest"):
                     out.update(dest=dict(name=self.stext["dest"].upper()), bottom=None, upcoming=[], hidden=False)
             try:                                              # venkovní LED panel: obrázek podle linky a cíle
