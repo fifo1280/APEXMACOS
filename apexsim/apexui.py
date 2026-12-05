@@ -41,7 +41,7 @@ class SD:
         if self.ctx == 'dim' or (mx and (mx - mn) / mx > 0.30):
             return (int(r * 0.62), int(g * 0.62), int(b * 0.62))
         if self.ctx == 'amber' and L < 0.5:
-            return (222, 156, 92)
+            return (235, 235, 235)
         if text:
             return (238, 238, 238)
         if L >= 0.85:
