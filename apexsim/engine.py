@@ -711,10 +711,9 @@ class Engine:
                 dd = max(dd, da - (t - self.t_arrived))
             return dd
         i, j = self.i, self.j
-        span = max(self.t_arr_next - self.t_dep, 1.0)
-        f = min(max((t - self.t_dep) / span, 0.0), 1.0)
-        sched = st[i]["dep"] + f * (st[j]["arr"] - st[i]["dep"])
-        return t - sched
+        # odchylka za jízdy počítá vždy k jízdním řádem danému příjezdu na příští zastávku – reálný čas jen
+        # plyne dopředu, takže záporná hodnota jen odpočítává k 0 a nikdy dál neroste (žádný skok/couvání)
+        return t - st[j]["arr"]
 
     def _is_req(self, name, tsec):
         """Zastávka na znamení (značka „x“ v jízdním řádu DPMLJ). Konečná zastávka na znamení nikdy není."""
