@@ -116,8 +116,6 @@ def make_handler(engine):
                 return self._file(WEB, "panely.html")
             if path in ("/venkovni", "/venkovni.html"):
                 return self._file(WEB, "venkovni.html")
-            if path.startswith("/led/"):
-                return self._file(os.path.join(WEB, "led"), path[5:])
             if path.startswith("/audio/"):
                 return self._file(AUDIO, path[7:])
             if path.startswith("/fonts/"):

@@ -2,37 +2,172 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<title>Venkovní LED panel</title>
+<title>Venkovní panel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+  @font-face { font-family:"PanelSans"; src:url("/fonts/LiberationSans-Regular.ttf"); font-weight:400; }
+  @font-face { font-family:"PanelSans"; src:url("/fonts/LiberationSans-Bold.ttf"); font-weight:700; }
+  :root { --green:#006400; --ink:#111; --red:#ff3300; }
   html,body { margin:0; height:100%; background:#000; overflow:hidden; }
   body { display:flex; align-items:center; justify-content:center; }
-  #wrap { width:100vw; max-width:calc(100vh * 7.29); }
-  #img, #cv { display:block; width:100%; height:auto; background:#000; image-rendering:auto; }
-  #off { position:fixed; left:8px; top:8px; color:#f66; font:14px sans-serif; display:none; }
+  #panel { position:relative; width:min(100vw, 353.4vh); aspect-ratio:1000/283; overflow:hidden; background:var(--green); }
+  #stage { position:absolute; left:0; top:0; width:1000px; height:283px; transform-origin:0 0; background:var(--green);
+           font-family:"PanelSans","Liberation Sans",Helvetica,Arial,sans-serif; user-select:none; }
+  #stage div, #stage img, #stage svg { position:absolute; box-sizing:border-box; }
+
+  .tab { height:22px; background:#d2d2d2; border:1px solid #808080; border-bottom:none; border-radius:7px 7px 0 0;
+         padding:3px 10px 0; font:700 12px/1 Georgia,"Times New Roman",serif; color:#161616; white-space:nowrap; }
+  .tab i { font:italic 400 11px/1 "PanelSans",Arial,sans-serif; color:#333; margin-left:6px; }
+
+  .card { background:#fff; border:2px solid #141414; border-radius:0 14px 14px 14px; box-shadow:5px 6px 0 0 #8e8e8e; }
+  .card.rt { border-radius:14px 14px 14px 14px; }
+
+  #nextTab { left:4px; top:0; width:224px; }
+  #nextBox { left:0; top:22px; width:432px; height:56px; display:flex; align-items:center; padding-left:28px; }
+  #nextBox b { font:700 38px/1 Arial,sans-serif; color:var(--red); letter-spacing:.3px; white-space:nowrap; }
+
+  #rows { left:0; top:0; width:1000px; height:283px; }
+  .row { height:27px; display:flex; align-items:center; padding:0 14px; border-radius:0 9px 9px 9px;
+         font:italic 600 17px Georgia,"Times New Roman",serif; color:#161616; white-space:nowrap; }
+
+  #ribbon { left:0; top:0; width:1000px; height:283px; pointer-events:none; }
+
+  #numBox { left:440px; top:22px; width:212px; height:172px; display:flex; align-items:center; justify-content:center; }
+  #numBox b { font:700 128px/1 Georgia,"Times New Roman",serif; color:#0c0c0c; }
+  #dateBox { left:440px; top:200px; width:212px; height:40px; display:flex; align-items:center; justify-content:center; }
+  #dateBox b { font:700 21px Georgia,"Times New Roman",serif; color:#0c0c0c; font-variant-numeric:tabular-nums; }
+
+  #photo { left:656px; top:0; width:344px; height:196px; background-size:cover; background-position:center;
+           background-image:url(/img/panel_jested.jpg); border-left:2px solid #004d00; }
+
+  #finalTab { left:700px; top:200px; width:296px; }
+  #finalBox { left:694px; top:222px; width:306px; height:50px; display:flex; align-items:center; justify-content:center; }
+  #finalBox b { font:700 29px Georgia,"Times New Roman",serif; color:#0c0c0c; letter-spacing:.5px; white-space:nowrap; }
+
+  #logo { left:6px; top:220px; width:72px; height:58px; }
+  #logo svg { width:100%; height:100%; display:block; }
+  #logo span { position:absolute; left:0; top:40px; width:100%; text-align:center; font:700 13px/1 Arial,sans-serif;
+               color:#eee; letter-spacing:1px; }
+
+  #off { position:fixed; left:8px; top:8px; color:#f66; font:14px sans-serif; display:none; z-index:9; }
 </style>
 </head>
 <body>
-<div id="wrap"><img id="img" alt=""><canvas id="cv" width="560" height="77"></canvas></div>
+<div id="panel"><div id="stage">
+  <div id="nextTab" class="tab">PŘÍŠTÍ ZASTÁVKA <i>/ Next stop</i></div>
+  <div id="nextBox" class="card"><b id="nextName">&nbsp;</b></div>
+  <svg id="ribbon"></svg>
+  <div id="rows"></div>
+  <div id="numBox" class="card rt"><b id="lineNo">–</b></div>
+  <div id="dateBox" class="card rt"><b id="dateTxt">--.--.---- - --:--</b></div>
+  <div id="photo"></div>
+  <div id="finalTab" class="tab">KONEČNÁ STANICE <i>/ Final stop</i></div>
+  <div id="finalBox" class="card rt"><b id="finalName">&nbsp;</b></div>
+  <div id="logo">
+    <svg viewBox="0 0 100 80">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2f2f2"/><stop offset="1" stop-color="#3a3a3a"/>
+      </linearGradient></defs>
+      <polygon points="50,6 92,66 8,66" fill="none" stroke="url(#g1)" stroke-width="11" stroke-linejoin="round"/>
+      <polygon points="50,6 74,40 26,40" fill="url(#g1)"/>
+    </svg>
+    <span>DPML</span>
+  </div>
+</div></div>
 <div id="off">Simulátor neodpovídá…</div>
 <script>
-const q = new URLSearchParams(location.search);
-const styl = ['zluty', 'bily', 'rgb'].includes(q.get('styl')) ? q.get('styl') : 'zluty';
-const img = document.getElementById('img'), cv = document.getElementById('cv'), cx = cv.getContext('2d');
-let last = null;
+const stage = document.getElementById('stage'), panel = document.getElementById('panel');
+const rowsEl = document.getElementById('rows'), ribbon = document.getElementById('ribbon');
+function fit() { stage.style.transform = `scale(${panel.clientWidth / 1000})`; }
+addEventListener('resize', fit); fit();
+
+const ROW_X0 = 6, ROW_Y0 = 82, ROW_DX = 27, ROW_DY = 28, ROW_H = 27;
+const FINAL_X = 694, FINAL_Y = 247;
+
+function fitText(el, maxW, maxPx) {
+  let sz = maxPx;
+  el.style.fontSize = sz + 'px';
+  while (sz > 14 && el.scrollWidth > maxW) { sz -= 2; el.style.fontSize = sz + 'px'; }
+}
+
 function render(s) {
-  const key = JSON.stringify([s.led, s.led_line, s.led_dest, s.led_off]);
-  if (key === last) return; last = key;
-  if (s.led_off) { img.style.display = 'none'; cv.style.display = 'block'; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); return; }
-  if (s.led >= 0) { img.src = `/led/${styl}/${String(s.led).padStart(2, '0')}.png`; img.style.display = 'block'; cv.style.display = 'none'; }
-  else { img.style.display = 'none'; cv.style.display = 'block'; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); }   // bez hotové fotky zůstane panel zhasnutý
+  document.getElementById('lineNo').textContent = s.line || '–';
+  const [hh, mm] = (s.clock || '--:--').split(':');
+  let dtxt = '--.--.---- - ' + (s.clock || '--:--');
+  if (s.date) { const [y, mo, d] = s.date.split('-'); dtxt = `${+d}.${+mo}.${y} - ${hh}:${mm}`; }
+  document.getElementById('dateTxt').textContent = dtxt;
+  const finalName = document.getElementById('finalName');
+  finalName.textContent = (s.dest && s.dest.name) || '';
+  fitText(finalName, 282, 29);
+
+  const nextName = document.getElementById('nextName'), nextBox = document.getElementById('nextBox');
+  if (s.bottom) {
+    nextName.textContent = s.bottom.name; fitText(nextName, 384, 38);
+    nextBox.style.visibility = 'visible'; document.getElementById('nextTab').style.visibility = 'visible';
+  } else { nextName.innerHTML = '&nbsp;'; nextBox.style.visibility = 'hidden'; document.getElementById('nextTab').style.visibility = 'hidden'; }
+
+  const items = s.upcoming_ext || [];
+  rowsEl.innerHTML = '';
+  const pts = [[10, 80]];                                   // výchozí bod stuhy (pod boxem příští zastávky)
+  items.forEach((r, k) => {
+    const x = ROW_X0 + k * ROW_DX, y = ROW_Y0 + k * ROW_DY;
+    const el = document.createElement('div');
+    el.className = 'row card';
+    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.height = ROW_H + 'px';
+    el.style.maxWidth = Math.max(140, 400 - k * 26) + 'px';
+    el.textContent = r.name;
+    rowsEl.appendChild(el);
+    pts.push([x + 10, y + ROW_H / 2]);
+  });
+  if (s.hidden_ext) {
+    const k = items.length, x = ROW_X0 + k * ROW_DX, y = ROW_Y0 + k * ROW_DY;
+    const el = document.createElement('div');
+    el.className = 'row card'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.height = ROW_H + 'px';
+    el.style.width = '48px'; el.style.justifyContent = 'center'; el.textContent = '…';
+    rowsEl.appendChild(el);
+    pts.push([x + 24, y + ROW_H / 2]);
+  }
+  pts.push([Math.min(pts[pts.length - 1][0] + 60, FINAL_X - 90), FINAL_Y]);
+  pts.push([FINAL_X - 10, FINAL_Y]);
+  drawRibbon(s.bottom ? pts : []);
 }
+
+function drawRibbon(pts) {
+  ribbon.innerHTML = '';
+  if (pts.length < 2) return;
+  ribbon.innerHTML = `<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4400"/><stop offset="1" stop-color="#ffc4a8"/>
+    </linearGradient></defs>`;
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const mx = (x0 + x1) / 2;
+    d += ` Q ${mx} ${y0}, ${x1} ${y1}`;
+  }
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'url(#rg)');
+  path.setAttribute('stroke-width', '15'); path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
+  ribbon.appendChild(path);
+  // šipka na konci stuhy, těsně před konečnou zastávkou
+  const [ex, ey] = pts[pts.length - 1], [px, py] = pts[pts.length - 2];
+  const ang = Math.atan2(ey - py, ex - px);
+  const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  const tip = [ex + 14 * Math.cos(ang), ey + 14 * Math.sin(ang)];
+  const back = [ex - 10 * Math.cos(ang), ey - 10 * Math.sin(ang)];
+  const n = [-Math.sin(ang), Math.cos(ang)];
+  const p1 = [back[0] + n[0] * 13, back[1] + n[1] * 13], p2 = [back[0] - n[0] * 13, back[1] - n[1] * 13];
+  tri.setAttribute('points', `${tip[0]},${tip[1]} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`);
+  tri.setAttribute('fill', '#ffc4a8');
+  ribbon.appendChild(tri);
+}
+
 let fails = 0;
-async function tick() {
-  try { const r = await fetch('/state', { cache: 'no-store' }); render(await r.json()); fails = 0; document.getElementById('off').style.display = 'none'; }
+async function poll() {
+  try { const r = await fetch('/state', { cache: 'no-store' }); const s = await r.json(); fails = 0; document.getElementById('off').style.display = 'none'; render(s); }
   catch (e) { if (++fails > 3) document.getElementById('off').style.display = 'block'; }
+  setTimeout(poll, 250);
 }
-tick(); setInterval(tick, 500);
+poll();
 </script>
 </body>
 </html>

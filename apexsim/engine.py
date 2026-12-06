@@ -806,6 +806,8 @@ class Engine:
                         k += 1
                     out["upcoming"] = [row(k) for k in rest[:3]]
                     out["hidden"] = len(rest) > 3
+                    out["upcoming_ext"] = [row(k) for k in rest[:6]]    # pro venkovní panel (víc zastávek v řadě)
+                    out["hidden_ext"] = len(rest) > 6
                 out["bottom_is_current"] = self.phase == "wait" and not self.cur_announced
             if self.stext:                                    # služební text přepíše linku a/nebo cíl na panelu
                 if self.stext.get("line"):
@@ -813,15 +815,10 @@ class Engine:
                 elif self.stext.get("kod"):
                     out["line"] = self.stext["kod"]               # bez linky – ukáže se zadaný kód (např. 910, 903…)
                 if self.stext.get("dest"):
-                    out.update(dest=dict(name=self.stext["dest"].upper()), bottom=None, upcoming=[], hidden=False)
-            try:                                              # venkovní LED panel: obrázek podle linky a cíle
-                from . import led
-                dn = (out.get("dest") or {}).get("name", "")
-                out["led"] = led.match(out["line"], dn) if out["line"] else -1
-                out["led_off"] = (self.phase == "idle" and not self.stext)
-                out["led_line"], out["led_dest"] = out["line"], dn
-            except Exception:
-                out["led"] = -1
+                    out.update(dest=dict(name=self.stext["dest"].upper()), bottom=None, upcoming=[], hidden=False,
+                               upcoming_ext=[], hidden_ext=False)
+            out.setdefault("upcoming_ext", [])
+            out.setdefault("hidden_ext", False)
             c = self.ann.current
             if c:
                 out["ann"] = dict(seq=c["seq"], file=c["file"], text=c["text"], kind=c["kind"], name=c["name"], dur=c["dur"])
