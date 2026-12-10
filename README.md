@@ -155,6 +155,10 @@ Menu → 2. strana → **Služební text**: zadejte **linku** a/nebo **kód cíl
 
 
 ## Venkovní panel
-- Výběr panelu otevře v prohlížeči: vnitřní informační panel, nebo venkovní panel (zelený, podle reálného APEXu). Přímé adresy: `/panel`, `/venkovni`.
+- Výběr panelu otevře v prohlížeči: oba vnitřní panely (šedý a zelený podle reálného APEXu). Přímé adresy: `/panel` (vnitřní panel 1, šedý), `/panel2` (vnitřní panel 2, zelený; `/venkovni` zůstává jako alias).
 - Venkovní panel je živě vykreslený (ne hotové obrázky) – ukazuje linku, příští zastávku, řadu dalších zastávek se šipkou k cíli a konečnou stanici podle aktuální jízdy. Panely se otevírají každý na samostatné kartě.
 - **F5** otevře v palubáku „Nastavení času simulace“ (hod, min, sek). Po **Ent** se čas přetočí na zadaný a aktivní služba se zařadí podle nového času.
+
+
+## Ovládání z telefonu / tabletu (F9, ⌘R na Macu)
+F9 zobrazí dva QR kódy: **APEX** (`/apex` – živý displej, dotyk i klávesnice se přenáší do simulátoru) a **Panely** (`/telefon` – APEX, vnitřní panel 1 a 2). Zařízení musí být ve stejné Wi-Fi. V rohu každé stránky je tlačítko ⛶ (celá obrazovka bez lišty prohlížeče; na iPhonu přes Sdílet → Přidat na plochu). Správa řidičů a zastávky na znamení zůstávají dostupné jen z tohoto počítače. Pokud se stránka z telefonu neotevře, povol program ve firewallu.

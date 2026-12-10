@@ -105,7 +105,10 @@ def main():
         h, m = ARGS.time.split(":")
         st = int(h) * 3600 + int(m) * 60
     eng = Engine(gt, ann, start_time=st, warp=ARGS.warp)
+    import collections
+    eng.remote_q = collections.deque()               # příkazy z telefonu/tabletu (zpracuje tato smyčka)
     srv, port = server.start(eng, ARGS.port)
+    lan = f"http://{server.lan_ip()}:{port}/"
     url = f"http://127.0.0.1:{port}/"
     if ARGS.service:
         print("Přihlášení (zkratka --service):", eng.force_login()[:2])
@@ -122,12 +125,13 @@ def main():
     print(f"GTFS: {gt.agency} · feed {gt.feed.get('feed_version')} · {gt.first} – {gt.last}")
     print(f"Panel: {url}   (hlášení: {len(ann.items)} souborů, zvuk v aplikaci: {ann.local})")
     from apexsim.users import CONF
+    print(f"Ovládání z telefonu/tabletu (F9, QR kódy): {lan}telefon")
     print(f"Hledání spojů a služeb (F4): {url}sluzby")
     print(f"Zastávky na znamení (jen správce, F8): {url}{eng.users.secret}/znameni")
     print(f"Trvalá data (řidiči, heslo, protokol) – přežijí výměnu verze: {CONF}")
     print(f"Správa řidičů (tajná adresa, F7): {url}{eng.users.secret}")
     print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 ladění · F2 panel · F3 nastavení simulace (čas, automatické přihlášení, ev. číslo)"
-          " · F4 hledání spojů · F5 přehled služeb (PDF) · F6 kódy služebních textů (PDF) · F7 správa řidičů · F8 zastávky na znamení · F11 celá obrazovka")
+          " · F4 hledání spojů · F5 přehled služeb (PDF) · F6 kódy služebních textů (PDF) · F7 správa řidičů · F8 zastávky na znamení · F9 QR kódy (ovládání z telefonu/tabletu) · F11 celá obrazovka")
     pygame.init()
     size = (1280, 720)
     screen = pygame.display.set_mode(size, pygame.RESIZABLE)
@@ -184,6 +188,41 @@ def main():
             r = b2; pygame.draw.rect(scr, (70, 74, 79), r, border_radius=10)
             tt = upd_font(18, True).render("Zavřít", True, (232, 232, 232)); scr.blit(tt, tt.get_rect(center=(r[0] + r[2] // 2, r[1] + r[3] // 2)))
 
+    qr_on = [False]
+    qr_cache = {}
+
+    def qr_matrix(u):
+        if u not in qr_cache:
+            import segno
+            qr_cache[u] = [list(r) for r in segno.make(u, error="m", micro=False).matrix]
+        return qr_cache[u]
+
+    def qr_draw(scr):
+        sw, sh = scr.get_size()
+        if scaled is not None:
+            scr.fill((0, 0, 0)); scr.blit(scaled, view[:2])
+        shade = pygame.Surface((sw, sh), pygame.SRCALPHA); shade.fill((0, 0, 0, 215)); scr.blit(shade, (0, 0))
+        items = [("APEX", "ovládání a displej", lan + "apex"), ("PANELY", "vnitřní panel 1 a 2", lan + "telefon")]
+        ft = upd_font(max(14, min(26, sh // 26))); fs_ = upd_font(max(11, min(17, sh // 40)))
+        side = min(sw // 2 - 40, sh - 190)
+        title = ft.render("Naskenuj mobilem nebo tabletem (stejná Wi-Fi jako tento počítač)  ·  F9 / Esc zavře", True, (255, 200, 80))
+        scr.blit(title, ((sw - title.get_width()) // 2, 14))
+        cell = max(2, side // (max(len(qr_matrix(u)) for _, _, u in items) + 4))
+        for i_, (nm, sub, u) in enumerate(items):
+            m = qr_matrix(u); n = len(m) + 4
+            qs = cell * n
+            cx = sw // 4 + i_ * (sw // 2)
+            x0, y0 = cx - qs // 2, 60 + ft.get_height() + 6
+            pygame.draw.rect(scr, (255, 255, 255), (x0, y0, qs, qs))
+            for r_, row in enumerate(m):
+                for c_, v_ in enumerate(row):
+                    if v_:
+                        pygame.draw.rect(scr, (0, 0, 0), (x0 + (c_ + 2) * cell, y0 + (r_ + 2) * cell, cell, cell))
+            t1 = ft.render(nm, True, (255, 255, 255)); scr.blit(t1, (cx - t1.get_width() // 2, y0 - t1.get_height() - 4))
+            t2 = fs_.render(sub, True, (190, 200, 210)); scr.blit(t2, (cx - t2.get_width() // 2, y0 + qs + 8))
+            t3 = fs_.render(u, True, (120, 200, 255)); scr.blit(t3, (cx - t3.get_width() // 2, y0 + qs + 10 + t2.get_height()))
+        pygame.display.flip()
+
     def dbg_draw(scr):
         sw, sh = scr.get_size()
         if scaled is not None:
@@ -237,7 +276,21 @@ def main():
     last = time.time()
     shot_done = False
     while running:
+        while eng.remote_q:
+            try:
+                c = eng.remote_q.popleft()
+                if c[0] == "click":
+                    eng.apex.click(c[1], c[2])
+                else:
+                    eng.apex.key(c[1])
+                eng.play_click()
+            except Exception as ex:
+                dbg(f"vzdálené ovládání: {ex!r}")
         for ev in pygame.event.get():
+            if qr_on[0] and ev.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                if ev.type == pygame.MOUSEBUTTONDOWN or ev.key in (pygame.K_F9, pygame.K_ESCAPE, pygame.K_RETURN) or (ev.mod & pygame.KMOD_META and ev.key == pygame.K_r):
+                    qr_on[0] = False; scaled = None
+                continue
             if upd["state"] in ("ask", "error") and ev.type in (pygame.MOUSEBUTTONDOWN, pygame.KEYDOWN):
                 _, b1, b2 = upd_rects(*screen.get_size())
                 inr = lambda r: ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and r[0] <= ev.pos[0] < r[0] + r[2] and r[1] <= ev.pos[1] < r[1] + r[3]
@@ -272,7 +325,7 @@ def main():
                     continue
                 if ev.mod & pygame.KMOD_META:       # macOS: zkratky s ⌘ (F-klávesy na MacBooku vyžadují fn)
                     k = {pygame.K_p: pygame.K_F2, pygame.K_t: pygame.K_F3, pygame.K_s: pygame.K_F4, pygame.K_d: pygame.K_F5,
-                         pygame.K_x: pygame.K_F6, pygame.K_a: pygame.K_F7, pygame.K_z: pygame.K_F8,
+                         pygame.K_x: pygame.K_F6, pygame.K_a: pygame.K_F7, pygame.K_z: pygame.K_F8, pygame.K_r: pygame.K_F9,
                          pygame.K_f: pygame.K_F11, pygame.K_q: None}.get(k, k)
                     if k is None:
                         running = False
@@ -317,6 +370,8 @@ def main():
                     webbrowser.open(url + eng.users.secret)
                 elif k == pygame.K_F8:
                     webbrowser.open(url + eng.users.secret + "/znameni")
+                elif k == pygame.K_F9:
+                    qr_on[0] = True
                 elif k == pygame.K_F11:
                     try:
                         if not full[0]:
@@ -357,6 +412,8 @@ def main():
         if upd["state"] in ("ask", "busy", "error"):
             upd_draw(screen)
             pygame.display.flip()
+        if qr_on[0]:
+            qr_draw(screen)
         if dbg_on[0]:
             dbg_draw(screen)
         if upd["state"] == "restart":

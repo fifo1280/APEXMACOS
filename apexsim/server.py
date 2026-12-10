@@ -1,5 +1,6 @@
-"""Lokální HTTP server: panel (HTML), stav (JSON), hlášení (mp3). Pouze 127.0.0.1."""
-import os, json, threading, mimetypes, urllib.parse
+"""HTTP server: panely (HTML), stav (JSON), hlášení (mp3), vzdálené ovládání APEXu z telefonu/tabletu (v místní síti).
+Správa řidičů a zastávky na znamení (tajné adresy) jsou dostupné jen z tohoto počítače."""
+import os, io, json, socket, threading, mimetypes, urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -7,10 +8,56 @@ WEB = os.path.join(HERE, "web")
 AUDIO = os.path.join(HERE, "data", "audio")
 
 
+def lan_ip():
+    """Adresa tohoto počítače v místní síti (pro QR kódy)."""
+    try:
+        so = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        so.connect(("10.255.255.255", 1))
+        ip = so.getsockname()[0]
+        so.close()
+        if ip and not ip.startswith("127."):
+            return ip
+    except Exception:
+        pass
+    try:
+        return socket.gethostbyname(socket.gethostname())
+    except Exception:
+        return "127.0.0.1"
+
+
 def make_handler(engine):
     from .finder import Finder
     finder = Finder(engine.g)
+    frame = {"key": None, "jpg": b""}
+
+    def remote(cmd):
+        q = getattr(engine, "remote_q", None)
+        if q is not None:
+            q.append(cmd)                 # zpracuje hlavní smyčka aplikace
+        elif cmd[0] == "click":
+            engine.apex.click(cmd[1], cmd[2])
+        else:
+            engine.apex.key(cmd[1])
+
+    def apex_jpeg():
+        img = engine.apex.last_img
+        if img is None:
+            engine.apex.render()
+            img = engine.apex.last_img
+        if frame["key"] is not id(img):
+            from PIL import Image
+            im = Image.fromarray(img).convert("RGB")
+            if im.width > 1000:
+                im = im.resize((1000, int(im.height * 1000 / im.width)))
+            b = io.BytesIO()
+            im.save(b, "JPEG", quality=88)
+            frame["jpg"], frame["key"] = b.getvalue(), id(img)
+        return frame["jpg"]
+
     class H(BaseHTTPRequestHandler):
+        def _local(self):
+            return self.client_address[0] in ("127.0.0.1", "::1", "::ffff:127.0.0.1")
+
         def log_message(self, *a):
             pass
 
@@ -47,7 +94,21 @@ def make_handler(engine):
                 body = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
             except Exception:
                 return self._json(dict(ok=False, msg="Neplatná data"), 400)
+            if path == "/apex/click":
+                try:
+                    remote(("click", float(body.get("x")), float(body.get("y"))))
+                    return self._json(dict(ok=True))
+                except Exception:
+                    return self._json(dict(ok=False), 400)
+            if path == "/apex/key":
+                k = str(body.get("k", ""))
+                if k in ("enter", "back", "left", "right", "up", "down", "esc") or (len(k) == 1 and k.isdigit()):
+                    remote(("key", k))
+                    return self._json(dict(ok=True))
+                return self._json(dict(ok=False), 400)
             U = engine.users
+            if not self._local():
+                return self._json(dict(ok=False, msg="neznámé"), 404)
             if not path.startswith("/" + U.secret + "/"):
                 return self._json(dict(ok=False, msg="neznámé"), 404)
             path = path[len(U.secret) + 1:]
@@ -74,6 +135,16 @@ def make_handler(engine):
             if path in ("/", "/panel", "/panel.html"):
                 return self._file(WEB, "panel.html")
             pre = "/" + engine.users.secret
+            if path.startswith(pre) and not self._local():
+                return self._send(404, b"not found", "text/plain")
+            if path in ("/apex", "/apex.html"):
+                return self._file(WEB, "apex.html")
+            if path in ("/telefon", "/telefon.html"):
+                return self._file(WEB, "telefon.html")
+            if path == "/apex/frame.jpg":
+                return self._send(200, apex_jpeg(), "image/jpeg")
+            if path == "/fs.js":
+                return self._file(WEB, "fs.js")
             if path == pre:                              # skrytá správa řidičů (adresa je náhodná)
                 return self._file(WEB, "admin.html")
             if path == pre + "/api/state":
@@ -114,8 +185,8 @@ def make_handler(engine):
                 return self._send(200, json.dumps(engine.panel_state(), ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
             if path in ("/panely", "/panely.html"):
                 return self._file(WEB, "panely.html")
-            if path in ("/venkovni", "/venkovni.html"):
-                return self._file(WEB, "venkovni.html")
+            if path in ("/panel2", "/panel2.html", "/venkovni", "/venkovni.html"):
+                return self._file(WEB, "panel2.html")
             if path.startswith("/audio/"):
                 return self._file(AUDIO, path[7:])
             if path.startswith("/fonts/"):
@@ -143,7 +214,7 @@ def start(engine, port=8017):
     last = None
     for p in range(port, port + 20):
         try:
-            srv = ThreadingHTTPServer(("127.0.0.1", p), make_handler(engine))
+            srv = ThreadingHTTPServer(("0.0.0.0", p), make_handler(engine))
             threading.Thread(target=srv.serve_forever, daemon=True).start()
             return srv, p
         except OSError as ex:

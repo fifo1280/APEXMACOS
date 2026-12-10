@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>APEX</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#v{position:absolute;display:block;touch-action:none;image-rendering:auto}
+#off{position:fixed;left:0;right:0;top:0;padding:6px;background:#a00;color:#fff;font:14px sans-serif;text-align:center;display:none;z-index:5}
+</style></head><body>
+<img id="v" alt="APEX" draggable="false">
+<div id="off">Spojení s počítačem se přerušilo…</div>
+<script src="/fs.js"></script>
+<script>
+var v = document.getElementById('v'), off = document.getElementById('off'), W = 800, H = 450, fails = 0;
+function fit() {
+  var f = Math.min(innerWidth / W, innerHeight / H), w = W * f, h = H * f;
+  v.style.width = w + 'px'; v.style.height = h + 'px';
+  v.style.left = (innerWidth - w) / 2 + 'px'; v.style.top = (innerHeight - h) / 2 + 'px';
+}
+addEventListener('resize', fit); fit();
+function next() { v.src = '/apex/frame.jpg?t=' + Date.now(); }
+v.onload = function () { fails = 0; off.style.display = 'none'; W = v.naturalWidth || W; H = v.naturalHeight || H; fit(); setTimeout(next, 120); };
+v.onerror = function () { if (++fails > 3) off.style.display = 'block'; setTimeout(next, 800); };
+next();
+function post(u, o) { fetch(u, { method: 'POST', body: JSON.stringify(o) }).catch(function () {}); }
+v.addEventListener('pointerdown', function (e) {
+  e.preventDefault();
+  var r = v.getBoundingClientRect();
+  post('/apex/click', { x: (e.clientX - r.left) * 800 / r.width, y: (e.clientY - r.top) * 450 / r.height });
+});
+var km = { Enter: 'enter', NumpadEnter: 'enter', Backspace: 'back', Delete: 'back', ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Escape: 'esc' };
+addEventListener('keydown', function (e) {
+  var k = km[e.key] || (/^[0-9]$/.test(e.key) ? e.key : null);
+  if (k) { e.preventDefault(); post('/apex/key', { k: k }); }
+});
+addEventListener('contextmenu', function (e) { e.preventDefault(); });
+</script></body></html>
