@@ -13,3 +13,4 @@ jobs:
         with:
           name: APEX-Intel
           path: dist/APEX-Intel.zip
+          retention-days: 3
