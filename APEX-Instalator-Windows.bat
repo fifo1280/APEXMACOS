@@ -172,7 +172,7 @@ function Install {
   }
   Step 65 'Instaluji knihovny – chvíli to potrvá…' 2
   Run $vp '-m pip install --quiet --disable-pip-version-check --upgrade pip' | Out-Null
-  if ((Run $vp '-m pip install --quiet --disable-pip-version-check pygame numpy Pillow reportlab certifi') -ne 0) { throw 'Instalace knihoven selhala. Zkontrolujte připojení k internetu.' }
+  if ((Run $vp '-m pip install --quiet --disable-pip-version-check pygame numpy Pillow reportlab segno certifi') -ne 0) { throw 'Instalace knihoven selhala. Zkontrolujte připojení k internetu.' }
 
   Step 92 'Vytvářím ikonu na ploše…' 3
   $w = New-Object -ComObject WScript.Shell

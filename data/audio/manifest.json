@@ -3442,5 +3442,33 @@
   "key": "vozovna",
   "file": "cur_vozovna.mp3",
   "orig": "Vozovna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Garáže ČSAD",
+  "key": "garaze csad",
+  "file": "cur_garaze_csad.mp3",
+  "orig": "Garáže ČSAD"
+ },
+ {
+  "kind": "PZ",
+  "name": "Garáže ČSAD",
+  "key": "garaze csad",
+  "file": "pz_garaze_csad.mp3",
+  "orig": "PZ Garáže ČSAD"
+ },
+ {
+  "kind": "KZ",
+  "name": "ZŠ Jabloňová",
+  "key": "zs jablonova",
+  "file": "kz_zs_jablonova.mp3",
+  "orig": "KZ ZŠ Jabloňová"
+ },
+ {
+  "kind": "PZK",
+  "name": "ZŠ Jabloňová",
+  "key": "zs jablonova",
+  "file": "pzk_zs_jablonova.mp3",
+  "orig": "PZK ZŠ Jabloňová"
  }
 ]

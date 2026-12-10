@@ -54,7 +54,7 @@ xattr -cr "$DEST" 2>/dev/null
 note "Krok 3/4: instaluji knihovny"
 [ -x "$DEST/.venv/bin/python" ] || "$PYFW" -m venv "$DEST/.venv" || fail "Vytvoření prostředí selhalo."
 "$DEST/.venv/bin/pip" install --quiet --upgrade pip
-"$DEST/.venv/bin/pip" install --quiet pygame numpy Pillow reportlab certifi || fail "Instalace knihoven selhala (zkontrolujte připojení k internetu)."
+"$DEST/.venv/bin/pip" install --quiet pygame numpy Pillow reportlab segno certifi || fail "Instalace knihoven selhala (zkontrolujte připojení k internetu)."
 
 # 4) aplikace
 note "Krok 4/4: vytvářím aplikaci"

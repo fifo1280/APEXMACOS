@@ -191,13 +191,39 @@ def main():
     qr_on = [False]
     qr_cache = {}
 
+    qr_state = {"err": None, "busy": False}
+
     def qr_matrix(u):
         if u not in qr_cache:
-            import segno
+            try:
+                import segno
+            except ImportError:
+                if not qr_state["busy"] and not qr_state["err"]:
+                    qr_state["busy"] = True
+
+                    def _inst():
+                        try:
+                            import subprocess, importlib
+                            r = subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "segno"],
+                                               capture_output=True, text=True, timeout=300)
+                            importlib.invalidate_caches()
+                            import segno  # noqa
+                        except Exception as ex:
+                            qr_state["err"] = f"chybí knihovna segno (pip install segno): {ex}"
+                        qr_state["busy"] = False
+                    threading.Thread(target=_inst, daemon=True).start()
+                return None
             qr_cache[u] = [list(r) for r in segno.make(u, error="m", micro=False).matrix]
         return qr_cache[u]
 
     def qr_draw(scr):
+        try:
+            _qr_draw(scr)
+        except Exception as ex:
+            qr_on[0] = False
+            dbg(f"QR: CHYBA {type(ex).__name__}: {ex}")
+
+    def _qr_draw(scr):
         sw, sh = scr.get_size()
         if scaled is not None:
             scr.fill((0, 0, 0)); scr.blit(scaled, view[:2])
@@ -207,7 +233,15 @@ def main():
         side = min(sw // 2 - 40, sh - 190)
         title = ft.render("Naskenuj mobilem nebo tabletem (stejná Wi-Fi jako tento počítač)  ·  F9 / Esc zavře", True, (255, 200, 80))
         scr.blit(title, ((sw - title.get_width()) // 2, 14))
-        cell = max(2, side // (max(len(qr_matrix(u)) for _, _, u in items) + 4))
+        mats = [qr_matrix(u) for _, _, u in items]
+        if not all(mats):
+            msg = qr_state["err"] or ("Instaluji knihovnu segno…" if qr_state["busy"] else "Čekám…")
+            t = ft.render(msg, True, (255, 120, 120) if qr_state["err"] else (255, 200, 80)); scr.blit(t, ((sw - t.get_width()) // 2, sh // 2 - 30))
+            for k_, (_, _, u) in enumerate(items):
+                t = fs_.render(u, True, (120, 200, 255)); scr.blit(t, ((sw - t.get_width()) // 2, sh // 2 + 10 + k_ * 24))
+            pygame.display.flip()
+            return
+        cell = max(2, side // (max(len(m_) for m_ in mats) + 4))
         for i_, (nm, sub, u) in enumerate(items):
             m = qr_matrix(u); n = len(m) + 4
             qs = cell * n
