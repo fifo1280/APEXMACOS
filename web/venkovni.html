@@ -7,178 +7,162 @@
 <style>
   @font-face { font-family:"LMSans"; src:url("/fonts/lmsans10-regular.otf"); font-weight:400; }
   @font-face { font-family:"LMSans"; src:url("/fonts/lmsans10-bold.otf"); font-weight:700; }
-  @font-face { font-family:"LMSans"; src:url("/fonts/lmsans10-oblique.otf"); font-weight:400; font-style:italic; }
-  @font-face { font-family:"LMRoman"; src:url("/fonts/lmroman10-regular.otf"); font-weight:400; }
-  @font-face { font-family:"LMRoman"; src:url("/fonts/lmroman10-bold.otf"); font-weight:700; }
-  :root { --green:#006400; --ink:#111; --red:#ff3300; }
+  :root { --green:#006400; --white:#fdfffc; --grey:#979996; --black:#000100; }
   html,body { margin:0; height:100%; background:#000; overflow:hidden; }
   body { display:flex; align-items:center; justify-content:center; }
   #panel { position:relative; width:min(100vw, 353.4vh); aspect-ratio:1000/283; overflow:hidden; background:var(--green); }
   #stage { position:absolute; left:0; top:0; width:1000px; height:283px; transform-origin:0 0; background:var(--green);
-           font-family:"LMSans","Liberation Sans",Helvetica,Arial,sans-serif; user-select:none; }
-  #stage div, #stage img, #stage svg { position:absolute; box-sizing:border-box; }
+           font-family:"LMSans","Liberation Sans",Arial,sans-serif; user-select:none; }
+  #stage > *, #rowsBox > div { position:absolute; box-sizing:border-box; }
+  svg text { font-family:"LMSans","Liberation Sans",Arial,sans-serif; }
 
-  .tab { height:22px; background:#d2d2d2; border:1px solid #808080; border-bottom:none; border-radius:7px 7px 0 0;
-         padding:3px 10px 0; font:400 12px/1 "LMSans",Arial,sans-serif; color:#161616; white-space:nowrap; }
-  .tab i { font:400 12px/1 "LMSans",Arial,sans-serif; font-style:normal; color:#161616; margin-left:4px; }
+  /* zkosený (bevel) rámeček jako na reálném panelu: světle šedá nahoře a vlevo, černá dole a vpravo */
+  .bev { background:var(--white); border-style:solid; border-color:var(--grey) var(--black) var(--black) var(--grey);
+         --c:3px; clip-path:polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)),
+                                    calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+  .tab { background:var(--white); border:solid var(--grey); border-width:5px 5px 0 5px; }
 
-  .card { background:#fff; border:2px solid #141414; border-radius:0 14px 14px 14px; box-shadow:5px 6px 0 0 #8e8e8e; }
-  .card.rt { border-radius:14px 14px 14px 14px; }
+  #nextBox { left:1px; top:22px; width:438px; height:55px; border-width:6px 6px 5px 5px; --c:6px; }
+  #nextTab { left:21px; top:1px; width:194px; height:26px; clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 4px); }
+  #nextLine { left:26px; top:27px; width:184px; height:1px; background:var(--grey); }
 
-  #nextTab { left:4px; top:0; width:224px; }
-  #nextBox { left:0; top:22px; width:432px; height:56px; display:flex; align-items:center; padding-left:28px; }
-  #nextBox b { font:700 40px/1 "LMSans",Arial,sans-serif; color:var(--red); white-space:nowrap; }
+  #numBox { left:458px; top:0; width:190px; height:156px; background:var(--white); border-radius:10px; }
+  #dateBox { left:458px; top:169px; width:190px; height:27px; background:var(--white); border-radius:9px; }
 
-  #rows { left:0; top:0; width:1000px; height:283px; }
-  .row { height:27px; display:flex; align-items:center; padding:0 14px; border-radius:0 9px 9px 9px;
-         font:400 18px "LMSans",Arial,sans-serif; color:#161616; white-space:nowrap; }
+  #photo { left:652px; top:0; width:348px; height:196px; overflow:hidden; background:#2a4a8a; }
+  #photo .ly { position:absolute; left:0; top:0; width:348px; height:196px; transition:opacity .8s ease; background-size:100% 100%; }
+  #phLogo { background-image:url(/img/panel_foto.jpg); }
+  #phAd { background-image:url(/img/panel_ad.jpg); opacity:0; }
+  #bigMark { position:absolute; left:75px; top:9px; width:174px; height:125px; background:#fff;
+             -webkit-mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; }
+  #photo.ad #phAd { opacity:1; } #photo.ad #phLogo { opacity:0; }
 
-  #ribbon { left:0; top:0; width:1000px; height:283px; pointer-events:none; }
+  #finalBox { left:682px; top:235px; width:317px; height:47px; border-width:5px; --c:5px; }
+  #finalTab { left:703px; top:213px; width:204px; height:26px; clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 4px); }
 
-  #numBox { left:440px; top:22px; width:212px; height:172px; display:flex; align-items:center; justify-content:center; }
-  #numBox b { font:400 150px/1 "LMRoman","Times New Roman",serif; color:#0c0c0c; }
-  #dateBox { left:440px; top:200px; width:212px; height:40px; display:flex; align-items:center; justify-content:center; }
-  #dateBox b { font:400 21px "LMSans",Arial,sans-serif; color:#0c0c0c; font-variant-numeric:tabular-nums; }
-
-  #photo { left:656px; top:0; width:344px; height:196px; background-size:cover; background-position:center;
-           background-image:url(/img/panel_jested.jpg); border-left:2px solid #004d00; }
-
-  #finalTab { left:700px; top:208px; width:296px; }
-  #finalBox { left:694px; top:230px; width:306px; height:48px; display:flex; align-items:center; justify-content:center; }
-  #finalBox b { font:700 30px "LMSans",Arial,sans-serif; color:#0c0c0c; white-space:nowrap; }
-
-  #logo { left:8px; top:218px; width:64px; height:60px; }
-  #logo .mark { position:absolute; left:0; top:0; width:100%; height:44px;
-                background:linear-gradient(to bottom, #f4f4f4 0%, #c9c9c9 35%, #4a4a4a 80%, #2b2b2b 100%);
-                -webkit-mask-image:url(/img/dpml_mark.png); mask-image:url(/img/dpml_mark.png);
-                -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-                -webkit-mask-position:center; mask-position:center; }
-  #logo span { position:absolute; left:0; top:44px; width:100%; text-align:center; font:700 13px/1 Arial,sans-serif;
-               color:#eee; letter-spacing:1px; }
-
+  #miniMark { left:10px; top:229px; width:42px; height:33px;
+              background:linear-gradient(to bottom,#fdfffc 0%,#c2c4bf 25%,#a0a29f 34%,#2a2c2b 81%,#080a07 100%);
+              -webkit-mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; }
+  #art, #txt { left:0; top:0; width:1000px; height:283px; pointer-events:none; overflow:visible; }
   #off { position:fixed; left:8px; top:8px; color:#f66; font:14px sans-serif; display:none; z-index:9; }
 </style>
 </head>
 <body>
 <div id="panel"><div id="stage">
-  <div id="nextTab" class="tab">PŘÍŠTÍ ZASTÁVKA <i>/ Next stop</i></div>
-  <svg id="ribbon"></svg>
-  <div id="nextBox" class="card"><b id="nextName">&nbsp;</b></div>
-  <div id="rows"></div>
-  <div id="numBox" class="card rt"><b id="lineNo">–</b></div>
-  <div id="dateBox" class="card rt"><b id="dateTxt">--.--.---- - --:--</b></div>
-  <div id="photo"></div>
-  <div id="finalTab" class="tab">KONEČNÁ STANICE <i>/ Final stop</i></div>
-  <div id="finalBox" class="card rt"><b id="finalName">&nbsp;</b></div>
-  <div id="logo">
-    <div class="mark"></div>
-    <span>DPML</span>
-  </div>
+  <svg id="art" viewBox="0 0 1000 283">
+    <defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="30.41" y1="8.49" x2="657.71" y2="183.69"><stop offset="0.0000" stop-color="rgb(254,46,0)"/><stop offset="0.0793" stop-color="rgb(254,55,0)"/><stop offset="0.1187" stop-color="rgb(255,57,15)"/><stop offset="0.1578" stop-color="rgb(255,66,15)"/><stop offset="0.2031" stop-color="rgb(254,68,27)"/><stop offset="0.2541" stop-color="rgb(254,77,33)"/><stop offset="0.3121" stop-color="rgb(254,80,39)"/><stop offset="0.3809" stop-color="rgb(254,94,57)"/><stop offset="0.4705" stop-color="rgb(254,106,71)"/><stop offset="0.5897" stop-color="rgb(254,122,93)"/><stop offset="0.7565" stop-color="rgb(254,140,115)"/><stop offset="1.0000" stop-color="rgb(251,172,153)"/></linearGradient></defs>
+    <g id="swoosh">
+      <polygon points="11,78 11,81 13,84 14,90 17,95 17,97 28,116 45,137 71,162 75,164 77,167 90,176 99,184 102,185 117,196 130,203 133,206 142,210 148,214 152,215 159,220 161,220 166,223 168,223 188,232 197,235 200,235 204,237 207,237 220,241 229,242 232,244 237,244 238,245 242,245 248,247 260,248 261,249 273,250 274,251 298,253 299,254 307,254 308,255 317,255 323,257 361,259 362,260 377,260 378,261 395,261 396,262 443,263 444,264 480,264 481,265 562,265 563,266 623,266 624,265 632,265 633,266 636,265 638,267 638,273 640,273 652,268 673,261 676,261 665,258 662,256 650,252 644,251 638,248 638,255 637,256 573,256 572,255 541,255 540,254 498,253 497,252 467,251 466,250 454,250 453,249 442,249 441,248 409,246 408,245 400,245 394,243 371,241 370,240 364,240 363,239 357,239 356,238 333,235 327,233 322,233 319,231 310,230 305,228 296,227 295,226 276,222 235,207 233,205 225,201 223,201 213,195 209,194 208,192 191,183 176,172 173,171 164,163 161,162 141,145 113,116 105,106 100,97 98,96 91,82 90,78" fill="url(#rg)"/>
+      <polygon points="639,248 677,261 639,274" fill="rgb(255,187,172)"/>
+      <rect x="638" y="253" width="3" height="16" fill="rgb(255,187,172)"/>
+      <g id="dashGaps" fill="#006400" style="display:none">
+        <rect x="604" y="250" width="6" height="22"/><rect x="614" y="250" width="6" height="22"/><rect x="624" y="250" width="6" height="22"/>
+      </g>
+    </g>
+  </svg>
+  <div id="rowsBox" style="left:0;top:0;width:1000px;height:283px"></div>
+  <div id="nextBox" class="bev"></div>
+  <div id="nextTab" class="tab"></div><div id="nextLine"></div>
+  <div id="numBox"></div><div id="dateBox"></div>
+  <div id="photo"><div id="phLogo" class="ly"><div id="bigMark"></div></div><div id="phAd" class="ly"></div></div>
+  <div id="finalBox" class="bev"></div>
+  <div id="finalTab" class="tab"></div>
+  <div id="miniMark"></div>
+  <svg id="txt" viewBox="0 0 1000 283"><text x="105" y="279.4" font-size="10" textLength="73" lengthAdjust="spacingAndGlyphs" fill="rgb(6,90,2)">VIS-01 / DPML:1402.00</text></svg>
 </div></div>
 <div id="off">Simulátor neodpovídá…</div>
 <script>
+const SLOTS = [{"x0": 13, "x1": 229, "y0": 86, "y1": 115, "size": 20.23, "base": 106.1}, {"x0": 34, "x1": 237, "y0": 126, "y1": 148, "size": 17.7, "base": 141.6}, {"x0": 63, "x1": 245, "y0": 159, "y1": 181, "size": 16.98, "base": 173.8}, {"x0": 102, "x1": 258, "y0": 190, "y1": 209, "size": 14.63, "base": 203.0}, {"x0": 154, "x1": 310, "y0": 218, "y1": 237, "size": 14.78, "base": 231.7}, {"x0": 247, "x1": 404, "y0": 247, "y1": 266, "size": 15.44, "base": 260.8}, {"x0": 430, "x1": 586, "y0": 252, "y1": 271, "size": 15.29, "base": 265.8}];
+const T = {"tab_next": {"size": 12.42, "sx": 0.955, "baseline": 19.9, "cx": 118.0, "bold": false, "text": "PŘÍŠTÍ ZASTÁVKA / Next stop", "ink": [38, 198, 10, 23]}, "next_name": {"size": 30.07, "sx": 0.955, "baseline": 58.3, "cx": 220.5, "bold": true, "text": "DOBIÁŠOVA", "ink": [132, 309, 33, 59]}, "r1": {"size": 20.23, "sx": 0.955, "baseline": 106.1, "cx": 121.5, "bold": false, "text": "Horní Kopečná", "ink": [62, 181, 93, 110]}, "r2": {"size": 17.7, "sx": 0.955, "baseline": 141.6, "cx": 135.5, "bold": false, "text": "U Močálu", "ink": [102, 169, 130, 142]}, "r3": {"size": 16.98, "sx": 0.955, "baseline": 173.8, "cx": 153.5, "bold": false, "text": "Košická", "ink": [128, 179, 163, 174]}, "r4": {"size": 14.63, "sx": 0.955, "baseline": 203.0, "cx": 179.0, "bold": false, "text": "Fügnerova", "ink": [149, 209, 194, 206]}, "r5": {"size": 14.78, "sx": 0.955, "baseline": 231.7, "cx": 231.0, "bold": false, "text": "Šaldovo nám.", "ink": [191, 271, 220, 232]}, "r6": {"size": 15.44, "sx": 0.955, "baseline": 260.8, "cx": 325.5, "bold": false, "text": "Nám.Dr.E.Beneše", "ink": [272, 379, 251, 261]}, "r7": {"size": 15.29, "sx": 0.955, "baseline": 265.8, "cx": 508.0, "bold": false, "text": "Malé náměstí", "ink": [468, 548, 256, 266]}, "num": {"size": 155.24, "sx": 0.75, "baseline": 131.0, "cx": 555.5, "bold": true, "text": "12", "ink": [492, 619, 21, 131]}, "date": {"size": 18.33, "sx": 0.955, "baseline": 188.6, "cx": 553.5, "bold": false, "text": "27.3.2012 - 9:15", "ink": [495, 612, 177, 189]}, "tab_final": {"size": 9.78, "sx": 0.955, "baseline": 227.6, "cx": 805.0, "bold": false, "text": "KONEČNÁ STANICE / Final stop", "ink": [720, 890, 223, 230]}, "final_name": {"size": 21.31, "sx": 0.955, "baseline": 264.5, "cx": 841.5, "bold": true, "text": "PAVLOVICE LETNÁ", "ink": [743, 940, 247, 265]}};
+const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage'), panel = document.getElementById('panel');
-const rowsEl = document.getElementById('rows'), ribbon = document.getElementById('ribbon');
 function fit() { stage.style.transform = `scale(${panel.clientWidth / 1000})`; }
 addEventListener('resize', fit); fit();
 
-const ROW_X0 = 6, ROW_Y0 = 82, ROW_DX = 27, ROW_DY = 28, ROW_H = 27;
-const FINAL_X = 694, FINAL_Y = 254;
+const $ = id => document.getElementById(id);
+const txt = $('txt');
+function put(id, text, o) {            // text zarovnaný na střed (cx) a účaří (base), s vodorovným zúžením sx
+  let el = $('t_' + id);
+  if (!el) { el = document.createElementNS(NS, 'text'); el.id = 't_' + id; el.setAttribute('text-anchor', 'middle'); txt.appendChild(el); }
+  el.textContent = text;
+  el.setAttribute('font-size', o.size);
+  el.setAttribute('font-weight', o.bold ? 700 : 400);
+  el.setAttribute('fill', o.fill || '#000');
+  el.setAttribute('stroke', o.fill || '#000'); el.setAttribute('stroke-linejoin', 'round');
+  el.setAttribute('stroke-width', (o.stroke != null ? o.stroke : (o.bold ? 0.035 : 0.03)) * o.size);
+  let sx = o.sx || 0.975;
+  el.setAttribute('transform', `translate(${o.cx},${o.base}) scale(${sx},1)`);
+  if (o.maxW) {                          // dlouhé texty: nejdřív zúžit, potom zmenšit
+    const w = el.getBBox().width * sx;
+    if (w > o.maxW) { sx = Math.max(o.minSx || 0.6, sx * o.maxW / w); el.setAttribute('transform', `translate(${o.cx},${o.base}) scale(${sx},1)`);
+      const w2 = el.getBBox().width * sx;
+      if (w2 > o.maxW) { const k = o.maxW / w2; el.setAttribute('font-size', o.size * k); el.setAttribute('transform', `translate(${o.cx},${o.base}) scale(${sx},1)`); } }
+  }
+  el.style.display = '';
+}
+function hide(id) { const e = $('t_' + id); if (e) e.style.display = 'none'; }
 
-function fitText(el, maxW, maxPx) {
-  let sz = maxPx;
-  el.style.fontSize = sz + 'px';
-  while (sz > 14 && el.scrollWidth > maxW) { sz -= 2; el.style.fontSize = sz + 'px'; }
+const rowEls = [];
+for (let i = 0; i < SLOTS.length; i++) {
+  const S = SLOTS[i], d = document.createElement('div');
+  d.className = 'bev';
+  const R = (i === 1 ? 3 : 2);
+  d.style.cssText = `left:${S.x0 - 3}px;top:${S.y0 - 3}px;width:${S.x1 - S.x0 + 1 + 3 + R}px;height:${S.y1 - S.y0 + 1 + 6}px;` +
+                    `border-width:3px ${R}px 3px 3px;--c:3px;display:none`;
+  $('rowsBox').appendChild(d); rowEls.push(d);
 }
 
 function render(s) {
-  document.getElementById('lineNo').textContent = s.line || '–';
-  const [hh, mm] = (s.clock || '--:--').split(':');
-  let dtxt = '--.--.---- - --:--';
-  if (s.date) { const [y, mo, d] = s.date.split('-'); dtxt = `${+d}.${+mo}.${y} - ${+hh}:${mm}`; }
-  document.getElementById('dateTxt').textContent = dtxt;
-  const finalName = document.getElementById('finalName');
-  finalName.textContent = (s.dest && s.dest.name) || '';
-  fitText(finalName, 282, 29);
-
-  const nextName = document.getElementById('nextName'), nextBox = document.getElementById('nextBox');
-  if (s.bottom) {
-    nextName.textContent = s.bottom.name; fitText(nextName, 384, 38);
-    nextBox.style.visibility = 'visible'; document.getElementById('nextTab').style.visibility = 'visible';
-  } else { nextName.innerHTML = '&nbsp;'; nextBox.style.visibility = 'hidden'; document.getElementById('nextTab').style.visibility = 'hidden'; }
-
-  const items = s.upcoming_ext || [];
-  rowsEl.innerHTML = '';
-  const pts = [[16, 64]];                                   // výchozí bod stuhy (pod boxem příští zastávky)
-  items.forEach((r, k) => {
-    const x = ROW_X0 + k * ROW_DX, y = ROW_Y0 + k * ROW_DY;
-    const el = document.createElement('div');
-    el.className = 'row card';
-    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.height = ROW_H + 'px';
-    el.style.maxWidth = Math.max(140, 400 - k * 26) + 'px';
-    el.textContent = r.name;
-    rowsEl.appendChild(el);
-    pts.push([x + 10, y + ROW_H / 2]);
+  const hasNext = !!s.bottom;
+  const items = (s.upcoming_ext || []).slice(0, 7);
+  $('nextBox').style.display = $('nextTab').style.display = $('nextLine').style.display = hasNext ? '' : 'none';
+  $('swoosh').style.display = hasNext ? '' : 'none';
+  $('dashGaps').style.display = (hasNext && items.length >= 7) ? '' : 'none';
+  // text: příští zastávka + záložky
+  if (hasNext) {
+    put('tabnext', 'PŘÍŠTÍ ZASTÁVKA / Next stop', {size: T.tab_next.size, cx: T.tab_next.cx, base: T.tab_next.baseline + 0.7});
+    put('next', String(s.bottom.name).toUpperCase(), {size: T.next_name.size, cx: 220, base: T.next_name.baseline + 0.7, bold: 1, fill: '#ff3700', maxW: 410});
+  } else { hide('tabnext'); hide('next'); }
+  rowEls.forEach((d, i) => {
+    const it = items[i];
+    if (it) {
+      const S = SLOTS[i];
+      d.style.display = '';
+      put('r' + i, it.name, {size: S.size, cx: (S.x0 + S.x1 + 1) / 2, base: S.base + 0.7, maxW: S.x1 - S.x0 - 8});
+    } else { d.style.display = 'none'; hide('r' + i); }
   });
-  if (s.hidden_ext) {
-    const k = items.length, x = ROW_X0 + k * ROW_DX, y = ROW_Y0 + k * ROW_DY;
-    const el = document.createElement('div');
-    el.className = 'row card'; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.height = ROW_H + 'px';
-    el.style.width = '48px'; el.style.justifyContent = 'center'; el.textContent = '…';
-    rowsEl.appendChild(el);
-    pts.push([x + 24, y + ROW_H / 2]);
-  }
-  // za poslední zastávkou se stuha narovná do vodorovné větve k cílové stanici (jako na reálném panelu)
-  const lastPt = pts[pts.length - 1];
-  if (items.length) { lastPt[0] += 14; }
-  const endY = items.length ? Math.max(FINAL_Y, Math.min(lastPt[1], 262)) : FINAL_Y;
-  if (Math.abs(lastPt[1] - endY) > 14) pts.push([Math.max(lastPt[0] + 60, FINAL_X - 200), endY]);
-  pts.push([FINAL_X - 12, endY]);
-  drawRibbon(s.bottom ? pts : []);
+  // číslo linky
+  const line = String(s.line || '').trim();
+  if (line) {
+    let size = T.num.size, sx = T.num.sx;
+    const n = line.length;
+    if (n >= 3) size = size * 0.72;
+    if (n >= 4) size = size * 0.8;
+    put('num', line, {size, sx: sx * 1.143, cx: 555, base: 77 + 0.3575 * size, bold: 1, stroke: 0, maxW: 176, minSx: 0.5});
+  } else hide('num');
+  // datum + čas
+  let dtxt = '';
+  if (s.date && s.clock) { const [y, mo, d] = s.date.split('-'); const [hh, mm] = s.clock.split(':'); dtxt = `${+d}.${+mo}.${y} - ${+hh}:${mm}`; }
+  if (dtxt) put('date', dtxt, {size: T.date.size, cx: 553.5, base: T.date.baseline}); else hide('date');
+  // konečná
+  put('tabfinal', 'KONEČNÁ STANICE / Final stop', {size: T.tab_next.size, cx: 805, base: T.tab_next.baseline + 212.7});
+  put('final', String((s.dest && s.dest.name) || '').toUpperCase(), {size: T.final_name.size, cx: 840.5, base: T.final_name.baseline + 0.7, bold: 1, maxW: 296});
+  put('dpml', 'DPML', {size: 14.4, sx: 0.93, cx: 32, base: 274.6, bold: 1, fill: '#d6d8d4', stroke: 0});
 }
 
-function catmullRomPath(pts) {
-  // hladká křivka procházející všemi body (bez zalomení), převedená na kubické Béziery
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2[0]} ${p2[1]}`;
-  }
-  return d;
-}
+// pravý panel: střídá fotku s logem a reklamní text (jako na reálném panelu)
+let adOn = false;
+setInterval(() => { adOn = !adOn; $('photo').classList.toggle('ad', adOn); }, 8000);
 
-function drawRibbon(pts) {
-  ribbon.innerHTML = '';
-  if (pts.length < 2) return;
-  ribbon.innerHTML = `<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff4400"/><stop offset="1" stop-color="#ffc4a8"/>
-    </linearGradient></defs>`;
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', catmullRomPath(pts)); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'url(#rg)');
-  path.setAttribute('stroke-width', '16'); path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
-  ribbon.appendChild(path);
-  // šipka na konci stuhy, těsně před konečnou zastávkou (vždy vodorovná, viz vyrovnávací body výše)
-  const [ex, ey] = pts[pts.length - 1], [px, py] = pts[pts.length - 2];
-  const ang = Math.atan2(ey - py, ex - px);
-  const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-  const tip = [ex + 22 * Math.cos(ang), ey + 22 * Math.sin(ang)];
-  const back = [ex - 6 * Math.cos(ang), ey - 6 * Math.sin(ang)];
-  const n = [-Math.sin(ang), Math.cos(ang)];
-  const p1 = [back[0] + n[0] * 17, back[1] + n[1] * 17], p2 = [back[0] - n[0] * 17, back[1] - n[1] * 17];
-  tri.setAttribute('points', `${tip[0]},${tip[1]} ${p1[0]},${p1[1]} ${p2[0]},${p2[1]}`);
-  tri.setAttribute('fill', '#ffc4a8');
-  ribbon.appendChild(tri);
-}
-
-let fails = 0;
+let last = null, fails = 0;
 async function poll() {
-  try { const r = await fetch('/state', { cache: 'no-store' }); const s = await r.json(); fails = 0; document.getElementById('off').style.display = 'none'; render(s); }
-  catch (e) { if (++fails > 3) document.getElementById('off').style.display = 'block'; }
+  try {
+    const r = await fetch('/state', { cache: 'no-store' }); const s = await r.json();
+    fails = 0; $('off').style.display = 'none'; last = s; render(s);
+  } catch (e) { if (++fails > 3) $('off').style.display = 'block'; }
   setTimeout(poll, 250);
 }
-poll();
+(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('12px LMSans'), document.fonts.load('bold 12px LMSans')]) : Promise.resolve()).then(poll, poll);
 </script>
 </body>
 </html>

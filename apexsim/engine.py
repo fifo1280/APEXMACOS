@@ -806,8 +806,8 @@ class Engine:
                         k += 1
                     out["upcoming"] = [row(k) for k in rest[:3]]
                     out["hidden"] = len(rest) > 3
-                    out["upcoming_ext"] = [row(k) for k in rest[:6]]    # pro venkovní panel (víc zastávek v řadě)
-                    out["hidden_ext"] = len(rest) > 6
+                    out["upcoming_ext"] = [row(k) for k in rest[:7]]    # pro venkovní panel (víc zastávek v řadě)
+                    out["hidden_ext"] = len(rest) > 7
                 out["bottom_is_current"] = self.phase == "wait" and not self.cur_announced
             if self.stext:                                    # služební text přepíše linku a/nebo cíl na panelu
                 if self.stext.get("line"):
