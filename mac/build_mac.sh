@@ -7,7 +7,7 @@ PY=${PYTHON:-python3}
 $PY -m venv .buildenv
 source .buildenv/bin/activate
 pip install --quiet --upgrade pip
-pip install --quiet "numpy<2" Pillow "pygame>=2.5" reportlab pyinstaller
+pip install --quiet "numpy<2" Pillow "pygame>=2.5" reportlab segno pyinstaller
 rm -rf build dist APEX.spec
 pyinstaller --noconfirm --clean --windowed --exclude-module pkg_resources --exclude-module tkinter --exclude-module matplotlib --exclude-module scipy --exclude-module pandas --exclude-module IPython --exclude-module pytest --exclude-module setuptools --exclude-module wheel --name APEX --osx-bundle-identifier cz.fifo1280.apexsim \
   --add-data "assets:assets" --add-data "data:data" --add-data "web:web" \
