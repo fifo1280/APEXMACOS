@@ -21,7 +21,7 @@ Volby: `--service 034 --typ 3` (rovnou zadá službu) · `--time 16:55` (začít
 
 ## Co zadat do APEXu (krok za krokem)
 Okno ukazuje **jen displej APEXu** (bez rámu a lišt). Ovládání: myš (klik na displej) a klávesnice – číslice, **Enter**, **Backspace**, šipky, **Esc**.
-Klávesy simulace: **F1** ladění (výpis, co se děje a proč něco nejde) · **F2 / F3** zdržení −/+30 s · **F4** výběr panelu v prohlížeči (vnitřní / venkovní LED) · **F5** nastavení přesného času simulace · **F6** hledání spojů · **F7** přehled služeb (PDF) · **F8** kódy služebních textů (PDF) · **F9** správa řidičů · **F10** zastávky na znamení · **F11** celá obrazovka. Klávesy jsou seřazené od nejpoužívanějších.
+Klávesy simulace: **F1** nápověda (přehled kláves) · **F2** výběr panelů v prohlížeči · **F3** nastavení simulace (čas, automatické přihlášení, ev. číslo) · **F4** hledání spojů (tlačítko synchronizuje čas s APEXem) · **F5** přehled služeb (PDF) · **F6** kódy služebních textů (PDF) · **F7** správa řidičů · **F8** zastávky na znamení · **F9** QR kódy pro ovládání z telefonu/tabletu · **F10** ladění · **F11** celá obrazovka. Na Macu ⌘ + I/P/T/S/D/X/A/Z/R/B/F.
 
 1. Na hlavní obrazovce stiskněte **Menu** (nebo Enter) → **Služba/Typ JŘ**.
 2. Zadejte **Službu** (3 číslice, např. `034`), šipkou ↓ / klikem přejděte na **Typ JŘ** a zadejte `1`, `2` nebo `3`:
