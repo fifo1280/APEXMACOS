@@ -130,8 +130,8 @@ def main():
     print(f"Zastávky na znamení (jen správce, F8): {url}{eng.users.secret}/znameni")
     print(f"Trvalá data (řidiči, heslo, protokol) – přežijí výměnu verze: {CONF}")
     print(f"Správa řidičů (tajná adresa, F7): {url}{eng.users.secret}")
-    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 ladění · F2 panel · F3 nastavení simulace (čas, automatické přihlášení, ev. číslo)"
-          " · F4 hledání spojů · F5 přehled služeb (PDF) · F6 kódy služebních textů (PDF) · F7 správa řidičů · F8 zastávky na znamení · F9 QR kódy (ovládání z telefonu/tabletu) · F11 celá obrazovka")
+    print("Klávesy: číslice/Enter/Backspace/šipky/Esc = APEX · F1 nápověda (přehled kláves) · F2 panel · F3 nastavení simulace (čas, automatické přihlášení, ev. číslo)"
+          " · F4 hledání spojů · F5 přehled služeb (PDF) · F6 kódy služebních textů (PDF) · F7 správa řidičů · F8 zastávky na znamení · F9 QR kódy (ovládání z telefonu/tabletu) · F10 ladění · F11 celá obrazovka")
     pygame.init()
     size = (1280, 720)
     screen = pygame.display.set_mode(size, pygame.RESIZABLE)
@@ -257,6 +257,35 @@ def main():
             t3 = fs_.render(u, True, (120, 200, 255)); scr.blit(t3, (cx - t3.get_width() // 2, y0 + qs + 10 + t2.get_height()))
         pygame.display.flip()
 
+    HELP = [
+        ("F1", "tato nápověda", "Cmd+I"), ("F2", "výběr panelů v prohlížeči", "Cmd+P"), ("F3", "nastavení simulace (čas, automatické přihlášení, ev. č.)", "Cmd+T"),
+        ("F4", "hledání spojů a služeb", "Cmd+S"), ("F5", "přehled služeb (PDF)", "Cmd+D"), ("F6", "kódy služebních textů (PDF)", "Cmd+X"),
+        ("F7", "správa řidičů", "Cmd+A"), ("F8", "zastávky na znamení", "Cmd+Z"), ("F9", "QR kódy – ovládání z telefonu/tabletu", "Cmd+R"),
+        ("F10", "ladění (diagnostika)", "Cmd+B"), ("F11", "celá obrazovka", "Cmd+F"),
+    ]
+
+    def help_draw(scr):
+        sw, sh = scr.get_size()
+        if scaled is not None:
+            scr.fill((0, 0, 0)); scr.blit(scaled, view[:2])
+        shade = pygame.Surface((sw, sh), pygame.SRCALPHA); shade.fill((12, 13, 15, 232)); scr.blit(shade, (0, 0))
+        fz = max(15, min(28, sh // 26))
+        ft, fb, fs_ = upd_font(fz + 6), upd_font(fz), upd_font(max(11, fz - 6))
+        w = min(sw - 40, 900); x0 = (sw - w) // 2; y = max(16, (sh - (len(HELP) * (fz + 16) + 130)) // 2)
+        t = ft.render("Nápověda – klávesy", True, (255, 153, 0)); scr.blit(t, (x0, y)); y += t.get_height() + 6
+        pygame.draw.rect(scr, (255, 153, 0), (x0, y, w, 3)); y += 16
+        for k_, txt, mac in HELP:
+            r = pygame.Rect(x0, y, 78 if fz > 18 else 64, fz + 8)
+            pygame.draw.rect(scr, (58, 61, 66), r, border_radius=7)
+            kk = fb.render(k_, True, (255, 255, 255)); scr.blit(kk, (r.centerx - kk.get_width() // 2, r.y + 3))
+            scr.blit(fb.render(txt, True, (232, 234, 237)), (r.right + 16, r.y + 3))
+            m = fs_.render("Mac: " + mac, True, (150, 158, 168)); scr.blit(m, (x0 + w - m.get_width(), r.y + 6))
+            y += fz + 16
+        y += 6
+        for ln in ("APEX: číslice, Enter, Backspace, šipky, Esc  ·  myš = dotyk", "F1 / Esc / klik zavře nápovědu  ·  na MacBooku jsou F-klávesy s fn nebo Cmd zkratkami"):
+            t = fs_.render(ln, True, (150, 158, 168)); scr.blit(t, (x0, y)); y += t.get_height() + 4
+        pygame.display.flip()
+
     def dbg_draw(scr):
         sw, sh = scr.get_size()
         if scaled is not None:
@@ -274,7 +303,7 @@ def main():
             w_ = os.access(_C, os.W_OK)
         except Exception:
             _C, w_ = "?", False
-        head = [f"LADĚNÍ (F1 zavře)  ·  python {sys.version.split()[0]}  ·  {sys.platform}  ·  pygame {pygame.version.ver}",
+        head = [f"LADĚNÍ (F10 zavře)  ·  python {sys.version.split()[0]}  ·  {sys.platform}  ·  pygame {pygame.version.ver}",
                 f"{rl}  ·  {sys.executable}",
                 f"data: {_C}  (zápis {'OK' if w_ else 'NELZE'})",
                 f"fps {clock.get_fps():.0f}  ·  okno {sw}×{sh}  ·  aktualizace: {upd['state']}  ·  fáze: {getattr(eng, 'phase', '?')}",
@@ -300,6 +329,7 @@ def main():
 
     clock = pygame.time.Clock()
     dbg_on = [False]
+    help_on = [False]
     full = [False]
     win_size = [(1280, 720)]
     dbg(f'start: python {sys.version.split()[0]}, {sys.platform}, pygame {pygame.version.ver}')
@@ -321,6 +351,10 @@ def main():
             except Exception as ex:
                 dbg(f"vzdálené ovládání: {ex!r}")
         for ev in pygame.event.get():
+            if help_on[0] and ev.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                if ev.type == pygame.MOUSEBUTTONDOWN or ev.key in (pygame.K_F1, pygame.K_ESCAPE, pygame.K_RETURN) or (ev.mod & pygame.KMOD_META and ev.key == pygame.K_i):
+                    help_on[0] = False; scaled = None
+                continue
             if qr_on[0] and ev.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
                 if ev.type == pygame.MOUSEBUTTONDOWN or ev.key in (pygame.K_F9, pygame.K_ESCAPE, pygame.K_RETURN) or (ev.mod & pygame.KMOD_META and ev.key == pygame.K_r):
                     qr_on[0] = False; scaled = None
@@ -353,14 +387,18 @@ def main():
             elif ev.type == pygame.KEYDOWN:
                 k = ev.key
                 dbg(f"klávesa {pygame.key.name(k)} (kód {k}, mod {ev.mod})")
-                if k == pygame.K_F1:
-                    dbg_on[0] = not dbg_on[0]
-                    scaled = None
-                    continue
                 if ev.mod & pygame.KMOD_META:       # macOS: zkratky s ⌘ (F-klávesy na MacBooku vyžadují fn)
                     k = {pygame.K_p: pygame.K_F2, pygame.K_t: pygame.K_F3, pygame.K_s: pygame.K_F4, pygame.K_d: pygame.K_F5,
-                         pygame.K_x: pygame.K_F6, pygame.K_a: pygame.K_F7, pygame.K_z: pygame.K_F8, pygame.K_r: pygame.K_F9,
+                         pygame.K_x: pygame.K_F6, pygame.K_a: pygame.K_F7, pygame.K_z: pygame.K_F8, pygame.K_r: pygame.K_F9, pygame.K_i: pygame.K_F1, pygame.K_b: pygame.K_F10,
                          pygame.K_f: pygame.K_F11, pygame.K_q: None}.get(k, k)
+                if k == pygame.K_F1:
+                    help_on[0] = not help_on[0]; dbg_on[0] = False
+                    scaled = None
+                    continue
+                if k == pygame.K_F10:
+                    dbg_on[0] = not dbg_on[0]; help_on[0] = False
+                    scaled = None
+                    continue
                     if k is None:
                         running = False
                         continue
@@ -448,6 +486,8 @@ def main():
             pygame.display.flip()
         if qr_on[0]:
             qr_draw(screen)
+        if help_on[0]:
+            help_draw(screen)
         if dbg_on[0]:
             dbg_draw(screen)
         if upd["state"] == "restart":

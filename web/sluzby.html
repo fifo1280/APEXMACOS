@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><title>Hledání spojů a služeb</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/ui.css"></head><body>
+<link rel="stylesheet" href="/ui.css"><script src="/theme.js"></script></head><body>
 <header><div class="in"><span class="logo"></span><div><h1>Hledání spojů a služeb</h1><p>Vyberte zastávku a čas – ukáže se, kdy z ní co jede a v jaké službě ten spoj je.</p></div></div></header>
 <main>
 <div class="panel">
@@ -9,6 +9,7 @@
   <div><label>Odjezd od času</label><input id="time" type="time"></div>
   <div><label>Linka (volitelně)</label><div class="chips" id="chips"><span class="chip on" data-l="">všechny</span></div></div>
  </div>
+ <div class="sync" id="sync"><button type="button" class="p" id="syncBtn">⟲ Synchronizovat čas s palubním počítačem</button><span class="st" id="syncSt">Čas a den se přebírají z APEXu a odjezdy se aktualizují za jízdy.</span></div>
  <div class="seg" id="typs">
   <button data-t="1">Pracovní den<small id="d1"></small></button><button data-t="2">Sobota<small id="d2"></small></button><button data-t="3">Neděle a svátek<small id="d3"></small></button>
  </div>
@@ -40,5 +41,18 @@ async function go(){marks();const stop=$('stop').value.trim();try{localStorage.s
   <div class="duty"><span>služba</span><b>${esc(r.code)}</b><span>jede ${r.duty_from}–${r.duty_to}</span><button onclick="setApex('${esc(r.code)}')">Zadat do APEXu</button></div></div>`).join('');
  }
 async function setApex(code){const j=await (await fetch(`/api/service?code=${code}&typ=${typ}`)).json();alert(j.msg||(j.ok?'OK':'Chyba'))}
+let sync=false,syncT=null;
+try{sync=localStorage.getItem('sync')==='1'}catch(e){}
+function paintSync(){$('sync').classList.toggle('on',sync);$('syncBtn').textContent=sync?'⏸ Přestat synchronizovat':'⟲ Synchronizovat čas s palubním počítačem'}
+async function tick(){try{const s=await (await fetch('/state')).json();if(!s||!s.clock)return;
+ const hm=s.clock.split(':').slice(0,2).map(x=>x.padStart(2,'0')).join(':');
+ const d=s.date?new Date(s.date+'T12:00:00'):null;const nt=d?(d.getDay()==0?3:d.getDay()==6?2:1):typ;
+ $('syncSt').innerHTML='<span class="pulse"></span>APEX: '+esc(s.clock)+(s.date?' · '+d.toLocaleDateString('cs-CZ'):'')+' – odjezdy se posouvají s časem';
+ if($('time').value!==hm||nt!==typ){$('time').value=hm;typ=nt;go()}}catch(e){}}
+function setSync(on){sync=on;try{localStorage.setItem('sync',on?'1':'0')}catch(e){}paintSync();clearInterval(syncT);if(on){tick();syncT=setInterval(tick,2000)}else $('syncSt').textContent='Čas a den se přebírají z APEXu a odjezdy se aktualizují za jízdy.'}
+$('syncBtn').onclick=()=>setSync(!sync);
+$('time').addEventListener('input',()=>{if(sync)setSync(false)});
+document.querySelectorAll('#typs button').forEach(b=>b.addEventListener('click',()=>{if(sync)setSync(false)}));
+paintSync();if(sync)setSync(true);
 go();
 </script></body></html>
