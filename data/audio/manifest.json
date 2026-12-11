@@ -3470,5 +3470,19 @@
   "key": "zs jablonova",
   "file": "pzk_zs_jablonova.mp3",
   "orig": "PZK ZŠ Jabloňová"
+ },
+ {
+  "kind": "CUR",
+  "name": "OC kino",
+  "key": "oc kino",
+  "file": "cur_oc_nisa_kino.mp3",
+  "orig": "OC Nisa Kino"
+ },
+ {
+  "kind": "PZ",
+  "name": "OC kino",
+  "key": "oc kino",
+  "file": "pz_oc_nisa_kino.mp3",
+  "orig": "PZ OC Nisa Kino"
  }
 ]
