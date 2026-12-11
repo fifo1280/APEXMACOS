@@ -1,0 +1,82 @@
+/* Společný vzhled stránek APEX simulátoru (F2 panely, F4 hledání, F7 řidiči, F8 znamení, telefon) */
+:root{
+  --bg:#eef0f3; --surface:#fff; --surface2:#f6f7f9; --ink:#17202a; --mut:#66727f; --line:#dde1e6;
+  --acc:#ff9900; --acc-ink:#1a1100; --acc-soft:#fff3dc; --top:#2b2d31; --top-ink:#fff; --bad:#c0392b; --ok:#1f9d55;
+  --shadow:0 1px 2px rgba(20,25,35,.06),0 6px 18px rgba(20,25,35,.07); --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141517; --surface:#1f2124; --surface2:#26292d; --ink:#eceef1; --mut:#9aa3ad; --line:#33373c;
+  --acc-soft:#3a2b0d; --top:#0e0f10; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+/* horní lišta */
+header{background:var(--top);color:var(--top-ink);padding:0;position:relative}
+header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--acc),#ff5a1f 55%,#c2185b)}
+header .in{max-width:1000px;margin:0 auto;padding:18px 22px 16px;display:flex;gap:16px;align-items:center}
+header .logo{width:60px;height:47px;flex:none;background:linear-gradient(135deg,#ffb347,var(--acc));-webkit-mask:url(/img/dpml_mark.png) center/contain no-repeat;mask:url(/img/dpml_mark.png) center/contain no-repeat}
+header h1{margin:0;font-size:21px;letter-spacing:.01em;font-weight:700}
+header p{margin:2px 0 0;color:#c4c9cf;font-size:14px;max-width:70ch}
+main{max-width:1000px;margin:0 auto;padding:22px}
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:26px 0 10px;font-weight:700}
+.panel,.card{background:var(--surface);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:5px;font-weight:600}
+input[type=text],input[type=time],input[type=password],input:not([type]),input[type=search]{
+  width:100%;font:inherit;font-size:17px;padding:11px 13px;color:var(--ink);background:var(--surface2);border:2px solid transparent;border-radius:10px;transition:border-color .12s,background .12s}
+input:focus{outline:0;border-color:var(--acc);background:var(--surface)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);vertical-align:-3px;margin-right:6px}
+button{font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 15px;transition:transform .05s,border-color .12s,background .12s}
+button:hover{border-color:var(--acc)}button:active{transform:translateY(1px)}
+button.p,.p{background:var(--acc);color:var(--acc-ink);border:0;padding:10px 20px;font-weight:700}
+button.p:hover{filter:brightness(1.06)}
+button.d{color:var(--bad)}
+/* přepínače a štítky */
+.chips,.seg{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:4px 13px;cursor:pointer;font-size:14px;font-weight:600;user-select:none}
+.chip:hover{border-color:var(--acc)}.chip.on{background:var(--top);color:#fff;border-color:var(--top)}
+.seg{margin-top:16px}
+.seg button{flex:1;min-width:150px;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);text-align:center}
+.seg button.on{border-color:var(--acc);background:var(--acc-soft)}
+.seg small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:1px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}.grid>:nth-child(3){grid-column:1/-1}
+.opts{display:flex;gap:18px;margin-top:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+.opts label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--ink);margin:0}
+#msg{margin:18px 2px 10px;color:var(--mut)}
+/* výsledky hledání */
+.row{display:grid;grid-template-columns:96px 1fr 200px;gap:16px;align-items:center;background:var(--surface);border-radius:var(--r);padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow);border-left:6px solid transparent}
+.row.first{border-left-color:var(--acc)}
+.t{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ln{display:inline-block;min-width:36px;text-align:center;background:var(--top);color:#fff;font-weight:800;padding:1px 9px;border-radius:7px;margin-right:9px}
+.dir{font-size:17.5px;font-weight:700}.sub{color:var(--mut);font-size:13.5px;margin-top:3px}
+.duty{text-align:right}.duty b{display:block;font-size:27px;line-height:1.1;font-weight:800}.duty span{color:var(--mut);font-size:13px;display:block}
+.duty button{margin-top:7px;font-size:13px;padding:5px 11px}
+.how{color:var(--mut);font-size:14px;margin-top:22px}
+/* správa řidičů */
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+.row.f{grid-template-columns:1fr 1fr 1fr auto;background:none;box-shadow:none;padding:0;margin:0;align-items:end;border:0}
+.e{padding:5px 11px;font-size:13.5px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--top);color:#fff;padding:11px 20px;border-radius:999px;display:none;box-shadow:var(--shadow);z-index:50}
+/* zastávky na znamení */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;color:var(--mut);font-size:14px}
+.bar label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;margin:0;color:var(--mut)}
+.list{margin-top:6px}
+.it{display:flex;gap:14px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.it:hover{background:var(--surface2)}
+.dot{width:24px;height:24px;border-radius:50%;border:3px solid var(--line);background:var(--surface);flex:none;transition:all .12s}
+.it.on .dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.nm{flex:1;font-weight:650}.ls{color:var(--mut);font-size:13px}
+/* rozcestník panelů */
+a.c{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid transparent;border-radius:var(--r);padding:16px 18px;margin-bottom:12px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:border-color .12s,transform .08s}
+a.c:hover,a.c:focus{border-color:var(--acc);outline:none}a.c:active{transform:scale(.995)}
+a.c .ic{width:54px;height:40px;border-radius:8px;flex:none;display:block}
+a.c .tx{flex:1;min-width:0}
+a.c b{display:block;font-size:17px;margin-bottom:2px}a.c span.d2{color:var(--mut);font-size:14px}
+a.c::after{content:"\203A";font-size:30px;color:var(--mut);line-height:1}
+.ic.apex{background:linear-gradient(#34373b,#1e2023);box-shadow:inset 0 0 0 3px #4a4d52}
+.ic.p1{background:linear-gradient(#cfd2d6,#a9adb2);box-shadow:inset 0 0 0 3px #7d8186}
+.ic.p2{background:#006400;box-shadow:inset 0 0 0 3px #979996}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.duty{text-align:left}.row.f{grid-template-columns:1fr}header .in{padding:14px 16px}main{padding:16px}}

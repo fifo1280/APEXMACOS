@@ -19,8 +19,8 @@ pdfmetrics.registerFont(TTFont("S", os.path.join(FD, "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("SB", os.path.join(FD, "DejaVuSans-Bold.ttf")))
 pdfmetrics.registerFontFamily("S", normal="S", bold="SB")
 
-INK, MUTED, LINE = colors.HexColor("#1f2933"), colors.HexColor("#6b7785"), colors.HexColor("#d5dae0")
-ZEBRA, HEAD, ACC = colors.HexColor("#f1f3f5"), colors.HexColor("#353535"), colors.HexColor("#ff9900")
+INK, MUTED, LINE = colors.HexColor("#17202a"), colors.HexColor("#66727f"), colors.HexColor("#dde1e6")
+ZEBRA, HEAD, ACC = colors.HexColor("#f6f7f9"), colors.HexColor("#2b2d31"), colors.HexColor("#ff9900")
 PAGE = landscape(A4)
 M = 12 * mm
 GAP = 8 * mm
@@ -73,7 +73,7 @@ def card(code, d):
         rows.append([Paragraph(hhmm(tr["dep"]), TRB), Paragraph(a, TR), Paragraph(b, TR), Paragraph(hhmm(tr["end"]), TRB)])
     cw = [16 * mm, (CW - 40 * mm) / 2, (CW - 40 * mm) / 2, 24 * mm]
     t = Table(rows, colWidths=cw, repeatRows=2)
-    sty = [("SPAN", (0, 0), (2, 0)), ("BACKGROUND", (0, 0), (-1, 0), HEAD), ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#6b7785")),
+    sty = [("SPAN", (0, 0), (2, 0)), ("BACKGROUND", (0, 0), (-1, 0), HEAD), ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#66727f")),
            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 2), (-1, -1), .3, LINE), ("BOX", (0, 0), (-1, -1), .6, HEAD),
            ("TOPPADDING", (0, 0), (-1, -1), 2.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.6), ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
            ("TOPPADDING", (0, 0), (-1, 0), 5), ("BOTTOMPADDING", (0, 0), (-1, 0), 5), ("ALIGN", (3, 2), (3, -1), "RIGHT")]

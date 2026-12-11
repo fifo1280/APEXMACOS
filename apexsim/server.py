@@ -143,8 +143,8 @@ def make_handler(engine):
                 return self._file(WEB, "telefon.html")
             if path == "/apex/frame.jpg":
                 return self._send(200, apex_jpeg(), "image/jpeg")
-            if path == "/fs.js":
-                return self._file(WEB, "fs.js")
+            if path in ("/fs.js", "/ui.css"):
+                return self._file(WEB, path[1:])
             if path == pre:                              # skrytá správa řidičů (adresa je náhodná)
                 return self._file(WEB, "admin.html")
             if path == pre + "/api/state":

@@ -1,29 +1,15 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><title>Řidiči</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<style>
-:root{--bg:#f4f5f7;--ink:#1f2933;--mut:#6b7785;--line:#d5dae0;--acc:#ff9900;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:40px auto;padding:0 20px}h1{font-size:22px;margin:0 0 18px}
-.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px #0001;margin-bottom:20px}
-table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-.row{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr auto;align-items:end}
-label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
-input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;width:100%}
-button{font:inherit;cursor:pointer;border-radius:7px}
-.p{background:var(--acc);border:0;padding:9px 18px;font-weight:600}.e,.d{background:none;border:1px solid var(--line);padding:4px 10px}.d{color:var(--bad)}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;display:none}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
-</style></head><body><main>
-<div id="lg" class="card" style="max-width:360px"><h1 id="lt">Správce</h1><label id="ll">Heslo správce</label><input id="ap" type="password" autocomplete="off"><p><button class="p" onclick="login()">Pokračovat</button></p></div>
-<div id="app" style="display:none"><h1>Řidiči</h1>
+<link rel="stylesheet" href="/ui.css"></head><body><header><div class="in"><span class="logo"></span><div><h1>Správa řidičů</h1><p>Účty řidičů pro přihlášení v APEXu. Hesla se ukládají jen jako hash.</p></div></div></header><main>
+<div id="lg" class="card" style="max-width:380px;margin:30px auto"><h2 id="lt" style="margin-top:0">Správce</h2><label id="ll">Heslo správce</label><input id="ap" type="password" autocomplete="off"><p><button class="p" onclick="login()">Pokračovat</button></p></div>
+<div id="app" style="display:none">
 <div class="card"><table><thead><tr><th>Jméno</th><th>Číslo řidiče</th><th></th></tr></thead><tbody id="l"></tbody></table></div>
-<div class="card"><div class="row">
+<div class="card"><div class="row f">
 <div><label>Jméno</label><input id="jm"></div><div><label>Heslo (číslice)</label><input id="he" inputmode="numeric"></div><div><label>Číslo řidiče (číslice)</label><input id="ko" inputmode="numeric"></div>
-<button class="p" onclick="save()">Uložit</button></div><div style="margin-top:18px;padding-top:12px;border-top:1px solid #ccc"><b>Sdílení řidičů na další počítače</b>
+<button class="p" onclick="save()">Uložit</button></div><div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--line)"><b>Sdílení řidičů na další počítače</b>
 <p style="font-size:12px;color:var(--mut);margin:6px 0">1) Stáhněte soubor řidičů (jen hashe hesel), 2) nahrajte ho na neveřejnou adresu (např. tajný GitHub Gist → „Raw“ bez čísla revize), 3) tuto adresu vložte níže. Nové řidiče pak jen přidáte tady a znovu nahrajete soubor – balíček se nemusí posílat znovu.</p>
 <p><button class="p" onclick="dl()">Stáhnout drivers.json</button></p>
-<p><input id="ru" placeholder="https://…/drivers.json" style="width:100%"> <button class="p" onclick="sr()">Uložit adresu</button></p><p id="rs" style="font-size:12px"></p></div>
+<p><input id="ru" placeholder="https://…/drivers.json" style="margin-bottom:8px"> <button class="p" onclick="sr()">Uložit adresu</button></p><p id="rs" style="font-size:12px"></p></div>
 <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Heslo se ukládá jen jako hash. Při úpravě řidiče nech heslo prázdné, pokud se nemá měnit.</p></div></div>
 </main><div id="toast"></div>
 <script>

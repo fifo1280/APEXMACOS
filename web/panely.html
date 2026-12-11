@@ -1,31 +1,13 @@
 <!doctype html>
-<html lang="cs">
-<head>
-<meta charset="utf-8">
-<title>Výběr panelu</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  :root { --bg:#1d1f21; --card:#2a2d30; --fg:#eee; --mut:#9aa; --acc:#ff9900; }
-  html,body { margin:0; background:var(--bg); color:var(--fg); font:16px "Liberation Sans",Arial,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:28px 16px 40px; }
-  h1 { font-size:24px; margin:0 0 4px; } p.s { margin:0 0 22px; color:var(--mut); }
-  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); margin:26px 0 10px; font-weight:700; }
-  a.c { display:block; background:var(--card); border:2px solid transparent; border-radius:10px; padding:14px 16px; margin-bottom:12px; color:inherit; text-decoration:none; }
-  a.c:hover, a.c:focus { border-color:var(--acc); outline:none; }
-  a.c b { display:block; margin-bottom:2px; } a.c span { color:var(--mut); font-size:14px; }
-  a.c img { display:block; width:100%; margin-top:10px; border-radius:4px; background:#000; }
-</style>
-</head>
-<body>
+<html lang="cs"><head><meta charset="utf-8"><title>Výběr panelu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/ui.css"></head>
+<body><header><div class="in"><span class="logo"></span><div><h1>Výběr panelu</h1><p>Každý panel se otevře na samostatné kartě, takže můžeš mít otevřených víc panelů zároveň. Všechny se řídí aktuální jízdou v simulátoru.</p></div></div></header>
 <main>
-  <h1>Výběr panelu</h1>
-  <p class="s">Každý panel se otevře na samostatné kartě, takže můžeš mít otevřených víc panelů zároveň. Všechny se řídí aktuální jízdou v simulátoru.</p>
   <h2>Palubní počítač</h2>
-  <a class="c" target="_blank" rel="noopener" href="/apex"><b>APEX (vzdálené ovládání)</b><span>Displej a ovládání dotykem</span></a>
-  <h2>Vnitřní</h2>
-  <a class="c" target="_blank" rel="noopener" href="/panel"><b>Vnitřní panel 1</b><span>Šedý informační panel (linka, zastávky, čas)</span></a>
-  <a class="c" target="_blank" rel="noopener" href="/panel2"><b>Vnitřní panel 2</b><span>Zelený panel APEX VIS-01 (linka, příští zastávka a konečná)</span></a>
+  <a class="c" target="_blank" rel="noopener" href="/apex"><span class="ic apex"></span><span class="tx"><b>APEX (vzdálené ovládání)</b><span class="d2">Displej a ovládání dotykem</span></span></a>
+  <h2>Vnitřní panely</h2>
+  <a class="c" target="_blank" rel="noopener" href="/panel"><span class="ic p1"></span><span class="tx"><b>Vnitřní panel 1</b><span class="d2">Šedý informační panel (linka, zastávky, čas)</span></span></a>
+  <a class="c" target="_blank" rel="noopener" href="/panel2"><span class="ic p2"></span><span class="tx"><b>Vnitřní panel 2</b><span class="d2">Zelený panel APEX VIS-01 (linka, příští zastávka a konečná)</span></span></a>
 </main>
 <script src="/fs.js"></script>
-</body>
-</html>
+</body></html>

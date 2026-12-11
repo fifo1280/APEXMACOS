@@ -1,20 +1,8 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><title>Zastávky na znamení</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-:root{--bg:#f3f4f6;--ink:#1f2933;--mut:#6b7785;--line:#d9dde3;--acc:#ff9900;--dark:#353535}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
-header{background:var(--dark);color:#fff;padding:16px 24px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:#cfcfcf;font-size:14px}
-main{max-width:900px;margin:0 auto;padding:20px}.panel{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0001}
-input[type=text]{width:100%;font:inherit;font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:8px}input:focus{outline:0;border-color:var(--acc)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 11px;cursor:pointer;font-size:14px}.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;color:var(--mut);font-size:14px}
-button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;cursor:pointer}
-.list{margin-top:8px}.it{display:flex;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
-.it:hover{background:#fafafa}.dot{width:22px;height:22px;border-radius:50%;border:3px solid #999;background:#fff;flex:none}.it.on .dot{background:var(--acc);border-color:#fff;box-shadow:0 0 0 2px #999}
-.nm{flex:1;font-weight:600}.ls{color:var(--mut);font-size:13px}
-</style></head><body>
-<header><h1>Zastávky na znamení</h1><p>Označená zastávka má na panelu oranžové kolečko (platí pro všechny linky a směry). Klikněte na zastávku. (Přístup jen pro správce.)</p></header>
-<main><div id="lg" class="panel" style="max-width:360px;margin:40px auto"><b>Heslo správce</b><p><input id="ap" type="password" autocomplete="off" style="width:100%;font:inherit;font-size:17px;padding:9px 12px;border:2px solid var(--line);border-radius:8px"></p><button onclick="login()">Pokračovat</button> <span id="er" style="color:#c00"></span></div>
+<link rel="stylesheet" href="/ui.css"></head><body>
+<header><div class="in"><span class="logo"></span><div><h1>Zastávky na znamení</h1><p>Označená zastávka má na panelu oranžové kolečko (platí pro všechny linky a směry). Přístup jen pro správce.</p></div></div></header>
+<main><div id="lg" class="panel" style="max-width:380px;margin:30px auto"><label>Heslo správce</label><p><input id="ap" type="password" autocomplete="off"></p><button class="p" onclick="login()">Pokračovat</button> <span id="er" style="color:#c00"></span></div>
 <div class="panel" id="app" style="display:none">
 <input id="q" type="text" placeholder="Hledat zastávku…" autocomplete="off">
 <div class="chips" id="chips"></div>
