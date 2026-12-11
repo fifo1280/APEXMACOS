@@ -45,7 +45,7 @@ class SD:
         if text:
             return (238, 238, 238)
         if L >= 0.85:
-            return (64, 64, 67)
+            return (36, 36, 38)
         if L >= 0.32:
             return (6, 6, 6)
         return c
@@ -56,10 +56,20 @@ class SD:
             return v * S
         return type(v)(SD._sc(x) for x in v) if isinstance(v, tuple) else [SD._sc(x) for x in v]
 
+    def _noline(self, fill, outline):
+        """Noc: tmavá políčka bez černého rámečku."""
+        return self.night and outline is not None and fill is not None and not isinstance(fill, str) and self._c(fill) == (36, 36, 38)
+
     def rectangle(self, xy, fill=None, outline=None, width=1):
+        if self._noline(fill, outline):
+            outline = None
+        if self.night and fill is not None and not isinstance(fill, str) and (xy[2] - xy[0]) * (xy[3] - xy[1]) > 250000 and self._c(fill) == (6, 6, 6):
+            fill = (64, 64, 67)                       # noc: celoobrazovkové pozadí světlejší, ne černé
         self.d.rectangle(self._sc(xy), fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
 
     def rounded_rectangle(self, xy, radius=0, fill=None, outline=None, width=1):
+        if self._noline(fill, outline):
+            outline = None
         self.d.rounded_rectangle(self._sc(xy), radius=radius * S, fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
 
     def ellipse(self, xy, fill=None, outline=None, width=1):
@@ -380,7 +390,7 @@ class Apex:
     # ------------------------------------------------------------------
     def render(self):
         self.buttons = []
-        img = Image.new("RGB", (W * S, H * S), (36, 36, 38) if self.night else GREY_BG)
+        img = Image.new("RGB", (W * S, H * S), (64, 64, 67) if self.night else GREY_BG)
         d = SD(ImageDraw.Draw(img), img, night=self.night)
         sc = self.screen
         if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'):
@@ -911,15 +921,12 @@ class Apex:
                 self.tsel = max(0, min(2, self.tsel + (-1 if k == 'left' else 1)))
                 self.dirty = True
         elif self.screen == 'evcset':
-            if c.isdigit():
-                if len(self.evcbuf) < 4:
-                    self.evcbuf += c
-            elif c == 'del':
-                self.evcbuf = self.evcbuf[:-1]
-            elif c == 'ent':
-                if self.evcbuf and self.cb_evc:
-                    self.cb_evc(self.evcbuf)
-                self.screen = 'settings'
+            if k.isdigit():
+                self.act(('pad', k))
+            elif k == 'back':
+                self.act(('pad', 'del'))
+            elif k == 'enter':
+                self.act(('pad', 'ent'))
         elif self.screen == 'alarm':
             if k.isdigit():
                 self.act(('pad', k))
@@ -983,7 +990,7 @@ class Apex:
                 self.alarm_buf = [f"{self.alarm[0]:02d}", f"{self.alarm[1]:02d}"] if self.alarm else ["", ""]
                 self.alarm_sel = 0
             if a[1] == 'evcset':
-                self.evcbuf = self.evc
+                self.evcbuf, self.evc_fresh = self.evc, True
         elif k == 'autologin_toggle':
             if self.cb_autologin:
                 self.cb_autologin()
@@ -1051,6 +1058,20 @@ class Apex:
                 self.cb_skip(self.skipped)
 
     def _pad(self, c):
+        if self.screen == 'evcset':
+            if c.isdigit():
+                if getattr(self, 'evc_fresh', False):          # první číslice přepíše stávající číslo
+                    self.evcbuf, self.evc_fresh = "", False
+                if len(self.evcbuf) < 4:
+                    self.evcbuf += c
+            elif c == 'del':
+                self.evcbuf, self.evc_fresh = ("" if getattr(self, 'evc_fresh', False) else self.evcbuf[:-1]), False
+            elif c == 'ent':
+                if self.evcbuf and self.cb_evc:
+                    self.cb_evc(self.evcbuf)
+                self.screen = 'settings'
+            self.dirty = True
+            return
         if self.screen == 'service_text':
             key = ['linka', 'kod'][self.stext_sel]
             if c.isdigit():

@@ -47,10 +47,10 @@ def make_handler(engine):
         if frame["key"] is not id(img):
             from PIL import Image
             im = Image.fromarray(img).convert("RGB")
-            if im.width > 1000:
-                im = im.resize((1000, int(im.height * 1000 / im.width)))
+            if im.width > 1600:
+                im = im.resize((1600, int(im.height * 1600 / im.width)))
             b = io.BytesIO()
-            im.save(b, "JPEG", quality=88)
+            im.save(b, "JPEG", quality=90)
             frame["jpg"], frame["key"] = b.getvalue(), id(img)
         return frame["jpg"]
 
