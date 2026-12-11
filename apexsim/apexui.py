@@ -472,10 +472,8 @@ class Apex:
         nxt = "" if sl else info['next_stop']
         if not sl and not self.logged:
             tgt, nxt = "Odpočet uzavřen", "Nepřihlášen"
-        fs = 46                                   # cíl se zmenší nejvýš na 36 (≈78 %), delší se uřízne; příští zastávka má vždy pevných 46 a když je dlouhá, uřízne se
-        while fs > 36 and font(fs).getlength(tgt) > (416 - 6) - 20:
-            fs -= 1
-        self._field(d, (6, 31, 416, 106), tgt, fs, clip=True)
+        # cíl i příští zastávka: stejná pevná velikost 46, delší název se uřízne (bez zmenšování)
+        self._field(d, (6, 31, 416, 106), tgt, 46, clip=True)
         self._field(d, (6, 144, 417, 218), nxt, 46, clip=True)
         if sl:
             self._field(d, (6, 236, 417, 310), "Terminál podřízený", 34, fill=(228, 228, 226))
