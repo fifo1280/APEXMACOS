@@ -37,6 +37,8 @@
   .row:not(.dest) .nm, .row:not(.dest) .ring, .row:not(.dest) .tm, .row:not(.dest) .zn { cursor:pointer; }
   #off { left:170px; top:8px; font-size:16px; color:#f88; display:none; }
   #hint { position:fixed; left:50%; bottom:12px; transform:translateX(-50%); background:#000a; color:#fff; padding:8px 16px; border-radius:20px; font:14px/1.2 sans-serif; display:none; z-index:9; cursor:pointer; }
+  #idle { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; background:#a8aaa9; }
+  #idle i { display:block; width:min(46vw, 80vh); aspect-ratio:770/606; background:#fff; -webkit-mask:url(/img/dpml_mark.png) center/contain no-repeat; mask:url(/img/dpml_mark.png) center/contain no-repeat; }
 </style>
 </head>
 <body>
@@ -92,6 +94,7 @@ function chev(y, col) {
 }
 
 function render(s) {
+  { const idle = (s.phase === 'idle' && !s.duty) || (!s.line && !s.bottom && !(s.dest && s.dest.name)); document.getElementById('idle').style.display = idle ? 'flex' : 'none'; }
   document.getElementById('lineno').textContent = s.line || '';
   const [hh, mm] = s.clock.split(':');
   document.getElementById('hh').textContent = hh; document.getElementById('mm').textContent = mm;
@@ -150,5 +153,6 @@ setInterval(() => { document.getElementById('co').style.visibility = (Math.floor
 poll();
 </script>
 <script src="/fs.js"></script>
+<div id="idle"><i></i></div>
 </body>
 </html>
