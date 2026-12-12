@@ -306,11 +306,13 @@ class Apex:
             seg(el, 1.7)                                                        # membrána
             dot = [P(.73 + .035 * math.cos(t), .5 + .03 * math.sin(t)) for t in [i * 2 * math.pi / 12 for i in range(13)]]
             seg(dot, 1.3)                                                       # tečka uprostřed
-            cx_, cy_ = P(1.0, .5)
-            for ang in (-52, -26, 0, 26, 52):                                   # 5 čárek – z reproduktoru jde zvuk
-                ar = math.radians(ang)
-                r0, r1 = (3.5, 9.5) if ang == 0 else (3.5, 8.0)
-                d.line((cx_ + r0 * math.cos(ar), cy_ + r0 * 1.25 * math.sin(ar), cx_ + r1 * math.cos(ar), cy_ + r1 * 1.25 * math.sin(ar)), fill=fg, width=1.5)
+            for tdeg in (-68, -34, 0, 34, 68):                                  # 5 čárek – z otvoru reproduktoru jde zvuk na všechny strany
+                t = math.radians(tdeg)
+                px_, py_ = P(.83 + .18 * math.cos(t), .5 + .5 * math.sin(t))   # bod na okraji membrány
+                nx, ny = math.cos(t) / (.18 * W_), math.sin(t) / (.5 * H_)       # směr ven od elipsy
+                nl = math.hypot(nx, ny); nx, ny = nx / nl, ny / nl
+                r0, r1 = 5.0, 12.0
+                d.line((px_ + nx * r0, py_ + ny * r0, px_ + nx * r1, py_ + ny * r1), fill=fg, width=1.6)
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 
