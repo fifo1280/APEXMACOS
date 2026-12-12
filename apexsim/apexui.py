@@ -287,29 +287,25 @@ class Apex:
             gc = (110, 200, 60) if not sl else fg
             d.polygon([(ix + 25, iy + 36), (ix + 33, iy + 36), (ix + 33, iy + 29), (ix + 37, iy + 29), (ix + 29, iy + 20), (ix + 21, iy + 29), (ix + 25, iy + 29)], fill=gc)
         else:
-            # reproduktor jako na skutečném APEXu: obrysová 3D ikonka – krabička, šestiboký kužel s vnitřním obrysem a vlnka zvuku
-            W_, H_ = 37.0, 48.0
-            ox, oy = ix - 2, cy - H_ / 2
+            # reproduktor 1:1 podle skutečného APEXu: krabička s tlustou pravou stranou, kužel a svislá elipsa (membrána) s tečkou
+            import math
+            W_, H_ = 35.0, 41.0
+            ox, oy = ix + 1, cy - H_ / 2
 
             def P(u, v):
                 return (ox + u * W_, oy + v * H_)
-            lw = 2.2
-            # krabička (budič)
-            bx = [P(.01, .38), P(.22, .38), P(.22, .68), P(.01, .68), P(.01, .38)]
-            for (xa, ya), (xb, yb) in zip(bx, bx[1:]):
-                d.line((xa, ya, xb, yb), fill=fg, width=lw)
-            # vnější obrys kužele (šestiúhelník)
-            hx = [P(.27, .44), P(.64, .02), P(.97, .25), P(.97, .75), P(.64, .98), P(.27, .62), P(.27, .44)]
-            for (xa, ya), (xb, yb) in zip(hx, hx[1:]):
-                d.line((xa, ya, xb, yb), fill=fg, width=lw)
-            # vnitřní hrana kužele (hloubka)
-            ix_ = [P(.64, .02), P(.64, .98)]
-            d.line((ix_[0][0], ix_[0][1], ix_[1][0], ix_[1][1]), fill=fg, width=1.4)
-            # vlnka zvuku uvnitř
-            import math
-            wp = [P(.80 + .075 * math.sin(t * 2 * math.pi * 1.5), .22 + .56 * t) for t in [i / 16 for i in range(17)]]
-            for (xa, ya), (xb, yb) in zip(wp, wp[1:]):
-                d.line((xa, ya, xb, yb), fill=fg, width=1.8)
+
+            def seg(pts, w):
+                for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+                    d.line((xa, ya, xb, yb), fill=fg, width=w)
+            seg([P(.33, .29), P(.0, .29), P(.0, .69), P(.33, .69)], 1.8)       # krabička
+            seg([P(.33, .27), P(.33, .71)], 4.2)                                # tlustá pravá hrana krabičky
+            seg([P(.33, .32), P(.84, .01)], 1.7)                                # horní hrana kužele
+            seg([P(.33, .68), P(.84, .99)], 1.7)                                # dolní hrana kužele
+            el = [P(.83 + .18 * math.cos(t), .5 + .5 * math.sin(t)) for t in [i * 2 * math.pi / 40 for i in range(41)]]
+            seg(el, 1.7)                                                        # membrána
+            dot = [P(.73 + .035 * math.cos(t), .5 + .03 * math.sin(t)) for t in [i * 2 * math.pi / 12 for i in range(13)]]
+            seg(dot, 1.3)                                                       # tečka uprostřed
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 
