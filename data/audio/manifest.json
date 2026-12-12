@@ -3484,5 +3484,26 @@
   "key": "oc kino",
   "file": "pz_oc_nisa_kino.mp3",
   "orig": "PZ OC Nisa Kino"
+ },
+ {
+  "kind": "PZ",
+  "name": "Měnírna",
+  "key": "menirna",
+  "file": "pz_menirna.mp3",
+  "orig": "Mněnírna"
+ },
+ {
+  "kind": "CUR",
+  "name": "Sídliště Nové Vratislavice",
+  "key": "sidliste nove vratislavice",
+  "file": "cur_sidliste_nove_vratislavice.mp3",
+  "orig": "Sídliště Nové Vratislvice"
+ },
+ {
+  "kind": "CUR",
+  "name": "Vratislavice n.N. výhybna",
+  "key": "vratislavice n n vyhybna",
+  "file": "cur_vratislavice_n_n_vyhybna.mp3",
+  "orig": "Vratislavice nad Nisou Výhybna"
  }
 ]

@@ -54,7 +54,7 @@ class Announcer:
         else:
             # začátek názvu (GTFS "Fügnerova" vs "Fügnerova Přestup ...")
             for c in cands:
-                if c.startswith(key + " ") or key.startswith(c + " "):
+                if c.startswith(key + " "):
                     res = self.idx[(kind, c)][0]
                     break
         self._cache[ck] = res
@@ -64,7 +64,7 @@ class Announcer:
         """Vrátí popis hlášení (nebo None, když soubor neexistuje) a spustí přehrávání."""
         it = self.find(kind, name)
         if not it:
-            for alt in {"PZ": ("PZK", "CUR"), "PZK": ("PZ", "CUR"), "KZ": ("CUR",), "CUR": ("KZ",)}[kind]:
+            for alt in {"PZ": ("PZK", "CUR"), "PZK": ("PZ", "CUR"), "KZ": ("CUR",), "CUR": ()}[kind]:
                 it = self.find(alt, name)
                 if it:
                     break

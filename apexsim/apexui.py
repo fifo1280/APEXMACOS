@@ -287,13 +287,29 @@ class Apex:
             gc = (110, 200, 60) if not sl else fg
             d.polygon([(ix + 25, iy + 36), (ix + 33, iy + 36), (ix + 33, iy + 29), (ix + 37, iy + 29), (ix + 29, iy + 20), (ix + 21, iy + 29), (ix + 25, iy + 29)], fill=gc)
         else:
-            # reproduktor jen obrysem (jako na skutečném APEXu): krabička, kužel a dva oblouky
-            pts = [(ix, iy + 11), (ix + 9, iy + 11), (ix + 22, iy), (ix + 22, iy + 34), (ix + 9, iy + 23), (ix, iy + 23), (ix, iy + 11)]
-            for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
-                d.line((xa, ya, xb, yb), fill=fg, width=2)
-            d.line((ix + 9, iy + 11, ix + 9, iy + 23), fill=fg, width=2)
-            for r_ in (7, 13):
-                d.arc((ix + 24 - r_, cy - r_, ix + 24 + r_, cy + r_), -50, 50, fill=fg, width=2)
+            # reproduktor jako na skutečném APEXu: obrysová 3D ikonka – krabička, šestiboký kužel s vnitřním obrysem a vlnka zvuku
+            W_, H_ = 37.0, 48.0
+            ox, oy = ix - 2, cy - H_ / 2
+
+            def P(u, v):
+                return (ox + u * W_, oy + v * H_)
+            lw = 2.2
+            # krabička (budič)
+            bx = [P(.01, .38), P(.22, .38), P(.22, .68), P(.01, .68), P(.01, .38)]
+            for (xa, ya), (xb, yb) in zip(bx, bx[1:]):
+                d.line((xa, ya, xb, yb), fill=fg, width=lw)
+            # vnější obrys kužele (šestiúhelník)
+            hx = [P(.27, .44), P(.64, .02), P(.97, .25), P(.97, .75), P(.64, .98), P(.27, .62), P(.27, .44)]
+            for (xa, ya), (xb, yb) in zip(hx, hx[1:]):
+                d.line((xa, ya, xb, yb), fill=fg, width=lw)
+            # vnitřní hrana kužele (hloubka)
+            ix_ = [P(.64, .02), P(.64, .98)]
+            d.line((ix_[0][0], ix_[0][1], ix_[1][0], ix_[1][1]), fill=fg, width=1.4)
+            # vlnka zvuku uvnitř
+            import math
+            wp = [P(.80 + .075 * math.sin(t * 2 * math.pi * 1.5), .22 + .56 * t) for t in [i / 16 for i in range(17)]]
+            for (xa, ya), (xb, yb) in zip(wp, wp[1:]):
+                d.line((xa, ya, xb, yb), fill=fg, width=1.8)
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 

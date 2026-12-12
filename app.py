@@ -480,7 +480,8 @@ def main():
             scaled_for = (sw, sh)
             screen.fill((0, 0, 0))
             screen.blit(scaled, view[:2])
-            pygame.display.flip()
+            if not (qr_on[0] or help_on[0] or dbg_on[0]):     # s překryvem se překresluje a přepíná jen jednou za snímek (bez blikání)
+                pygame.display.flip()
         if upd["state"] in ("ask", "busy", "error"):
             upd_draw(screen)
             pygame.display.flip()
