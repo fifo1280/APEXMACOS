@@ -306,6 +306,11 @@ class Apex:
             seg(el, 1.7)                                                        # membrána
             dot = [P(.73 + .035 * math.cos(t), .5 + .03 * math.sin(t)) for t in [i * 2 * math.pi / 12 for i in range(13)]]
             seg(dot, 1.3)                                                       # tečka uprostřed
+            cx_, cy_ = P(1.0, .5)
+            for ang in (-52, -26, 0, 26, 52):                                   # 5 čárek – z reproduktoru jde zvuk
+                ar = math.radians(ang)
+                r0, r1 = (3.5, 9.5) if ang == 0 else (3.5, 8.0)
+                d.line((cx_ + r0 * math.cos(ar), cy_ + r0 * 1.25 * math.sin(ar), cx_ + r1 * math.cos(ar), cy_ + r1 * 1.25 * math.sin(ar)), fill=fg, width=1.5)
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 
