@@ -45,8 +45,6 @@
               -webkit-mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; mask:url(/img/dpml_mark.png) center/100% 100% no-repeat; }
   #art, #txt { left:0; top:0; width:1000px; height:283px; pointer-events:none; overflow:visible; }
   #off { position:fixed; left:8px; top:8px; color:#f66; font:14px sans-serif; display:none; z-index:9; }
-  #idle { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; background:#a8aaa9; }
-  #idle i { display:block; width:min(46vw, 80vh); aspect-ratio:770/606; background:#fff; -webkit-mask:url(/img/dpml_mark.png) center/contain no-repeat; mask:url(/img/dpml_mark.png) center/contain no-repeat; }
 </style>
 </head>
 <body>
@@ -114,7 +112,6 @@ for (let i = 0; i < SLOTS.length; i++) {
 }
 
 function render(s) {
-  { const idle = (s.phase === 'idle' && !s.duty) || (!s.line && !s.bottom && !(s.dest && s.dest.name)); document.getElementById('idle').style.display = idle ? 'flex' : 'none'; }
   const hasNext = !!s.bottom;
   const items = (s.upcoming_ext || []).slice(0, 7);
   $('nextBox').style.display = $('nextTab').style.display = $('nextLine').style.display = hasNext ? '' : 'none';
@@ -167,6 +164,5 @@ async function poll() {
 (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('12px LMSans'), document.fonts.load('bold 12px LMSans')]) : Promise.resolve()).then(poll, poll);
 </script>
 <script src="/fs.js"></script>
-<div id="idle"><i></i></div>
 </body>
 </html>
