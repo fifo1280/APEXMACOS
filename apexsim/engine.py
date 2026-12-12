@@ -83,6 +83,9 @@ class Engine:
         self.apex.cb_logout = self.logout
         self.users = Users()
         self.apex.auto_on = bool(self.users.get_auto())
+        self._echo_path = os.path.join(_CONF, "echo.flag")
+        self.ann.echo = self.apex.echo_on = os.path.exists(self._echo_path)
+        self.apex.cb_echo = self.toggle_echo
         self.driver = None
         self.session_t0 = None
         self.events = collections.deque(maxlen=300)
@@ -219,6 +222,20 @@ class Engine:
 
     def force_login(self):
         return self.login(self.apex.evc, None, "0000")
+
+    def toggle_echo(self):
+        with self.lock:
+            on = not self.apex.echo_on
+            self.apex.echo_on = self.ann.echo = on
+            try:
+                if on:
+                    open(self._echo_path, "w").write("1")
+                elif os.path.exists(self._echo_path):
+                    os.remove(self._echo_path)
+            except Exception:
+                pass
+            self.apex.flash("Ozvěna hlášení zapnuta" if on else "Ozvěna hlášení vypnuta", force=True)
+            self.apex.dirty = True
 
     def toggle_autologin(self):
         with self.lock:

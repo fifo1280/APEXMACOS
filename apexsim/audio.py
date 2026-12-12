@@ -22,6 +22,7 @@ class Announcer:
         for (k, key) in self.idx:
             self.keys.setdefault(k, []).append(key)
         self.local = False
+        self.echo = False
         self.mixer = None
         self.sounds = {}
         self.playing_until = 0.0
@@ -77,8 +78,13 @@ class Announcer:
         path = os.path.join(AUDIO_DIR, it["file"])
         if self.local:
             try:
-                snd = self.sounds.get(it["file"]) or self.mixer.Sound(path)
-                self.sounds[it["file"]] = snd
+                ck = it["file"] + ("|echo" if self.echo else "")
+                snd = self.sounds.get(ck)
+                if snd is None:
+                    snd = self.mixer.Sound(path)
+                    if self.echo:
+                        snd = self._with_echo(snd)
+                    self.sounds[ck] = snd
                 dur = snd.get_length()
                 self.mixer.stop()
                 snd.play()
@@ -88,6 +94,25 @@ class Announcer:
             dur = max(2.0, os.path.getsize(path) / 16000.0)
         self.current = dict(kind=kind, name=name, file=it["file"], text=text, t0=time.time(), dur=dur, seq=self.seq)
         return self.current
+
+    def _with_echo(self, snd):
+        """Lehká ozvěna: dvě tlumené kopie se zpožděním (0,17 s a 0,34 s)."""
+        try:
+            import numpy as np
+            a = __import__("pygame").sndarray.array(snd).astype(np.float32)
+            freq = self.mixer.get_init()[0]
+            out_len = a.shape[0] + int(freq * 0.40)
+            shape = (out_len,) + a.shape[1:]
+            out = np.zeros(shape, dtype=np.float32)
+            out[:a.shape[0]] += a
+            for delay, gain in ((0.17, 0.30), (0.34, 0.16)):
+                o = int(freq * delay)
+                out[o:o + a.shape[0]] += a * gain
+            out = np.clip(out, -32768, 32767).astype(np.int16)
+            return __import__("pygame").sndarray.make_sound(np.ascontiguousarray(out))
+        except Exception as ex:
+            print("Ozvěna nelze vytvořit:", ex)
+            return snd
 
     def is_playing(self):
         c = self.current

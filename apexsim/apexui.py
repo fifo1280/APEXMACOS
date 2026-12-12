@@ -224,6 +224,8 @@ class Apex:
         self.cb_autologin = None
         self.cb_evc = None
         self.auto_on = False
+        self.echo_on = False
+        self.cb_echo = None
         self.evcbuf = ""
         self.last_img = None
 
@@ -298,21 +300,21 @@ class Apex:
             def seg(pts, w):
                 for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
                     d.line((xa, ya, xb, yb), fill=fg, width=w)
-            seg([P(.33, .29), P(.0, .29), P(.0, .69), P(.33, .69)], 1.8)       # krabička
-            seg([P(.33, .27), P(.33, .71)], 4.2)                                # tlustá pravá hrana krabičky
-            seg([P(.33, .32), P(.84, .01)], 1.7)                                # horní hrana kužele
-            seg([P(.33, .68), P(.84, .99)], 1.7)                                # dolní hrana kužele
+            seg([P(.33, .29), P(.0, .29), P(.0, .69), P(.33, .69)], 2.4)       # krabička
+            seg([P(.33, .27), P(.33, .71)], 4.8)                                # tlustá pravá hrana krabičky
+            seg([P(.33, .32), P(.84, .01)], 2.3)                                # horní hrana kužele
+            seg([P(.33, .68), P(.84, .99)], 2.3)                                # dolní hrana kužele
             el = [P(.83 + .18 * math.cos(t), .5 + .5 * math.sin(t)) for t in [i * 2 * math.pi / 40 for i in range(41)]]
-            seg(el, 1.7)                                                        # membrána
+            seg(el, 2.3)                                                        # membrána
             dot = [P(.73 + .035 * math.cos(t), .5 + .03 * math.sin(t)) for t in [i * 2 * math.pi / 12 for i in range(13)]]
-            seg(dot, 1.3)                                                       # tečka uprostřed
+            seg(dot, 1.8)                                                       # tečka uprostřed
             for tdeg in (-68, -34, 0, 34, 68):                                  # 5 čárek – z otvoru reproduktoru jde zvuk na všechny strany
                 t = math.radians(tdeg)
                 px_, py_ = P(.83 + .18 * math.cos(t), .5 + .5 * math.sin(t))   # bod na okraji membrány
                 nx, ny = math.cos(t) / (.18 * W_), math.sin(t) / (.5 * H_)       # směr ven od elipsy
                 nl = math.hypot(nx, ny); nx, ny = nx / nl, ny / nl
                 r0, r1 = 5.0, 12.0
-                d.line((px_ + nx * r0, py_ + ny * r0, px_ + nx * r1, py_ + ny * r1), fill=fg, width=1.6)
+                d.line((px_ + nx * r0, py_ + ny * r0, px_ + nx * r1, py_ + ny * r1), fill=fg, width=2.2)
         d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 
@@ -646,11 +648,12 @@ class Apex:
         d.text((400 - f.getlength(t_) / 2, 48), t_, font=f, fill=(30, 30, 30))
         L = [("Čas simulace", ('goto', 'timeset')),
              ("Automatické přihlášení: " + ("ZAPNUTO" if self.auto_on else "VYPNUTO"), ('autologin_toggle',)),
-             ("Evidenční číslo vozu: " + self.evc, ('goto', 'evcset'))]
+             ("Evidenční číslo vozu: " + self.evc, ('goto', 'evcset')),
+             ("Ozvěna hlášení: " + ("LEHKÁ" if self.echo_on else "VYPNUTO"), ('echo_toggle',))]
         for i, (t, a) in enumerate(L):
-            fill = GREEN if (i == 1 and self.auto_on) else BTN
-            self._btn(d, (115, 95 + i * 78, 690, 160 + i * 78), t, fill=fill, action=a, fsize=22)
-        self._esc_btn(d, (115, 95 + 3 * 78, 395, 160 + 3 * 78))
+            fill = GREEN if ((i == 1 and self.auto_on) or (i == 3 and self.echo_on)) else BTN
+            self._btn(d, (115, 92 + i * 62, 690, 144 + i * 62), t, fill=fill, action=a, fsize=22)
+        self._esc_btn(d, (115, 92 + 4 * 62, 395, 144 + 4 * 62))
 
     def _numpad_screen(self, d, title, bg, params):
         d.rectangle((0, 0, W, H), fill=bg)
@@ -1008,6 +1011,9 @@ class Apex:
                 self.alarm_sel = 0
             if a[1] == 'evcset':
                 self.evcbuf, self.evc_fresh = self.evc, True
+        elif k == 'echo_toggle':
+            if self.cb_echo:
+                self.cb_echo()
         elif k == 'autologin_toggle':
             if self.cb_autologin:
                 self.cb_autologin()
