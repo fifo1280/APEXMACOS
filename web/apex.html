@@ -5,10 +5,10 @@
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #v{position:absolute;display:block;touch-action:none;image-rendering:auto}
-#off{position:fixed;left:0;right:0;top:0;padding:6px;background:#a00;color:#fff;font:14px sans-serif;text-align:center;display:none;z-index:5}
+#off{position:fixed;left:0;right:0;top:0;height:6px;background:#c8281e;display:none;z-index:5}
 </style></head><body>
 <img id="v" alt="APEX" draggable="false">
-<div id="off">Spojení s počítačem se přerušilo…</div>
+<div id="off"></div>
 <script src="/fs.js"></script>
 <script>
 var v = document.getElementById('v'), off = document.getElementById('off'), W = 800, H = 450, fails = 0;
