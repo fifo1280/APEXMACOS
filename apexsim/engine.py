@@ -386,6 +386,7 @@ class Engine:
             self._announce_here()
 
     def _enter_end(self, t, quiet=False):
+        self.end_sw = None
         self.i = len(self.stops) - 1
         self.phase = "end"
         self.t_arrived = t
@@ -493,6 +494,8 @@ class Engine:
                 if self.phase == "end":
                     self._announce_here()
                     self.cur_announced = True
+                    c = self.ann.current or {}
+                    self.end_sw = time.time() + float(c.get("dur", 3.0)) + 3.0      # po vyhlášení konečné se linka sama přepne na další spoj
                     return
                 if self.phase == "run":
                     if self.pz_done:
@@ -684,7 +687,10 @@ class Engine:
                     if t >= self.t_arr_next:
                         self._arrive(t)
                 elif self.phase == "end":
-                    if t >= self.t_arrived + 45:
+                    if getattr(self, "end_sw", None) and time.time() >= self.end_sw:
+                        self.end_sw = None
+                        self._next_trip(t)
+                    elif t >= self.t_arrived + 45:
                         if self._manip_after_trip():
                             self._next_trip(t)
                         elif self.ti + 1 < len(self.duty) and t >= self.duty[self.ti + 1]["dep"] - 600:
