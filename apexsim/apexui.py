@@ -37,11 +37,11 @@ def font(size, bold=False, cond=False, serif=False, light=False):
     return FontS(_DV[k])
 
 
-# noční zobrazení jako na skutečném APEXu: černé pozadí, jantarové písmo a ikony
+# noční zobrazení jako na skutečném APEXu: černé pozadí, bílé písmo a ikony
 N_BG = (6, 6, 6)
-N_FIELD = (22, 20, 18)
-N_AMB = (255, 168, 66)
-N_LINE = (120, 72, 24)
+N_FIELD = (26, 26, 28)
+N_AMB = (236, 236, 236)
+N_LINE = (88, 88, 92)
 
 
 class SD:
@@ -53,7 +53,7 @@ class SD:
         self.ctx = None          # None | 'dim' (tlačítka: stejné barvy, ztmavené) | 'raw' | 'amber' (ikony)
 
     def _c(self, c, text=False, line=False):
-        """Noční zobrazení rovnou při kreslení: černé pozadí, jantarový text, barevná tlačítka ztlumená."""
+        """Noční zobrazení rovnou při kreslení: černé pozadí, bílý text, barevná tlačítka ztlumená."""
         if not self.night or c is None or isinstance(c, str):
             return c
         r, g, b = c[0], c[1], c[2]
@@ -350,7 +350,7 @@ class Apex:
         x0, y0, x1, y1 = rect
         d.ctx = 'raw'
         if d.night:
-            d.rectangle(rect, fill=N_LINE, outline=N_LINE, width=1)                  # noc: jantarový rámeček
+            d.rectangle(rect, fill=N_LINE, outline=N_LINE, width=1)                  # noc: šedý rámeček
         else:
             d.rectangle(rect, fill=(255, 255, 255), outline=(235, 235, 235), width=1)
         d.ctx = 'dim'
@@ -538,7 +538,7 @@ class Apex:
         d.ellipse((493, 8, 513, 28), outline=gk_, width=3)            # GPS špendlík
         d.polygon([(495, 22), (511, 22), (503, 36)], fill=gk_)
         d.ellipse((499, 13, 507, 21), fill=GREY_BG)
-        d.ctx = 'amber' if d.night else 'raw'                         # tramvaj: v noci jantarová jako ostatní ikony
+        d.ctx = 'amber' if d.night else 'raw'                         # tramvaj: v noci bílá jako ostatní ikony
         # ikona tramvaje (boční pohled: sběrač, černé tělo s okénky, bílý a červený pruh)
         dk_ = (22, 22, 24) if not sl else (110, 110, 110)
         red_ = (214, 30, 40) if not sl else (140, 140, 140)
@@ -587,8 +587,8 @@ class Apex:
         self._field(d, (605, 248, 783, 320), self.evc, 45, align='center')
         # tlačítka
         grey = (200, 200, 198)
-        self._framed(d, (10, 342, 197, 424), grey if sl else ((190, 112, 40) if d.night else (206, 208, 204)), ('menu',))
-        mfg = ((40, 22, 6) if d.night else (50, 50, 50)) if not sl else (130, 130, 130)
+        self._framed(d, (10, 342, 197, 424), grey if sl else ((96, 98, 102) if d.night else (206, 208, 204)), ('menu',))
+        mfg = ((236, 236, 236) if d.night else (50, 50, 50)) if not sl else (130, 130, 130)
         self._btn_content(d, (10, 342, 197, 424), "Menu", mfg, "menu", sl)
         mc = RED
         uc = ORANGE if self.skipmode else RED
