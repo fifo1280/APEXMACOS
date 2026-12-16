@@ -136,6 +136,10 @@ def main():
     size = (1280, 720)
     screen = pygame.display.set_mode(size, pygame.RESIZABLE)
     pygame.display.set_caption("APEX")
+    try:                                                   # ikona okna: skříň APEXu
+        pygame.display.set_icon(pygame.image.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.png")))
+    except Exception:
+        pass
     surf_big = None          # poslední vykreslený displej (vysoké rozlišení)
     scaled, scaled_for = None, None
     view = (0, 0, 800, 450)  # x, y, w, h displeje v okně

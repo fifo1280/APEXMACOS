@@ -17,8 +17,31 @@ class FontS:
         return self.real.getlength(t) / S
 
 
+_DV = {}
+
+
 def font(size, bold=False, cond=False, serif=False, light=False):
-    return FontS(_font(max(1, int(round(size * S))), bold, cond, serif, light))
+    """Bezpatkové písmo DejaVu Sans jako na skutečném APEXu (hodiny a datum zůstávají patkové)."""
+    px = max(1, int(round(size * S)))
+    if serif:
+        return FontS(_font(px, bold, cond, serif, light))
+    k = (px, bold)
+    if k not in _DV:
+        import os
+        from PIL import ImageFont
+        fd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts")
+        try:
+            _DV[k] = ImageFont.truetype(os.path.join(fd, "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"), px)
+        except Exception:
+            _DV[k] = _font(px, bold, cond, serif, light)
+    return FontS(_DV[k])
+
+
+# noční zobrazení jako na skutečném APEXu: černé pozadí, jantarové písmo a ikony
+N_BG = (6, 6, 6)
+N_FIELD = (22, 20, 18)
+N_AMB = (255, 168, 66)
+N_LINE = (120, 72, 24)
 
 
 class SD:
@@ -29,8 +52,8 @@ class SD:
         self.night = night
         self.ctx = None          # None | 'dim' (tlačítka: stejné barvy, ztmavené) | 'raw' | 'amber' (ikony)
 
-    def _c(self, c, text=False):
-        """Noční zobrazení rovnou při kreslení (plná kvalita, žádné dodatečné zpracování obrazu)."""
+    def _c(self, c, text=False, line=False):
+        """Noční zobrazení rovnou při kreslení: černé pozadí, jantarový text, barevná tlačítka ztlumená."""
         if not self.night or c is None or isinstance(c, str):
             return c
         r, g, b = c[0], c[1], c[2]
@@ -39,15 +62,17 @@ class SD:
         mx, mn = max(r, g, b), min(r, g, b)
         L = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
         if self.ctx == 'dim' or (mx and (mx - mn) / mx > 0.30):
-            return (int(r * 0.62), int(g * 0.62), int(b * 0.62))
-        if self.ctx == 'amber' and L < 0.5:
-            return (235, 235, 235)
+            return (int(r * 0.8), int(g * 0.8), int(b * 0.8))
+        if self.ctx == 'amber':
+            return N_AMB if L < 0.5 else N_BG
         if text:
-            return (238, 238, 238)
+            return N_AMB
+        if line and L >= 0.32:
+            return N_LINE
         if L >= 0.85:
-            return (36, 36, 38)
+            return N_FIELD
         if L >= 0.32:
-            return (6, 6, 6)
+            return N_BG
         return c
 
     @staticmethod
@@ -58,31 +83,29 @@ class SD:
 
     def _noline(self, fill, outline):
         """Noc: tmavá políčka bez černého rámečku."""
-        return self.night and outline is not None and fill is not None and not isinstance(fill, str) and self._c(fill) == (36, 36, 38)
+        return self.night and outline is not None and fill is not None and not isinstance(fill, str) and self._c(fill) == N_FIELD
 
     def rectangle(self, xy, fill=None, outline=None, width=1):
         if self._noline(fill, outline):
             outline = None
-        if self.night and fill is not None and not isinstance(fill, str) and (xy[2] - xy[0]) * (xy[3] - xy[1]) > 250000 and self._c(fill) == (6, 6, 6):
-            fill = (64, 64, 67)                       # noc: celoobrazovkové pozadí světlejší, ne černé
-        self.d.rectangle(self._sc(xy), fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
+        self.d.rectangle(self._sc(xy), fill=self._c(fill), outline=self._c(outline, line=True), width=max(1, int(width * S)))
 
     def rounded_rectangle(self, xy, radius=0, fill=None, outline=None, width=1):
         if self._noline(fill, outline):
             outline = None
-        self.d.rounded_rectangle(self._sc(xy), radius=radius * S, fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
+        self.d.rounded_rectangle(self._sc(xy), radius=radius * S, fill=self._c(fill), outline=self._c(outline, line=True), width=max(1, int(width * S)))
 
     def ellipse(self, xy, fill=None, outline=None, width=1):
-        self.d.ellipse(self._sc(xy), fill=self._c(fill), outline=self._c(outline), width=max(1, int(width * S)))
+        self.d.ellipse(self._sc(xy), fill=self._c(fill), outline=self._c(outline, line=True), width=max(1, int(width * S)))
 
     def line(self, xy, fill=None, width=1):
-        self.d.line(self._sc(xy), fill=self._c(fill), width=max(1, int(width * S)))
+        self.d.line(self._sc(xy), fill=self._c(fill, line=True), width=max(1, int(width * S)))
 
     def polygon(self, xy, fill=None, outline=None):
         self.d.polygon(self._sc(xy), fill=self._c(fill), outline=self._c(outline))
 
     def arc(self, xy, start, end, fill=None, width=1):
-        self.d.arc(self._sc(xy), start, end, fill=self._c(fill), width=max(1, int(width * S)))
+        self.d.arc(self._sc(xy), start, end, fill=self._c(fill, line=True), width=max(1, int(width * S)))
 
     def text(self, xy, text, font=None, fill=None, anchor=None):
         fill = self._c(fill, text=True)
@@ -115,6 +138,10 @@ class SD:
             g = np.broadcast_to(g, (h, w, 3)).astype(np.uint8).copy()
             hi = tuple(int(min(255, v * 0.3 + 255 * 0.7)) for v in fill)
             lo = tuple(int(v * 0.4) for v in fill)
+            if self.night:
+                hi = tuple(int(min(255, v * 1.8 + 40)) for v in fill)
+                if border is None and fill == N_FIELD:
+                    border = N_LINE
             bw = max(1, S)                              # šířka obrysu
             bw2 = max(1, int(1.6 * S))                  # šířka světlé/tmavé hrany
             # hrany jako pásy uvnitř obrysu; v rozích se dělí diagonálně (žádné „zoubky“)
@@ -315,14 +342,17 @@ class Apex:
                 nl = math.hypot(nx, ny); nx, ny = nx / nl, ny / nl
                 r0, r1 = 5.0, 12.0
                 d.line((px_ + nx * r0, py_ + ny * r0, px_ + nx * r1, py_ + ny * r1), fill=fg, width=2.2)
-        d.text((x0 + 120, cy), label, font=font(29, bold=True), fill=fg, anchor='mm')
+        d.text((x0 + 124, cy), label, font=font(25, bold=True), fill=fg, anchor='mm')
         d.ctx = None
 
     def _framed(self, d, rect, fill, action):
         """Menu, Vyhlaš: vnější bílý rámeček hranatý, vnitřní plocha jen nepatrně zaoblená."""
         x0, y0, x1, y1 = rect
         d.ctx = 'raw'
-        d.rectangle(rect, fill=(228, 228, 228) if d.night else (255, 255, 255), outline=(205, 205, 205) if d.night else (235, 235, 235), width=1)    # bílý okraj zůstává bílý
+        if d.night:
+            d.rectangle(rect, fill=N_LINE, outline=N_LINE, width=1)                  # noc: jantarový rámeček
+        else:
+            d.rectangle(rect, fill=(255, 255, 255), outline=(235, 235, 235), width=1)
         d.ctx = 'dim'
         d.rounded_rectangle((x0 + 4, y0 + 4, x1 - 4, y1 - 4), radius=2, fill=fill)
         if action is not None and not self.slave:
@@ -342,7 +372,7 @@ class Apex:
 
     def _tri(self, d, rect, direction, fg=DARK, on_color=False):
         if d.night and not on_color:
-            fg = (230, 230, 230)
+            fg = N_AMB
             d.ctx = 'raw'
         x0, y0, x1, y1 = rect
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -362,7 +392,7 @@ class Apex:
     def _chev(self, d, rect, direction, fg=(30, 30, 34)):
         """Tenká šipka (chevron) ^ / v jako u posuvníku na skutečném APEXu."""
         if d.night:
-            fg = (230, 230, 230)
+            fg = N_AMB
             d.ctx = 'raw'
         x0, y0, x1, y1 = rect
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -411,7 +441,7 @@ class Apex:
     # ------------------------------------------------------------------
     def render(self):
         self.buttons = []
-        img = Image.new("RGB", (W * S, H * S), (64, 64, 67) if self.night else GREY_BG)
+        img = Image.new("RGB", (W * S, H * S), N_BG if self.night else GREY_BG)
         d = SD(ImageDraw.Draw(img), img, night=self.night)
         sc = self.screen
         if sc in ('main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'):
@@ -493,9 +523,9 @@ class Apex:
         nxt = "" if sl else info['next_stop']
         if not sl and not self.logged:
             tgt, nxt = "Odpočet uzavřen", "Nepřihlášen"
-        # cíl i příští zastávka: stejná pevná velikost 46, delší název se uřízne (bez zmenšování)
-        self._field(d, (6, 31, 416, 106), tgt, 46, clip=True)
-        self._field(d, (6, 144, 417, 218), nxt, 46, clip=True)
+        # cíl i příští zastávka: stejná pevná velikost 42 (DejaVu), delší název se uřízne (bez zmenšování)
+        self._field(d, (6, 31, 416, 106), tgt, 42, clip=True)
+        self._field(d, (6, 144, 417, 218), nxt, 42, clip=True)
         if sl:
             self._field(d, (6, 236, 417, 310), "Terminál podřízený", 34, fill=(228, 228, 226))
         # ikony: signál, GPS, tramvaj
@@ -508,7 +538,7 @@ class Apex:
         d.ellipse((493, 8, 513, 28), outline=gk_, width=3)            # GPS špendlík
         d.polygon([(495, 22), (511, 22), (503, 36)], fill=gk_)
         d.ellipse((499, 13, 507, 21), fill=GREY_BG)
-        d.ctx = 'raw'                                                  # tramvaj zůstává jako ve dne
+        d.ctx = 'amber' if d.night else 'raw'                         # tramvaj: v noci jantarová jako ostatní ikony
         # ikona tramvaje (boční pohled: sběrač, černé tělo s okénky, bílý a červený pruh)
         dk_ = (22, 22, 24) if not sl else (110, 110, 110)
         red_ = (214, 30, 40) if not sl else (140, 140, 140)
@@ -557,19 +587,19 @@ class Apex:
         self._field(d, (605, 248, 783, 320), self.evc, 45, align='center')
         # tlačítka
         grey = (200, 200, 198)
-        self._framed(d, (10, 342, 197, 424), grey if sl else (206, 208, 204), ('menu',))
-        mfg = (50, 50, 50) if not sl else (130, 130, 130)
+        self._framed(d, (10, 342, 197, 424), grey if sl else ((190, 112, 40) if d.night else (206, 208, 204)), ('menu',))
+        mfg = ((40, 22, 6) if d.night else (50, 50, 50)) if not sl else (130, 130, 130)
         self._btn_content(d, (10, 342, 197, 424), "Menu", mfg, "menu", sl)
         mc = RED
         uc = ORANGE if self.skipmode else RED
         if sl:
             mc = uc = grey
         self._btn(d, (220, 342, 317, 424), "", fill=mc, action=('step', -1), flat=True)
-        self._tri(d, (220, 342, 317, 424), 'l', on_color=True)
+        self._tri(d, (220, 342, 317, 424), 'l', fg=(88, 26, 28), on_color=True)
         self._btn(d, (345, 342, 443, 424), "", fill=uc, action=('skipoff',) if self.skipmode else ('noop',), flat=True)
-        self._tri(d, (345, 342, 443, 424), 'u', on_color=True)
+        self._tri(d, (345, 342, 443, 424), 'u', fg=(88, 26, 28), on_color=True)
         self._btn(d, (470, 342, 567, 424), "", fill=mc, action=('step', 1), flat=True)
-        self._tri(d, (470, 342, 567, 424), 'r', on_color=True)
+        self._tri(d, (470, 342, 567, 424), 'r', fg=(88, 26, 28), on_color=True)
         vf = grey if sl else (WHITE if self.announce_flash > 0 else GREEN)
         vfg = (30, 80, 30) if not sl else (130, 130, 130)
         self._framed(d, (596, 342, 783, 424), vf, ('announce',))
